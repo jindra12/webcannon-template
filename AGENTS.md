@@ -53,6 +53,13 @@ These apply to every future `rel/*` site branch by default.
 - Only do what was asked. No speculative abstractions, feature flags, config toggles, dead-branch modifier classes, compat shims, or backward-compat fallbacks without a concrete verified need.
 - If a component has three conditional branches, use `switch` instead of a triple `if`; bulky branching means split the component.
 
+## Media generation (hero/background images)
+
+Generation is expensive. Never generate at final resolution blindly:
+- Generate the small mobile-size version first (or a very short cyclical animation), and get it approved/validated at that size.
+- Only then upscale through the ladder: mobile → tablet → laptop → full HD → QHD, reusing the same source asset for each step.
+- Same rule for video: short low-res proof pass before any full-resolution render.
+
 ## ANTI-TELLS (AI-generated-site clichés)
 
 Standing design rules for every site branch. Imperative, paired don't/do:
