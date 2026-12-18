@@ -1,0 +1,84 @@
+# Webcannon Template — Agent Instructions
+
+## Repository Overview
+
+Webcannon template is a generic website starter derived from the Liberland marketplace
+frontend stack: Next.js pages router (TypeScript strict), Ant Design v5 + SCSS modules,
+a client-only React Router v7 SPA behind an SEO/agent-friendly SSR shell, and Cypress
+component tests. Package manager is `yarn`. New sites are built as `rel/<site>` branches
+of this template.
+
+**Cypress and all builds/tests run on the Contabo deployment box, never on the orchestration machine.**
+
+## Commands
+
+- `yarn` for package management; `yarn dev` dev server, `yarn build` production build, `yarn start` built app.
+- `yarn lint` / `yarn lint:fix` run ESLint; `yarn format` runs Prettier.
+- `yarn typecheck` runs both TS projects (`tsc --noEmit` and `tsc -p tsconfig.ct.json --noEmit`). Always check both before claiming completion.
+- When the user says "tests", they mean Cypress component tests, not Jest.
+- The only allowed way to run Cypress is through `yarn cypress:run`, which uses the repo lock wrapper (`scripts/run-cypress-single.sh`). Never invoke `cypress run` directly.
+- To verify Cypress tests, actually run them instead of only typechecking or inspecting files. Prefer the smallest relevant targeted spec (`yarn test:ct:<name>`) over broad reruns.
+- Every Cypress `describe()` lives in its own file with matching headed/unheaded scripts.
+- Never start a new Cypress run until the previous one is fully stopped (the lock enforces this).
+- Never use `cy.wait(number)` in specs. Use visible-state assertions, alias waits, or explicit network events.
+- After any Cypress run that produces screenshots, inspect the screenshots yourself before claiming success.
+- If a single spec run exceeds 5 minutes, stop it and diagnose instead of waiting longer.
+
+## Architecture
+
+- `src/pages/` — thin Next pages. `index.tsx` builds metadata in `getServerSideProps` and renders `<AppHead/>` + `<PublicContent/>` + `<Dynamic/>`. A catch-all rewrite serves this page for every in-app path.
+- `src/Dynamic.tsx` — the client-only boundary: `dynamic(() => import("./Main"), { ssr: false })`. All interactivity streams after hydration; the server ships only the SEO shell and readable text.
+- `src/Main.tsx` — React Router v7 declarative routes from `src/routes.ts`, each route wrapped in `suspense()` (RouteErrorBoundary + Suspense skeleton). Route components are lazy defaults.
+- `src/AppHead.tsx` — single `<Head>` component: title/description/canonical/robots/OG/Twitter/JSON-LD plus agent discovery links (`AGENT_DISCOVERY_LINKS`, `AI_DISCOVERY_GUIDES` from `src/constants.ts`).
+- `src/components/PublicContent.tsx` — SSR-visible plain text for crawlers/AI readers.
+- AI discovery surfaces: rewrites in `next.config.js` map `/LLM.txt` → `/api/guide` (serves `public/LLM.md`), `/robots.txt` + `/openapi.json` + `/.well-known/:path*` → `/api/agent-discovery/[...path].ts`; `src/pages/sitemap.xml.ts` emits the sitemap.
+- Styling: Ant Design controls most UI; SCSS modules per component. No CSS frameworks.
+
+## Component philosophy (standing rules, not suggestions)
+
+These apply to every future `rel/*` site branch by default.
+
+- Build PROPER components by default: one purpose per component. One component per file by default; related components live together in a CamelCase folder. If a component grows past ~300 lines or starts coordinating multiple concerns, split it into a family.
+- Route files stay thin entry points wiring pieces together. Actual UI lives in separate components. Shared literals go to `constants.ts`, stateless helpers to `utils.ts`, shared non-component types to `types.ts`.
+- Use Ant Design components over native HTML tags whenever an equivalent exists. For small layout wrappers prefer Ant `Flex`/`Space` over custom wrapper divs and CSS spacing shims. `Skeleton` for page-level loading, `Spin` for localized/action loading. Never bare `<img>` — Ant `Image` with `preview={false}` or `Avatar`.
+- SCSS modules for styling, never inline `style={{ ... }}` props unless a one-off runtime value genuinely cannot be expressed otherwise.
+- Component syntax: `export const X: React.FunctionComponent<XProps> = (props) => {}`. Never the `function` keyword. Import React with `import * as React from "react";` in component files.
+- Never destructure props. Accept a single `props` parameter and read `props.foo`. Do not mirror props into useless local constants.
+- Avoid components with more than 2 hooks; if a third is needed, split the behavior. Prefer atomic `useState` types (`string`, `number`, `boolean`) over object state.
+- Never use `useEffect` defensively — no mirroring props/data into local state just to "sync". Derive values directly or update state at the event source.
+- No `React.useCallback` unless absolutely necessary for correctness or a demonstrated performance need. Stable handlers are not a default requirement.
+- Never use remount keys to reset forms or child state; use the library's setter API.
+- Trust parent contracts: no duplicated invariant checks or impossible-state guards in children when the flow already prevents the state.
+- Prefer existing utility hooks (e.g. `usehooks-ts`) over hand-rolled timer/effect plumbing. Extract shared helpers to a single utility instead of duplicating.
+- Only do what was asked. No speculative abstractions, feature flags, config toggles, dead-branch modifier classes, compat shims, or backward-compat fallbacks without a concrete verified need.
+- If a component has three conditional branches, use `switch` instead of a triple `if`; bulky branching means split the component.
+
+## ANTI-TELLS (AI-generated-site clichés)
+
+Standing design rules for every site branch. Imperative, paired don't/do:
+
+1. No gradient wallpaper. One accent gradient max per site; flat solid backgrounds elsewhere.
+2. No emoji-as-icons (🚀✨🎯 in rounded squares). Use one real icon set (AntD icons) consistently.
+3. No identical three-card feature rows as the default layout. Vary rhythm: asymmetric grids, mixed card sizes, whitespace hierarchy.
+4. No "Welcome to the future of X" / "Seamlessly streamline"-class filler copy. Write concrete sentences naming the actual product, price, person, place.
+5. No fake social proof: no invented testimonials, no round-number stats (10,000+, 99.9%). Only real numbers or none.
+6. No five-links-to-the-same-page nav. Every link goes somewhere distinct; dedupe destinations.
+7. No em-dashes with spaces ( — ). Use commas, colons, periods, or plain hyphens.
+8. No neon-on-dark-blue-with-80%-opacity-white text. Body text: high-contrast, min 16px, readable at every breakpoint without shrinking to fit.
+9. No uniform fade-in-everything animations. Pick ONE signature motion, apply it sparingly; everything else static.
+10. No pill buttons with glow shadows + border-radius 9999px as the only button style. Define a real button hierarchy (primary/secondary/text).
+11. No footer full of "#" dead links including Careers. Every footer link resolves or is cut.
+12. No dark-mode toggle that just inverts grays. Ship one tuned palette, or ship none.
+13. No generic FAQ accordion ("Can I cancel anytime?"). FAQ only if there are real questions to answer.
+14. No Inter-by-default when the brand wants character: pick a deliberate pairing.
+15. Perfectly responsive + forgettable = failure. Each page needs one opinionated choice (weird pairing, asymmetric hero, real photography with genuine shadows).
+
+## Code hygiene
+
+- TypeScript strict. Never add `// @ts-nocheck`. Fix types or split code until it typechecks.
+- Never use `==` or `!=`. Use `===`, `!==`, `??`, or explicit null checks.
+- Do not use `for...of`; use `map`, `reduce`, `find`, `some`, `every`.
+- No `.js`/`.mjs` files for new code; extensionless internal imports without extensions.
+- Stateless utilities in `utils.ts`, constants in `constants.ts`, types in `types.ts`.
+- Prefer `async`/`await` over `.then(...)` chains. Do not swallow exceptions in `catch` blocks; log with `console.error` when handling locally.
+- Keep components under ~300 lines; split into focused pieces rather than piling branches into one file.
