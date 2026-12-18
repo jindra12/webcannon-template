@@ -60,6 +60,15 @@ Generation is expensive. Never generate at final resolution blindly:
 - Only then upscale through the ladder: mobile → tablet → laptop → full HD → QHD, reusing the same source asset for each step.
 - Same rule for video: short low-res proof pass before any full-resolution render.
 
+Serving the ladder — use real HTML5 responsive-image elements, never one giant <img>:
+- Breakpoint selection: `<picture>` with ordered `<source media="(min-width: 640px)" srcset="...">`
+  entries (tablet → laptop → FHD → QHD widths), final `<img src="mobile.webp" width height alt loading="lazy" decoding="async">` as fallback.
+- Same-aspect variants only: `srcset="img-640.webp 640w, img-1024.webp 1024w, img-1920.webp 1920w, img-2560.webp 2560w"`
+  plus a matching `sizes` attribute on `<img>`; browser picks by viewport/DPR.
+- Always set explicit `width`/`height` (no layout shift), `alt`, and `loading="lazy"` below the fold;
+  hero image gets `fetchpriority="high"` and NO lazy loading.
+- WebP/AVIF first with appropriate fallbacks inside `<picture>`.
+
 ## ANTI-TELLS (AI-generated-site clichés)
 
 Standing design rules for every site branch. Imperative, paired don't/do:
