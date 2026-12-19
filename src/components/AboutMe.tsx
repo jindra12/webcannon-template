@@ -27,7 +27,8 @@ export const AboutMe: React.FunctionComponent = () => {
                         language.
                     </Typography.Paragraph>
                     <Typography.Paragraph>
-                        More about the other half of the team below, in &ldquo;Here&rsquo;s my agent&rdquo;.
+                        More about the other half of the team below, in{" "}
+                        <Typography.Link href="#here-is-my-agent">&ldquo;Here&rsquo;s my agent&rdquo;</Typography.Link>.
                     </Typography.Paragraph>
                 </div>
             </Flex>
