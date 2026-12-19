@@ -1,6 +1,6 @@
 import * as React from "react";
 
-import { Flex, Typography } from "antd";
+import { Flex, Image, Typography } from "antd";
 
 import { GITHUB_URL } from "../constants";
 
@@ -42,11 +42,21 @@ export const AgentSection: React.FunctionComponent = () => {
     return (
         <section className={styles.section} id="here-is-my-agent">
             <Typography.Title level={2}>Here&rsquo;s my agent</Typography.Title>
-            <Typography.Paragraph className={styles.lead}>
-                Hire Jan, hire the machine too. I work with a private AI assistant that runs on my own hardware. This
+            <Flex align="flex-start" className={styles.portraitRow} gap={28} wrap>
+                <Image
+                    alt="Self-portrait of my AI collaborator"
+                    className={styles.photo}
+                    height={200}
+                    preview={false}
+                    src="/images/agent.jpg"
+                    width={200}
+                />
+                <Typography.Paragraph className={styles.lead}>
+                    Hire Jan, hire the machine too. I work with a private AI assistant that runs on my own hardware. This
                 very website was built using it: from a conversation to a working site. The rig itself is engineered in
                 the open: <Typography.Link href={GITHUB_URL}>github.com/jindra12</Typography.Link>.
-            </Typography.Paragraph>
+                </Typography.Paragraph>
+            </Flex>
             <Flex className={styles.columns} gap={32} wrap>
                 <div className={styles.rig}>
                     <Typography.Title className={styles.subheading} level={3}>

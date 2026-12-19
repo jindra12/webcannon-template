@@ -37,6 +37,26 @@ export const AppLayout: React.FunctionComponent<{ children: React.ReactNode }> =
                     Jan Jindráček · Prague · built with the webcannon template and a private AI rig.
                 </Typography.Text>
             </Footer>
+            <div className={styles.antihero}>
+                <picture>
+                    <source
+                        media="(min-width: 1024px)"
+                        sizes="100vw"
+                        srcSet="/images/antihero-1920.webp 1920w, /images/antihero-2560.webp 2560w"
+                        type="image/webp"
+                    />
+                    <img
+                        alt=""
+                        aria-hidden
+                        className={styles.antiheroImage}
+                        decoding="async"
+                        height={1536}
+                        loading="lazy"
+                        src="/images/antihero-mobile.webp"
+                        width={2560}
+                    />
+                </picture>
+            </div>
         </Layout>
     );
 };

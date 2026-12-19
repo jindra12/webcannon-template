@@ -63,6 +63,19 @@ $headerHeight: 64px;
     color: #2a1f17 !important;
 }
 
+.antihero {
+    background: var(--bg);
+    height: clamp(180px, 26vh, 300px);
+    overflow: hidden;
+}
+
+.antiheroImage {
+    display: block;
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
+}
+
 .footer {
     background: var(--surface);
     color: var(--muted);
@@ -74,5 +87,9 @@ $headerHeight: 64px;
     .header,
     .footer {
         display: none;
+    }
+
+    .antihero img {
+        filter: grayscale(1) contrast(1.1);
     }
 }

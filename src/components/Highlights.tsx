@@ -3,6 +3,7 @@ import * as React from "react";
 import { Typography } from "antd";
 
 import { GITHUB_URL, NPM_URL } from "../constants";
+import { GitHubMark, NpmMark } from "./Marks";
 
 import styles from "./Highlights.module.scss";
 
@@ -10,8 +11,9 @@ export const Highlights: React.FunctionComponent = () => {
     return (
         <section className={styles.section} id="highlights">
             <Typography.Title level={2}>Public work</Typography.Title>
-            <Typography.Paragraph>
-                <Typography.Link href={GITHUB_URL}>github.com/jindra12</Typography.Link> ·{" "}
+            <Typography.Paragraph className={styles.linkRow}>
+                <GitHubMark />{" "}
+                <Typography.Link href={GITHUB_URL}>github.com/jindra12</Typography.Link> · <NpmMark />{" "}
                 <Typography.Link href={NPM_URL}>npmjs.com/~jindra12</Typography.Link>
             </Typography.Paragraph>
             <Typography.Paragraph>

@@ -8,6 +8,8 @@
 
 .lead {
     font-size: 18px;
+    flex: 1;
+    min-width: 260px;
 }
 
 .columns {
@@ -36,4 +38,13 @@
     .section {
         padding: 12px 0;
     }
+}
+
+.portraitRow {
+    margin-bottom: 24px;
+}
+
+.photo {
+    border: 1px solid var(--border);
+    object-fit: cover;
 }
