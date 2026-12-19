@@ -31,16 +31,15 @@ export const PublicContent: React.FunctionComponent = () => {
             </Typography.Paragraph>
             <Typography.Title level={3}>Education</Typography.Title>
             <Typography.Paragraph>
-                ČVUT FIT, Ing. 2021: usability improvements to JavaScript/ECMAScript (JonScript). ČVUT FIT, Bc. 2019:
-                pattern matching in C11.
+                Czech Technical University in Prague: Master&rsquo;s 2021 (thesis grew into JonScript, a programming
+                language I designed) and Bachelor&rsquo;s 2019.
             </Typography.Paragraph>
             <Typography.Title level={3}>Public work</Typography.Title>
             <Typography.Paragraph>
-                177 pull requests authored incl. 62 to liberland_frontend; 3,200+ commits (github.com/jindra12, active
-                since Sep 2015). npm packages: throw-expression (~5,700 downloads/week, zero-dependency TypeScript
-                implementation of the TC39 throw-expressions proposal: Throw, throwIfNull, throwIfUndefined,
-                throwIfFalsy with clean stack traces) and react-rss (~440 downloads/week, dependency-free RSS renderer
-                HOC). Author of JonScript, a prototypal-inheritance language transpiled to TypeScript.
+                Since 2015: 3,200+ public commits and 177 pull requests, including 62 updates to the web app of
+                Liberland, a self-declared virtual micro-nation where citizens used the site for real governance.
+                npm tools reused weekly: throw-expression (5,880 downloads last week) and react-rss. Designer of the
+                JonScript programming language.
             </Typography.Paragraph>
             <Typography.Title level={3}>The agent rig</Typography.Title>
             <Typography.Paragraph>

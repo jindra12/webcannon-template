@@ -1,6 +1,6 @@
 import * as React from "react";
 
-import { Flex, Image, List, Timeline, Typography } from "antd";
+import { Flex, Image, Timeline, Typography } from "antd";
 
 import { EDUCATION, EXPERIENCE } from "../constants";
 
@@ -45,18 +45,15 @@ export const AboutMe: React.FunctionComponent = () => {
                 }))}
             />
             <Typography.Title className={styles.subheading} level={3}>
-                Education
+                Education and how I think
             </Typography.Title>
-            <List
-                dataSource={EDUCATION}
-                renderItem={(item) => (
-                    <List.Item>
-                        <Typography.Text strong>{item.year}</Typography.Text>&nbsp;&nbsp;{item.degree}, thesis:{" "}
-                        {item.thesis}
-                    </List.Item>
-                )}
-                size="small"
-            />
+            <Typography.Paragraph>
+                I studied at the Czech Technical University in Prague, one of the leading computer science faculties in
+                Central Europe, earning a Bachelor&rsquo;s degree in 2019 and a Master&rsquo;s in 2021. My work ranged
+                from elegant ways of handling many cases in code to designing my own programming language, JonScript.
+                Because I focus on those underlying principles, my work outlives temporary trends, and I can explain
+                the technical parts patiently to non-technical partners.
+            </Typography.Paragraph>
         </section>
     );
 };
