@@ -28,37 +28,60 @@ export const BUILD_NOTE_BRANCH_URL = "https://github.com/jindra12/webcannon-temp
 
 export const THEME_STORAGE_KEY = "jan-jindracek-theme";
 
+export type OrgLink = {
+    href: string;
+    label: string;
+};
+
 export type ExperienceRow = {
+    links?: OrgLink[];
+    logo?: string;
+    notes: string;
+    organisation: string;
     period: string;
     role: string;
-    organisation: string;
-    notes: string;
 };
 
 export const EXPERIENCE: ExperienceRow[] = [
     {
         period: "Dec 2022 – present",
         role: "Senior Frontend Developer",
-        organisation: "VZP ČR",
+        links: [
+            { href: "https://www.vzp.cz", label: "vzp.cz" },
+            { href: "https://moje.vzp.cz", label: "MojeVZP" },
+            { href: "https://point.vzp.cz", label: "VZPPoint" },
+        ],
+        logo: "/images/org/vzp.png",
         notes: "TypeScript, React.js; MojeVZP, VZPPoint",
+        organisation: "VZP ČR",
     },
     {
         period: "Jun 2018 – Dec 2022",
         role: "Full-stack Developer",
-        organisation: "VZP ČR",
+        links: [{ href: "https://www.vzp.cz", label: "vzp.cz" }],
+        logo: "/images/org/vzp.png",
         notes: "Redux.js, frontend and backend",
+        organisation: "VZP ČR",
     },
     {
         period: "Oct 2024 – Oct 2025",
         role: "Software Engineer (contract)",
-        organisation: "Liberland",
+        links: [
+            { href: "https://liberland.org", label: "liberland.org" },
+            { href: "https://blockchain.liberland.org", label: "blockchain.liberland.org" },
+            { href: "https://nswap.io", label: "NSwap" },
+        ],
+        logo: "/images/org/liberland.svg",
         notes: "PolkadotJS, Ant Design, React, Ethereum, Thirdweb; blockchain.liberland.org, NSwap",
+        organisation: "Liberland",
     },
     {
         period: "2023",
         role: "IT contractor",
-        organisation: "Czech Pirate Party technical team",
+        links: [{ href: "https://majak.pirati.cz", label: "majak.pirati.cz" }],
+        logo: "/images/org/pirati.svg",
         notes: "Django backend and frontend; majak.pirati.cz (AO/New OVK system)",
+        organisation: "Czech Pirate Party technical team",
     },
     {
         period: "Since 17 Aug 2015",

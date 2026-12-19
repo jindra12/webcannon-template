@@ -12,11 +12,12 @@ export type ThemeState = {
 
 export const ThemeContext = React.createContext<ThemeState>({ dark: false, toggleDark: () => undefined });
 
+// Dark mode is the default look; light is the explicit opt-out.
 const readInitialTheme = (): boolean => {
     try {
-        return localStorage.getItem(THEME_STORAGE_KEY) === "dark";
+        return localStorage.getItem(THEME_STORAGE_KEY) !== "light";
     } catch {
-        return false;
+        return true;
     }
 };
 

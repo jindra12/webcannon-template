@@ -36,17 +36,38 @@ export const AboutMe: React.FunctionComponent = () => {
                 items={EXPERIENCE.map((item) => ({
                     children: (
                         <>
-                            <Typography.Text type="secondary">{item.period}</Typography.Text>
-                            <br />
-                            <strong>{item.role}</strong>, {item.organisation}. {item.notes}
+                            <Flex align="flex-start" gap={12}>
+                                {item.logo ? (
+                                    <img alt="" aria-hidden className={styles.orgLogo} src={item.logo} />
+                                ) : null}
+                                <span>
+                                    <Typography.Text type="secondary">{item.period}</Typography.Text>
+                                    <br />
+                                    <strong>{item.role}</strong>, {item.organisation}. {item.notes}
+                                    {(item.links || []).length > 0 ? (
+                                        <>
+                                            {" "}
+                                            {(item.links || []).map((link, index) => (
+                                                <React.Fragment key={link.href}>
+                                                    {index > 0 ? " · " : null}
+                                                    <Typography.Link href={link.href}>{link.label}</Typography.Link>
+                                                </React.Fragment>
+                                            ))}
+                                        </>
+                                    ) : null}
+                                </span>
+                            </Flex>
                         </>
                     ),
                     key: item.period,
                 }))}
             />
-            <Typography.Title className={styles.subheading} level={3}>
-                Education and how I think
-            </Typography.Title>
+            <Flex align="center" className={styles.eduHeading} gap={12}>
+                <img alt="" aria-hidden className={styles.orgLogo} src="/images/org/cvut.svg" />
+                <Typography.Title className={styles.subheading} level={3}>
+                    Education and how I think
+                </Typography.Title>
+            </Flex>
             <Typography.Paragraph>
                 I studied at the Czech Technical University in Prague, one of the leading computer science faculties in
                 Central Europe, earning a Bachelor&rsquo;s degree in 2019 and a Master&rsquo;s in 2021. My work ranged

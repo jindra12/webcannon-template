@@ -52,9 +52,11 @@ describe("Home shell", () => {
 
         cy.findByRole("heading", { name: "How this site is built" }).should("be.visible");
         cy.get('a[href="https://github.com/jindra12/webcannon-template/tree/rel/jan-jindracek"]').should("exist");
+    });
 
-        cy.findByRole("button", { name: "Switch to dark mode" }).click();
-        await settle();
+    it("defaults to dark mode, keeps the print button readable, toggles back to light", async () => {
+        await mountAt();
+
         cy.get("html").should("have.attr", "data-theme", "dark");
 
         // Dark-mode print button must stay readable: bark-brown text on light-green.
@@ -65,5 +67,9 @@ describe("Home shell", () => {
         cy.findByRole("button", { name: "Switch to light mode" }).click();
         await settle();
         cy.get("html").should("have.attr", "data-theme", "light");
+
+        cy.findByRole("button", { name: "Switch to dark mode" }).click();
+        await settle();
+        cy.get("html").should("have.attr", "data-theme", "dark");
     });
 });
