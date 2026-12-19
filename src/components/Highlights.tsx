@@ -14,8 +14,15 @@ export const Highlights: React.FunctionComponent = () => {
             <Typography.Title level={2}>Public work</Typography.Title>
             <Typography.Paragraph className={styles.linkRow}>
                 <GitHubMark />{" "}
-                <Typography.Link href={GITHUB_URL}>github.com/jindra12</Typography.Link> · <NpmMark />{" "}
-                <Typography.Link href={NPM_URL}>npmjs.com/~jindra12</Typography.Link>
+                <Typography.Link href={GITHUB_URL}>
+                    <span className={styles.fullLabel}>github.com/jindra12</span>
+                    <span className={styles.shortLabel}>GitHub</span>
+                </Typography.Link>{" "}
+                · <NpmMark />{" "}
+                <Typography.Link href={NPM_URL}>
+                    <span className={styles.fullLabel}>npmjs.com/~jindra12</span>
+                    <span className={styles.shortLabel}>npm</span>
+                </Typography.Link>
             </Typography.Paragraph>
             <Typography.Paragraph>
                 Since 2015 I have made more than 3,200 commits to public repositories and authored 177 pull requests.

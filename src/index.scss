@@ -169,6 +169,10 @@ h5.ant-typography {
         padding-block: 10pt;
     }
 
+    .orgLogoSpacer {
+        display: none !important;
+    }
+
     /* Print hides every image (logos, photos, marks, banners) unless explicitly exempted. */
     img,
     svg,

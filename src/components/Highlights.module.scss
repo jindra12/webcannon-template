@@ -21,3 +21,17 @@
     display: flex;
     gap: 8px;
 }
+
+.shortLabel {
+    display: none;
+}
+
+@media (max-width: 480px) {
+    .fullLabel {
+        display: none;
+    }
+
+    .shortLabel {
+        display: inline;
+    }
+}

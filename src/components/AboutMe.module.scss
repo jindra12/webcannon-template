@@ -9,6 +9,7 @@
 }
 
 .photo {
+    border-radius: 50%; /* owner directive: profile pics are round */
     border: 1px solid var(--border);
     object-fit: cover;
 }
