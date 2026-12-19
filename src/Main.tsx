@@ -1,6 +1,6 @@
 import * as React from "react";
 
-import { Route, Routes } from "react-router-dom";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 
 import { RouteErrorBoundary } from "./components/RouteErrorBoundary";
 import { RouteSurfaceSkeleton } from "./components/RouteSurfaceSkeleton";
@@ -21,12 +21,14 @@ const suspense = (Component: React.FunctionComponent) => () => (
 export const Main: React.FunctionComponent = () => {
     return (
         <React.Suspense fallback={<RouteSurfaceSkeleton />}>
-            <AppLayout>
-                <Routes>
-                    <Route Component={suspense(Home)} path={routes.home.route} />
-                    <Route Component={suspense(NotFound)} path={routes.notFound.route} />
-                </Routes>
-            </AppLayout>
+            <BrowserRouter>
+                <AppLayout>
+                    <Routes>
+                        <Route Component={suspense(Home)} path={routes.home.route} />
+                        <Route Component={suspense(NotFound)} path={routes.notFound.route} />
+                    </Routes>
+                </AppLayout>
+            </BrowserRouter>
         </React.Suspense>
     );
 };
