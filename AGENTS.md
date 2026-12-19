@@ -100,6 +100,9 @@ Standing design rules for every site branch. Imperative, paired don't/do:
 - No content wall under the footer. The pre-hydration/AI fallback (`.public-content` class) is NOT a second copy of the page: contact line plus at most one short paragraph there, full machine-readable detail lives in llms.txt / LLM.txt / JSON-LD. Hide the fallback block via a `js-ready` body class once hydration completes so sighted users never see it.
 - Favicon/app icons are site-specific: generate or author them for THIS site (theme-motif SVG preferred). Never inherit another project's icon (nswap-era leftovers etc.) just because the template shipped one.
 - Page `<title>` contains no em dashes (same spirit as ANTI-TELLS #7): separate clauses with `·`, commas or periods.
+- Links are ALWAYS visibly underlined, in both themes and for AntD Typography.Link too (antd strips/omits decoration; force `text-decoration-line: underline` explicitly, do not rely on UA defaults).
+- Section headings keep symmetric vertical rhythm: an h2/h3 inside a section must have equal margin-top and margin-bottom.
+- The printed/PDF version IS this website: `@media print` restyles the live DOM (hero shrinks, chrome like toggles/buttons hides, palette forced light, dark-mode variables overridden). Never build a separate parallel info-dump tree just for print; PublicContent is a pre-hydration/crawler fallback only and stays hidden in print once the app carries the content.
 
 ## Code hygiene
 
