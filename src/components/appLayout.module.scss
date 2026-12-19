@@ -40,6 +40,14 @@ $headerHeight: 64px;
     display: block;
 }
 
+@media (max-width: 420px) {
+    .brand {
+        font-size: 16px;
+        gap: 8px;
+        white-space: nowrap;
+    }
+}
+
 .printButton {
     white-space: nowrap;
 }
