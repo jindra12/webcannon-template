@@ -31,6 +31,11 @@
     .section {
         padding: 12px 0;
     }
+
+    /* The invisible alignment spacer must vanish too or it leaves a gap next to the OSVČ row. */
+    .orgLogoSpacer {
+        display: none;
+    }
 }
 
 .orgLogo {
