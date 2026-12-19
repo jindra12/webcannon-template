@@ -1,36 +1,50 @@
 import * as React from "react";
 
+const ITEM_SELECTOR = "h1, h2, h3, p, .ant-list-item, .ant-timeline-item, ol";
+const STAGGER_MS = 110;
+const MAX_DELAY_MS = 660;
+
 /**
- * One-shot scroll-into-view entrance for a section: fades and lifts children ~14px
- * once. Static under prefers-reduced-motion (see index.scss).
+ * Per-block entrance reveal: above-the-fold blocks appear line by line right after
+ * mount (small stagger); blocks further down wait until they scroll into view.
+ * Static under prefers-reduced-motion and in print (see index.scss).
  */
 export const Reveal: React.FunctionComponent<{ children: React.ReactNode; id?: string }> = (props) => {
     const ref = React.useRef<HTMLDivElement>(null);
-    const [visible, setVisible] = React.useState(false);
 
     React.useEffect(() => {
         const node = ref.current;
         if (!node || typeof IntersectionObserver === "undefined") {
-            setVisible(true);
             return;
         }
+        const items = Array.from(node.querySelectorAll<HTMLElement>(ITEM_SELECTOR));
+        items.forEach((item) => item.classList.add("reveal-item"));
+
         const observer = new IntersectionObserver(
             (entries) => {
                 entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        setVisible(true);
-                        observer.disconnect();
+                    if (!entry.isIntersecting) {
+                        return;
                     }
+                    const container = entry.target as HTMLElement;
+                    const batch = Array.from(
+                        container.querySelectorAll<HTMLElement>(".reveal-item:not(.reveal-visible)"),
+                    );
+                    batch.forEach((item, index) => {
+                        item.style.transitionDelay = `${Math.min(index * STAGGER_MS, MAX_DELAY_MS)}ms`;
+                        item.classList.add("reveal-visible");
+                    });
+                    observer.unobserve(container);
                 });
             },
-            { rootMargin: "0px 0px -10% 0px", threshold: 0.05 },
+            { rootMargin: "0px 0px -8% 0px", threshold: 0.05 },
         );
         observer.observe(node);
         return () => observer.disconnect();
     }, []);
 
     return (
-        <div className={visible ? "reveal reveal-visible" : "reveal"} id={props.id} ref={ref}>
+        <div className="reveal-group" id={props.id} ref={ref}>
             {props.children}
         </div>
     );
