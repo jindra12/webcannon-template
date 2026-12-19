@@ -1,10 +1,7 @@
-.appLogo {
-    color: #fff;
-    float: left;
-    font-size: 18px;
-    margin-right: 24px;
+$headerHeight: 64px;
+
+.layout {
+    background: var(--bg);
 }
 
-.menu {
-    min-width: 0;
-}
+.header {

@@ -33,7 +33,13 @@ export const Loader: React.FunctionComponent<LoaderProps> = (props) => {
     return (
         <>
             {props.children}
-            {props.error && <Alert type="warning" showIcon message="Refresh failed. The loaded data has been kept. Retry to update." />}
+            {props.error && (
+                <Alert
+                    type="warning"
+                    showIcon
+                    message="Refresh failed. The loaded data has been kept. Retry to update."
+                />
+            )}
         </>
     );
 };

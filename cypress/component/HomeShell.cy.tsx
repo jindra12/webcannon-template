@@ -4,6 +4,7 @@ import { act } from "react-dom/test-utils";
 import { createRoot, Root } from "react-dom/client";
 import { MemoryRouter } from "react-router-dom";
 
+import { AntProvider } from "../../src/components/AntProvider";
 import Main from "../../src/Main";
 
 // cypress/react's legacy mount throws on React.lazy suspension during the
@@ -19,7 +20,9 @@ const mountAt = async (path: string): Promise<Root> => {
     await act(async () => {
         root?.render(
             <MemoryRouter initialEntries={[path]}>
-                <Main />
+                <AntProvider>
+                    <Main />
+                </AntProvider>
             </MemoryRouter>,
         );
     });
@@ -30,25 +33,32 @@ const mountAt = async (path: string): Promise<Root> => {
     return root as Root;
 };
 
-const unmountAll = async () => {
+const settle = async () => {
     await act(async () => {
-        document.body.querySelectorAll("div").forEach((node) => node.remove());
+        await new Promise((resolve) => setTimeout(resolve, 50));
     });
 };
 
 describe("Home shell", () => {
-    it("renders the interactive homepage shell and navigates to /about", async () => {
-        // Warm the lazy route chunks first so the later in-test navigation never
-        // suspends inside a discrete (synchronous) click event.
-        await mountAt("/about");
-        cy.findByRole("heading", { name: "About" }).should("be.visible");
-        await unmountAll();
+    beforeEach(() => {
+        localStorage.removeItem("jan-jindracek-theme");
+    });
 
+    it("renders the portfolio shell with all sections and a working print action", async () => {
         await mountAt("/");
-        cy.findByRole("heading", { name: "Webcannon Site" }).should("be.visible");
 
-        cy.findByRole("link", { name: "Learn more about this site" }).click();
-        cy.findByRole("heading", { name: "About" }).should("be.visible");
-        cy.findByRole("heading", { name: "Webcannon Site" }).should("not.exist");
+        cy.findByRole("heading", { name: "Jan Jindráček", level: 1 }).should("be.visible");
+        cy.findByRole("heading", { name: /Here’s me/ }).should("be.visible");
+        cy.findByRole("heading", { name: /Here’s my agent/ }).should("be.visible");
+        cy.findByRole("link", { name: /jindra12\.underdark@gmail\.com/ }).should("exist");
+        cy.findByRole("button", { name: "Download PDF" }).should("be.visible");
+
+        cy.findByRole("button", { name: "Switch to dark mode" }).click();
+        await settle();
+        cy.get("html").should("have.attr", "data-theme", "dark");
+
+        cy.findByRole("button", { name: "Switch to light mode" }).click();
+        await settle();
+        cy.get("html").should("have.attr", "data-theme", "light");
     });
 });

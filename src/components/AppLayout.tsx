@@ -1,35 +1,39 @@
 import * as React from "react";
 
-import { Link, useLocation } from "react-router-dom";
+import { PrinterOutlined } from "@ant-design/icons";
+import { Button, Layout, Space, Typography } from "antd";
 
-import { Layout, Menu, Typography } from "antd";
+import { PERSON_NAME } from "../constants";
 
 import styles from "./appLayout.module.scss";
+import { ThemeToggle } from "./ThemeToggle";
 
 const { Content, Footer, Header } = Layout;
 
 export const AppLayout: React.FunctionComponent<{ children: React.ReactNode }> = (props) => {
-    const location = useLocation();
-    const selectedKey = location.pathname === "/about" ? "about" : "home";
-
     return (
-        <Layout className="app-layout">
-            <Header>
-                <Typography.Link href="/" className={styles.appLogo}>
-                    Webcannon
+        <Layout className={`app-layout ${styles.layout}`}>
+            <Header className={styles.header}>
+                <Typography.Link className={styles.brand} href="/">
+                    {PERSON_NAME}
                 </Typography.Link>
-                <Menu theme="dark" mode="horizontal" selectedKeys={[selectedKey]} className={styles.menu}>
-                    <Menu.Item key="home">
-                        <Link to="/">Home</Link>
-                    </Menu.Item>
-                    <Menu.Item key="about">
-                        <Link to="/about">About</Link>
-                    </Menu.Item>
-                </Menu>
+                <Space>
+                    <ThemeToggle />
+                    <Button
+                        className={styles.printButton}
+                        icon={<PrinterOutlined />}
+                        onClick={() => window.print()}
+                        type="primary"
+                    >
+                        Download PDF
+                    </Button>
+                </Space>
             </Header>
             <Content>{props.children}</Content>
-            <Footer>
-                <Typography.Text>Built with the webcannon template.</Typography.Text>
+            <Footer className={styles.footer}>
+                <Typography.Text>
+                    Jan Jindráček · Prague · built with the webcannon template and a private AI rig.
+                </Typography.Text>
             </Footer>
         </Layout>
     );

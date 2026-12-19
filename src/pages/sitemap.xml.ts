@@ -6,7 +6,7 @@ import { buildSiteUrl } from "../siteUrl";
 
 const SitemapXml = () => null;
 
-const PUBLIC_PATHS = ["", routes.about.getLink()];
+const PUBLIC_PATHS = [routes.home.getLink()];
 
 export const getServerSideProps = async ({ res }: GetServerSidePropsContext & { res: NextApiResponse }) => {
     const urls = PUBLIC_PATHS.map((path) => `  <url><loc>${buildSiteUrl(path)}</loc></url>`).join("\n");

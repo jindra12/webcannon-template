@@ -17,8 +17,9 @@ export type AppHeadProps = {
     ogType?: string;
 };
 
-const DEFAULT_TITLE = "Webcannon Site";
-const DEFAULT_DESCRIPTION = "A website built from the webcannon template.";
+const DEFAULT_TITLE = "Jan Jindráček — Senior Frontend & Full-stack Developer";
+const DEFAULT_DESCRIPTION =
+    "Jan Jindráček: senior frontend and full-stack developer in Prague, shipping with a private AI engineering rig.";
 const DEFAULT_PREVIEW_IMAGE = "/preview-image.png";
 
 export const AppHead: React.FunctionComponent<AppHeadProps> = (props) => {
@@ -36,7 +37,7 @@ export const AppHead: React.FunctionComponent<AppHeadProps> = (props) => {
             <meta charSet="utf-8" />
             <link rel="icon" href="/favicon.ico" />
             <meta name="viewport" content="width=device-width, initial-scale=1" />
-            <meta name="theme-color" content="#000000" />
+            <meta name="theme-color" content="#FDFCF8" />
             <meta name="robots" content={robotsValue} />
             <meta name="description" content={descriptionValue} />
             {AGENT_DISCOVERY_LINKS.map((link) => (
@@ -62,7 +63,11 @@ export const AppHead: React.FunctionComponent<AppHeadProps> = (props) => {
             <link rel="manifest" href="/manifest.json" />
             <title>{titleValue}</title>
             {(props.jsonLd || []).map((entry, index) => (
-                <script key={`jsonld-${index}`} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(entry) }} />
+                <script
+                    key={`jsonld-${index}`}
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{ __html: JSON.stringify(entry) }}
+                />
             ))}
         </Head>
     );

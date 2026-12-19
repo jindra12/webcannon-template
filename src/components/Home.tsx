@@ -1,18 +1,24 @@
 import * as React from "react";
 
-import { Space, Typography } from "antd";
-
-import { routes } from "../routes";
+import { AboutMe } from "./AboutMe";
+import { AgentSection } from "./AgentSection";
+import { ContactRow } from "./ContactRow";
+import { Hero } from "./Hero";
+import { Highlights } from "./Highlights";
+import { WorkingWithMe } from "./WorkingWithMe";
 
 const Home: React.FunctionComponent = () => {
     return (
-        <Space direction="vertical" size="large">
-            <Typography.Title level={1}>Webcannon Site</Typography.Title>
-            <Typography.Paragraph>
-                A generic website template derived from the Liberland marketplace frontend stack.
-            </Typography.Paragraph>
-            <Typography.Link href={routes.about.getLink()}>Learn more about this site</Typography.Link>
-        </Space>
+        <>
+            <Hero />
+            <main>
+                <AboutMe />
+                <Highlights />
+                <AgentSection />
+                <WorkingWithMe />
+                <ContactRow />
+            </main>
+        </>
     );
 };
 

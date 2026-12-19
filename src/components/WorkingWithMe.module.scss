@@ -1,0 +1,15 @@
+.section {
+    background: var(--surface);
+    border-radius: 14px;
+    margin: 32px auto 8px;
+    max-width: 960px;
+    padding: 24px 24px 8px;
+}
+
+@media print {
+    .section {
+        background: transparent;
+        border-radius: 0;
+        padding: 12px 0;
+    }
+}

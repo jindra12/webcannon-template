@@ -11,13 +11,18 @@ const buildOpenApiJson = (): DiscoveryManifest => ({
     openapi: "3.1.0",
     info: {
         description: "HTML-first public surface. Every in-app path renders the same single-page application shell.",
-        title: "Webcannon Site API",
+        title: "Jan Jindráček Site API",
         version: "1.0.0",
     },
     paths: {
         "/": {
             get: {
-                responses: { "200": { content: { "text/html": {}, "text/markdown": {} }, description: "Application shell with SSR content." } },
+                responses: {
+                    "200": {
+                        content: { "text/html": {}, "text/markdown": {} },
+                        description: "Application shell with SSR content.",
+                    },
+                },
                 summary: "Readable HTML/markdown of any page",
             },
         },
@@ -27,14 +32,20 @@ const buildOpenApiJson = (): DiscoveryManifest => ({
 const buildApiCatalog = (): DiscoveryManifest => ({
     links: [
         { anchor: buildSiteUrl("/"), href: buildSiteUrl("/"), rel: "service-root", types: ["text/html"] },
-        { anchor: buildSiteUrl("/openapi.json"), href: buildSiteUrl("/openapi.json"), rel: "service-desc", types: ["application/json"] },
+        {
+            anchor: buildSiteUrl("/openapi.json"),
+            href: buildSiteUrl("/openapi.json"),
+            rel: "service-desc",
+            types: ["application/json"],
+        },
         { anchor: buildSiteUrl("/llms.txt"), href: buildSiteUrl("/llms.txt"), rel: "help", types: ["text/plain"] },
     ],
 });
 
 const buildAiCatalog = (): DiscoveryManifest => ({
-    name: "webcannon-template",
-    description: "Generic website template. Read the plain-text guide at /LLM.txt for machine-friendly navigation.",
+    name: "jan-jindracek",
+    description:
+        "Jan Jindráček, senior frontend and full-stack developer in Prague, with a private AI engineering rig. Read the plain-text guide at /LLM.txt.",
     endpoints: [buildSiteUrl("/"), buildSiteUrl("/openapi.json"), buildSiteUrl("/llms.txt")],
 });
 

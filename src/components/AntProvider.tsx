@@ -1,11 +1,50 @@
 import * as React from "react";
 
-import { App as AntApp, ConfigProvider } from "antd";
+import { App as AntApp, ConfigProvider, theme } from "antd";
+
+import { THEME_STORAGE_KEY } from "../constants";
+import { applyDomTheme } from "../utils";
+
+export type ThemeState = {
+    dark: boolean;
+    toggleDark: () => void;
+};
+
+export const ThemeContext = React.createContext<ThemeState>({ dark: false, toggleDark: () => undefined });
+
+const readInitialTheme = (): boolean => {
+    try {
+        return localStorage.getItem(THEME_STORAGE_KEY) === "dark";
+    } catch {
+        return false;
+    }
+};
 
 export const AntProvider: React.FunctionComponent<{ children: React.ReactNode }> = (props) => {
+    const [dark, setDark] = React.useState(readInitialTheme);
+
+    React.useEffect(() => {
+        applyDomTheme(dark);
+    }, [dark]);
+
+    const toggleDark = () => {
+        const next = !dark;
+        localStorage.setItem(THEME_STORAGE_KEY, next ? "dark" : "light");
+        setDark(next);
+    };
+
     return (
-        <ConfigProvider>
-            <AntApp>{props.children}</AntApp>
-        </ConfigProvider>
+        <ThemeContext.Provider value={{ dark, toggleDark }}>
+            <ConfigProvider
+                theme={{
+                    algorithm: dark ? theme.darkAlgorithm : theme.defaultAlgorithm,
+                    token: { colorPrimary: dark ? "#9CC79A" : "#4C7A48", fontSize: 17 },
+                }}
+            >
+                <AntApp>{props.children}</AntApp>
+            </ConfigProvider>
+        </ThemeContext.Provider>
     );
 };
+
+export default AntProvider;
