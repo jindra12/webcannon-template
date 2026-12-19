@@ -39,7 +39,9 @@ export const AboutMe: React.FunctionComponent = () => {
                             <Flex align="flex-start" gap={12}>
                                 {item.logo ? (
                                     <img alt="" aria-hidden className={styles.orgLogo} src={item.logo} />
-                                ) : null}
+                                ) : (
+                                    <span aria-hidden className={styles.orgLogoSpacer} />
+                                )}
                                 <span>
                                     <Typography.Text type="secondary">{item.period}</Typography.Text>
                                     <br />

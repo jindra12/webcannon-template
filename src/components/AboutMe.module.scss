@@ -43,3 +43,13 @@
 .eduHeading {
     margin-bottom: 8px;
 }
+
+/* Keeps text aligned with logo rows that have no logo. */
+.orgLogoSpacer {
+    display: inline-block;
+    flex: none;
+    height: 28px;
+    margin-top: 2px;
+    max-width: 48px;
+    width: 48px;
+}
