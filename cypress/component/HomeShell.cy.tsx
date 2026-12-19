@@ -2,14 +2,13 @@ import * as React from "react";
 import { act } from "react-dom/test-utils";
 
 import { createRoot, Root } from "react-dom/client";
-import { MemoryRouter } from "react-router-dom";
-
 import { AntProvider } from "../../src/components/AntProvider";
 import Main from "../../src/Main";
 
 // cypress/react's legacy mount throws on React.lazy suspension during the
 // synchronous initial render, so the spec drives a concurrent root itself.
-const mountAt = async (path: string): Promise<Root> => {
+// No MemoryRouter here: Main owns its own BrowserRouter since the prod fix.
+const mountAt = async (): Promise<Root> => {
     const container = document.createElement("div");
     document.body.appendChild(container);
     let root: Root | undefined;
@@ -19,11 +18,9 @@ const mountAt = async (path: string): Promise<Root> => {
     });
     await act(async () => {
         root?.render(
-            <MemoryRouter initialEntries={[path]}>
-                <AntProvider>
-                    <Main />
-                </AntProvider>
-            </MemoryRouter>,
+            <AntProvider>
+                <Main />
+            </AntProvider>,
         );
     });
     await act(async () => {
@@ -45,7 +42,7 @@ describe("Home shell", () => {
     });
 
     it("renders the portfolio shell with all sections and a working print action", async () => {
-        await mountAt("/");
+        await mountAt();
 
         cy.findByRole("heading", { name: "Jan Jindráček", level: 1 }).should("be.visible");
         cy.findByRole("heading", { name: /Here’s me/ }).should("be.visible");
