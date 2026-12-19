@@ -35,7 +35,7 @@ export const AppHead: React.FunctionComponent<AppHeadProps> = (props) => {
     return (
         <Head>
             <meta charSet="utf-8" />
-            <link rel="icon" href="/favicon.ico" />
+            <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
             <meta name="viewport" content="width=device-width, initial-scale=1" />
             <meta name="theme-color" content="#FDFCF8" />
             <meta name="robots" content={robotsValue} />
