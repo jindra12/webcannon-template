@@ -79,7 +79,7 @@ export const EXPERIENCE: ExperienceRow[] = [
         period: "2023",
         role: "IT contractor",
         links: [{ href: "https://majak.pirati.cz", label: "majak.pirati.cz" }],
-        logo: "/images/org/pirati.svg",
+        logo: "/images/org/pirati.png",
         notes: "Django backend and frontend; majak.pirati.cz (AO/New OVK system)",
         organisation: "Czech Pirate Party technical team",
     },
