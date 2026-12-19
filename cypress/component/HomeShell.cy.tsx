@@ -52,6 +52,17 @@ describe("Home shell", () => {
 
         cy.findByRole("heading", { name: "How this site is built" }).should("be.visible");
         cy.get('a[href="https://github.com/jindra12/webcannon-template/tree/rel/jan-jindracek"]').should("exist");
+
+        // Education logo plate must be vertically centered on its heading text.
+        cy.get("#education-heading").then(($heading) => {
+            const headingBox = $heading[0].getBoundingClientRect();
+            const logo = document.querySelector("#education-heading")?.parentElement?.querySelector("img");
+            expect(logo, "education logo exists").to.exist;
+            const logoBox = (logo as HTMLImageElement).getBoundingClientRect();
+            const headingCenter = headingBox.top + headingBox.height / 2;
+            const logoCenter = logoBox.top + logoBox.height / 2;
+            expect(Math.abs(headingCenter - logoCenter)).to.be.lessThan(3);
+        });
     });
 
     it("defaults to dark mode, keeps the print button readable, toggles back to light", async () => {

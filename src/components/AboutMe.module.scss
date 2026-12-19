@@ -33,11 +33,16 @@
 }
 
 .orgLogo {
-    height: 28px;
+    /* White plate keeps any logo readable on both themes. */
+    background: #fff;
+    border: 1px solid var(--border);
+    box-sizing: border-box;
+    flex: none;
+    height: 36px;
     margin-top: 2px;
-    max-width: 48px;
     object-fit: contain;
-    width: auto;
+    padding: 3px;
+    width: 36px;
 }
 
 .eduHeading {
@@ -48,8 +53,12 @@
 .orgLogoSpacer {
     display: inline-block;
     flex: none;
-    height: 28px;
+    height: 36px;
     margin-top: 2px;
-    max-width: 48px;
-    width: 48px;
+    width: 36px;
+}
+
+/* Education heading: mirror the h3 bottom margin so the plate centers on the text. */
+.eduHeading img {
+    margin-bottom: 0.6em;
 }

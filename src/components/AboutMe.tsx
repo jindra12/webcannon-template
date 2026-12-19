@@ -66,7 +66,7 @@ export const AboutMe: React.FunctionComponent = () => {
             />
             <Flex align="center" className={styles.eduHeading} gap={12}>
                 <img alt="" aria-hidden className={styles.orgLogo} src="/images/org/cvut.svg" />
-                <Typography.Title className={styles.subheading} level={3}>
+                <Typography.Title className={styles.subheading} id="education-heading" level={3}>
                     Education and how I think
                 </Typography.Title>
             </Flex>
