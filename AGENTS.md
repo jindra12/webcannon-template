@@ -88,6 +88,15 @@ Standing design rules for every site branch. Imperative, paired don't/do:
 13. No generic FAQ accordion ("Can I cancel anytime?"). FAQ only if there are real questions to answer.
 14. No Inter-by-default when the brand wants character: pick a deliberate pairing.
 15. Perfectly responsive + forgettable = failure. Each page needs one opinionated choice (weird pairing, asymmetric hero, real photography with genuine shadows).
+16. No border-radius by default. Actively remove rounded corners from cards, buttons, images unless there is a very specific reason the radius must exist (e.g. the photo itself demands softness and it is justified in a code comment). Sharp or single-digit radii only.
+17. Links are not AntD-default blue. Style links as text color + underline so they read in BOTH light and dark mode; never let them be unreadable on dark. Handle every state: `:hover`, `:focus-visible`, `:active`, `:visited` (visited subtly distinguished, never neon).
+18. No `<table>` unless truly tabular data that cannot live any other way (they overflow on mobile). Prefer AntD display components used creatively: Descriptions, Timeline, Steps, Statistic, List with custom render. If a table survives, make it horizontally scrollable with min-widths.
+19. Decorative imagery obeys the hero rule: no random leaf/plant icon stickers scattered on sections. One photographic/image treatment per site theme, placed deliberately.
+20. Page content animates: paragraphs/sections get a restrained entrance motion (small translate/fade on scroll-into-view, ~300ms, once). The "no animation" directive means the HERO stays static, not the whole page. Respect `prefers-reduced-motion`.
+
+## Content hygiene
+
+- One paragraph covers one unique topic, always. Sweep every branch for duplicated/near-duplicated paragraphs (facts repeated across sections) and deduplicate to a single canonical paragraph before deploy.
 
 ## Code hygiene
 
