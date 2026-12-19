@@ -19,7 +19,8 @@ export type AppHeadProps = {
 
 const DEFAULT_TITLE = "Webcannon Site";
 const DEFAULT_DESCRIPTION = "A website built from the webcannon template.";
-const DEFAULT_PREVIEW_IMAGE = "/preview-image.png";
+// Preview image is per-site; AppHead only emits OG/Twitter image tags when one exists.
+const DEFAULT_PREVIEW_IMAGE = "";
 
 export const AppHead: React.FunctionComponent<AppHeadProps> = (props) => {
     const titleValue = props.title || DEFAULT_TITLE;
@@ -47,15 +48,15 @@ export const AppHead: React.FunctionComponent<AppHeadProps> = (props) => {
             ))}
             <meta property="og:title" content={titleValue} />
             <meta property="og:description" content={descriptionValue} />
-            <meta property="og:image" content={imageUrl} />
-            <meta property="og:image:alt" content={imageAlt} />
+            {imageUrl && <meta property="og:image" content={imageUrl} />}
+            {imageUrl && <meta property="og:image:alt" content={imageAlt} />}
             {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
             <meta property="og:type" content={ogType} />
             <meta name="twitter:card" content="summary_large_image" />
             <meta name="twitter:title" content={titleValue} />
             <meta name="twitter:description" content={descriptionValue} />
-            <meta name="twitter:image" content={imageUrl} />
-            <meta name="twitter:image:alt" content={imageAlt} />
+            {imageUrl && <meta name="twitter:image" content={imageUrl} />}
+            {imageUrl && <meta name="twitter:image:alt" content={imageAlt} />}
             {canonicalUrl && <meta name="twitter:url" content={canonicalUrl} />}
             {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
             <link rel="apple-touch-icon" href="/logo192.png" />
