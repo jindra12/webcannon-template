@@ -32,9 +32,9 @@
         padding: 12px 0;
     }
 
-    /* The invisible alignment spacer must vanish too or it leaves a gap next to the OSVČ row. */
+    /* The invisible alignment spacer must vanish too; !important because its base rule sits later in the file. */
     .orgLogoSpacer {
-        display: none;
+        display: none !important;
     }
 }
 
