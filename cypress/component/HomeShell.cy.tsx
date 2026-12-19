@@ -57,6 +57,11 @@ describe("Home shell", () => {
         await settle();
         cy.get("html").should("have.attr", "data-theme", "dark");
 
+        // Dark-mode print button must stay readable: bark-brown text on light-green.
+        cy.findByRole("button", { name: "Download PDF" })
+            .should("have.css", "color", "rgb(42, 31, 23)")
+            .and("have.css", "background-color", "rgb(156, 199, 154)");
+
         cy.findByRole("button", { name: "Switch to light mode" }).click();
         await settle();
         cy.get("html").should("have.attr", "data-theme", "light");
