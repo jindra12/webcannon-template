@@ -13,30 +13,13 @@ export const BuildNote: React.FunctionComponent = () => {
                     How this site is built
                 </Typography.Title>
                 <Typography.Paragraph>
-                    This page runs on{" "}
-                    <Typography.Link href={BUILD_NOTE_REPO_URL}>webcannon-template</Typography.Link>
-                    , a turnkey Next.js site scaffold maintained on Jan&rsquo;s private machine. The live version
-                    deploys from the{" "}
-                    <Typography.Link href={BUILD_NOTE_BRANCH_URL}>rel/jan-jindracek</Typography.Link> branch of
-                    that repository.
-                </Typography.Paragraph>
-                <ol className={styles.steps}>
-                    <li>
-                        The site is authored on the Oracle rig: Jan&rsquo;s AI agent writes the components
-                        against his own CV documents.
-                    </li>
-                    <li>
-                        Typecheck, lint and Cypress component tests run on a Contabo test bench before anything
-                        ships.
-                    </li>
-                    <li>
-                        The green branch is deployed behind nginx with automatic HTTPS, no third-party hosting
-                        involved.
-                    </li>
-                </ol>
-                <Typography.Paragraph>
-                    Same pipeline, same privacy rules apply to your project: it can be built and hosted entirely
-                    on private hardware.
+                    I used an automated pipeline to write, test and deploy this site. I guided the process by giving my
+                    AI my professional documents and a conversation. The site lives on hardware I own, so there are no
+                    monthly rental fees behind it. It runs on{" "}
+                    <Typography.Link href={BUILD_NOTE_REPO_URL}>webcannon-template</Typography.Link>, deployed from
+                    the{" "}
+                    <Typography.Link href={BUILD_NOTE_BRANCH_URL}>rel/jan-jindracek</Typography.Link> branch of that
+                    repository.
                 </Typography.Paragraph>
         </section>
     );

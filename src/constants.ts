@@ -14,7 +14,8 @@ export const AGENT_DISCOVERY_LINKS = [
 
 export const PERSON_NAME = "Jan Jindráček";
 export const PERSON_JOB_TITLE = "Senior Frontend & Full-stack Developer";
-export const HERO_TAGLINE = "Senior Frontend & Full-stack Developer · Prague · works with his private AI rig";
+export const HERO_TAGLINE =
+    "Software, built calmly and privately. I work with my own AI assistant.";
 
 export const CONTACT_EMAIL = "jindra12.underdark@gmail.com";
 export const CONTACT_PHONE_TEL = "+420724163293";

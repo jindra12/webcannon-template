@@ -21,13 +21,13 @@ export const AboutMe: React.FunctionComponent = () => {
                 />
                 <div className={styles.intro}>
                     <Typography.Paragraph>
-                        Software developer focused on web applications, developer experience and pragmatic delivery.
-                        TypeScript and React across the full stack, plus Python (Django), C#, .NET Core and Payload CMS.
-                        Based in Prague, independent since 17 August 2015. Czech (native) and English (fluent working).
+                        I am a senior web developer based in Prague. I have been an independent professional since
+                        2015. I hold a Master&rsquo;s degree in information technology. I focus on building
+                        reliable, accessible digital tools and I am comfortable explaining technical things in plain
+                        language.
                     </Typography.Paragraph>
                     <Typography.Paragraph>
-                        Everything below&rsquo;s &ldquo;Here&rsquo;s my agent&rdquo; section describes the AI rig I
-                        build with daily.
+                        More about the other half of the team below, in &ldquo;Here&rsquo;s my agent&rdquo;.
                     </Typography.Paragraph>
                 </div>
             </Flex>

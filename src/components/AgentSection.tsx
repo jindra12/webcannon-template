@@ -9,44 +9,42 @@ import styles from "./AgentSection.module.scss";
 const RIG_FACTS = [
     [
         "The box",
-        "AMD GPU (ROCm) plus 128 GB RAM and a CPU-only specialist lane, bare metal in Prague. Self-hosted everything, no cloud dependencies, no per-token billing surprises.",
+        "A dedicated machine in Prague with a powerful graphics card and 128 GB of memory. Everything runs on hardware the client can point at, no cloud bills and no surprise fees.",
     ],
     [
-        "Inference router",
-        "llama-swap hot-swaps resident models on demand: Qwen-family chat/coding models at up to 512K context, plus fine-tuned specialists.",
+        "Model lineup",
+        "Several current open-weight AI models are kept resident, one of them able to read an entire book at once (up to 512 thousand tokens of context).",
     ],
     [
-        "CPU specialists",
-        "Deep-research synthesis (MiroThinker), translation (Hy-MT2-30B), quick subtasks (MiniCPM), orchestrated under one main reasoning model.",
+        "Specialists",
+        "Helpers tuned for specific jobs: deep-research synthesis, translation between languages, and quick everyday tasks.",
     ],
     [
-        "Image/video lane",
-        "ComfyUI with FLUX-class image models and Wan video; custom trained/abliterated models where off-the-shelf won't cut it.",
+        "Image and video",
+        "It draws illustrations and renders video whenever a project needs visuals, all generated locally.",
     ],
     [
-        "Knowledge layer",
-        "Local RAG (Qdrant plus embedding model) grounds every agent session in project facts, with anti-hallucination discipline enforced across all copilots.",
+        "Grounded answers",
+        "Before answering it reads source documents, so results stay grounded in facts instead of guesses.",
     ],
     [
-        "Autonomous workers",
-        "Scheduled agent tasks, headless deep-research sessions, multi-agent site-building pipelines.",
+        "Automation",
+        "It works overnight on scheduled jobs: research batches, tests, documentation, and full pipelines like this very website.",
     ],
 ];
-
 const VALUE_PROPS = [
-    "Privacy-first: nothing leaves the box unless the client needs it. Your code and product never become third-party training data.",
-    "Safety: sensitive code never touches third-party APIs; everything runs on hardware the client can point at.",
-    "No subscription costs: self-hosted inference means no per-seat or per-token fees layered onto your project.",
-    "Actively maintained on the open-weights wave: the stack tracks current models, not last year's API pricing.",
+    "Privacy-first: your data stays with me. It never becomes part of any public training set.",
+    "Safety: sensitive work never touches third-party services; everything runs on my own hardware.",
+    "No subscription costs: my setup has none, so none get passed on to you.",
+    "Actively maintained: I follow the latest open models closely, so you always get current capabilities.",
 ];
-
 export const AgentSection: React.FunctionComponent = () => {
     return (
         <section className={styles.section} id="here-is-my-agent">
             <Typography.Title level={2}>Here&rsquo;s my agent</Typography.Title>
             <Typography.Paragraph className={styles.lead}>
-                Hire Jan, hire the machine too. Jan runs a private AI engineering infrastructure (&ldquo;Oracle of
-                Prague&rdquo;) on bare metal in Prague and builds with it daily. The whole rig is itself engineered in
+                Hire Jan, hire the machine too. I work with a private AI assistant that runs on my own hardware. This
+                very website was built using it: from a conversation to a working site. The rig itself is engineered in
                 the open: <Typography.Link href={GITHUB_URL}>github.com/jindra12</Typography.Link>.
             </Typography.Paragraph>
             <Flex className={styles.columns} gap={32} wrap>
@@ -68,9 +66,8 @@ export const AgentSection: React.FunctionComponent = () => {
                         <Typography.Paragraph key={prop}>{prop}</Typography.Paragraph>
                     ))}
                     <Typography.Paragraph>
-                        Practical output: rapid prototyping, code archaeology across huge repos, overnight research
-                        batches, generated docs/tests, end-to-end site generation, TTS/voice work, music, SVG and video.
-                        Turnkey proof:{" "}
+                        What it does for your project: heavy research questions answered overnight, translations, full
+                        written reports, drawings and videos, and websites delivered end to end. Proof, turnkey:{" "}
                         <Typography.Link href="https://github.com/jindra12/webcannon-template">
                             webcannon-template
                         </Typography.Link>

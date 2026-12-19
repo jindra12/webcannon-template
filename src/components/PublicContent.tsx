@@ -17,10 +17,9 @@ export const PublicContent: React.FunctionComponent = () => {
                 <a href={LINKEDIN_URL}>LinkedIn</a> · <a href={GITHUB_URL}>GitHub</a> · <a href={NPM_URL}>npm</a>
             </Typography.Paragraph>
             <Typography.Paragraph>
-                Software developer focused on web applications, developer experience and pragmatic delivery.
-                TypeScript/React across the full stack, plus Python (Django), C#, .NET Core and Payload CMS. Independent
-                since 17 August 2015. Czech (native), English (fluent working). Works remotely/WFH with his private AI
-                engineering rig: you effectively hire a force multiplier.
+                Senior web developer based in Prague, independent since 17 August 2015. Master&rsquo;s degree from CTU
+                Prague (FIT). Focuses on reliable, accessible digital tools and explains technical things in plain
+                language. Czech (native), English (fluent working). Prefers remote work.
             </Typography.Paragraph>
             <Typography.Title level={3}>Experience</Typography.Title>
             <Typography.Paragraph>
@@ -54,10 +53,9 @@ export const PublicContent: React.FunctionComponent = () => {
             </Typography.Paragraph>
             <Typography.Title level={3}>Working with me</Typography.Title>
             <Typography.Paragraph>
-                Remote/WFH preferred. Rate ~1,100 CZK/hour (≈175–180k CZK/month invoiced as OSVČ, ≈136k CZK/month net
-                equivalent after taxes and insurance, real-expense route). Also open to free open-source collaboration
-                and smaller side work. Contact: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>, tel{" "}
-                {CONTACT_PHONE_DISPLAY}.
+                Prefers remote work. Range for contract projects: 1,100–1,400 CZK per hour. Also open to smaller
+                specialized tasks and open-source collaboration. Contact:{" "}
+                <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>, tel {CONTACT_PHONE_DISPLAY}.
             </Typography.Paragraph>
         </div>
     );
