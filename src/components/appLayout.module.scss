@@ -5,3 +5,39 @@ $headerHeight: 64px;
 }
 
 .header {
+    align-items: center;
+    background: var(--surface);
+    display: flex;
+    height: $headerHeight;
+    justify-content: space-between;
+    line-height: $headerHeight;
+    padding: 0 24px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.brand {
+    color: var(--text);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 20px;
+    margin: 0;
+}
+
+.printButton {
+    white-space: nowrap;
+}
+
+.footer {
+    background: var(--surface);
+    color: var(--muted);
+    margin-top: 48px;
+    text-align: center;
+}
+
+@media print {
+    .header,
+    .footer {
+        display: none;
+    }
+}
