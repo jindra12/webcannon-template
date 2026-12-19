@@ -52,9 +52,9 @@ export const AgentSection: React.FunctionComponent = () => {
                     width={200}
                 />
                 <Typography.Paragraph className={styles.lead}>
-                    Hire Jan, hire the machine too. I work with a private AI assistant that runs on my own hardware. This
-                very website was built using it: from a conversation to a working site. The rig itself is engineered in
-                the open: <Typography.Link href={GITHUB_URL}>github.com/jindra12</Typography.Link>.
+                    Hire Jan, hire the machine too. I work with a private AI assistant that runs on my own hardware.
+                    This very website was built using it: from a conversation to a working site. The rig itself is
+                    engineered in the open: <Typography.Link href={GITHUB_URL}>github.com/jindra12</Typography.Link>.
                 </Typography.Paragraph>
             </Flex>
             <Flex className={styles.columns} gap={32} wrap>

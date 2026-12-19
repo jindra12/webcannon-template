@@ -3,9 +3,10 @@ import * as React from "react";
 import { Typography } from "antd";
 
 import { GITHUB_URL, NPM_URL } from "../constants";
-import { GitHubMark, NpmMark } from "./Marks";
 
 import styles from "./Highlights.module.scss";
+import { GitHubMark, NpmMark } from "./Marks";
+
 
 export const Highlights: React.FunctionComponent = () => {
     return (
