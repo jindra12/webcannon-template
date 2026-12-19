@@ -5,7 +5,6 @@ import { Flex, Typography } from "antd";
 import { GITHUB_URL } from "../constants";
 
 import styles from "./AgentSection.module.scss";
-import { LeafAccent } from "./LeafAccent";
 
 const RIG_FACTS = [
     [
@@ -44,7 +43,6 @@ const VALUE_PROPS = [
 export const AgentSection: React.FunctionComponent = () => {
     return (
         <section className={styles.section} id="here-is-my-agent">
-            <LeafAccent className={styles.leaf} />
             <Typography.Title level={2}>Here&rsquo;s my agent</Typography.Title>
             <Typography.Paragraph className={styles.lead}>
                 Hire Jan, hire the machine too. Jan runs a private AI engineering infrastructure (&ldquo;Oracle of

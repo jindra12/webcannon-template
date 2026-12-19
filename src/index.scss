@@ -31,7 +31,64 @@ h4 {
 }
 
 a {
-    color: var(--accent);
+    color: var(--text);
+    text-decoration-line: underline;
+    text-underline-offset: 3px;
+
+    &:hover {
+        color: var(--accent);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+    }
+
+    &:active {
+        color: var(--muted);
+    }
+
+    &:visited {
+        color: var(--muted);
+    }
+}
+
+/* AntD Typography.Link renders as a.ant-typography with its own token colors; keep it readable in both themes. */
+a.ant-typography {
+    color: var(--text);
+
+    &:hover {
+        color: var(--accent);
+    }
+
+    &:visited {
+        color: var(--muted);
+    }
+}
+
+.js-ready .public-content {
+    display: none;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+        opacity 300ms ease-out,
+        transform 300ms ease-out;
+}
+
+.reveal-visible {
+    opacity: 1;
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
 }
 
 .public-content {
@@ -62,6 +119,16 @@ a {
 
     .interactive-app {
         display: none;
+    }
+
+    .js-ready .public-content {
+        display: block;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
     }
 
     .public-content {

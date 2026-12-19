@@ -17,7 +17,6 @@
 .overlay {
     align-self: flex-end;
     background: rgba(26, 18, 10, 0.45);
-    border-radius: 14px;
     color: #fdfcf8;
     margin: 0 auto 48px;
     max-width: 960px;
@@ -38,13 +37,6 @@
     margin-bottom: 0 !important;
 }
 
-.leaf {
-    color: rgba(253, 252, 248, 0.55);
-    position: absolute;
-    right: 24px;
-    top: 24px;
-    width: 140px;
-}
 
 @media print {
     .hero {

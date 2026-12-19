@@ -5,7 +5,6 @@ import { Typography } from "antd";
 import { HERO_TAGLINE, PERSON_NAME } from "../constants";
 
 import styles from "./Hero.module.scss";
-import { LeafAccent } from "./LeafAccent";
 
 export const Hero: React.FunctionComponent = () => {
     return (
@@ -46,7 +45,6 @@ export const Hero: React.FunctionComponent = () => {
                 </Typography.Title>
                 <Typography.Paragraph className={styles.tagline}>{HERO_TAGLINE}</Typography.Paragraph>
             </div>
-            <LeafAccent className={styles.leaf} />
         </header>
     );
 };

@@ -38,7 +38,13 @@ export const AntProvider: React.FunctionComponent<{ children: React.ReactNode }>
             <ConfigProvider
                 theme={{
                     algorithm: dark ? theme.darkAlgorithm : theme.defaultAlgorithm,
-                    token: { colorPrimary: dark ? "#9CC79A" : "#4C7A48", fontSize: 17 },
+                    token: {
+                        colorPrimary: dark ? "#9CC79A" : "#4C7A48",
+                        // Links read as text color (underline carries them), never antd blue.
+                        colorLink: dark ? "#F5EFE4" : "#3E2B1E",
+                        colorLinkHover: dark ? "#9CC79A" : "#4C7A48",
+                        fontSize: 17,
+                    },
                 }}
             >
                 <AntApp>{props.children}</AntApp>
