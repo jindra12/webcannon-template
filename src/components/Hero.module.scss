@@ -27,7 +27,7 @@
 
 .name {
     color: inherit !important;
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: inherit;
     margin-bottom: 8px !important;
 }
 
@@ -39,7 +39,28 @@
 
 
 @media print {
+    /* Print shows the hero text block, not the photo. */
     .hero {
+        background: #fff;
+        display: block;
+        height: auto;
+        overflow: visible;
+    }
+
+    .hero img,
+    picture {
         display: none;
+    }
+
+    .overlay {
+        background: none;
+        color: #000;
+        margin: 0 auto 12pt;
+        max-width: none;
+        padding: 0;
+    }
+
+    .tagline {
+        color: #000 !important;
     }
 }

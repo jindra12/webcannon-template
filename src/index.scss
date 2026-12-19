@@ -77,11 +77,13 @@ a.ant-typography {
     }
 }
 
-/* Symmetric heading rhythm inside sections. */
+/* Heading rhythm: no top margin on any title level, equal bottom. */
 h1.ant-typography,
 h2.ant-typography,
-h3.ant-typography {
-    margin-block: 0.7em;
+h3.ant-typography,
+h4.ant-typography,
+h5.ant-typography {
+    margin-block: 0 0.6em;
 }
 
 .js-ready .public-content {
