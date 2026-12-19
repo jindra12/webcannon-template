@@ -15,6 +15,8 @@ export const AppLayout: React.FunctionComponent<{ children: React.ReactNode }> =
         <Layout className={`app-layout ${styles.layout}`}>
             <Header className={styles.header}>
                 <Typography.Link className={styles.brand} href="/">
+                    {/* Site mark doubles as logo; both it and the name link home. */}
+                    <img alt="" aria-hidden className={styles.logo} height={24} src="/favicon.svg" width={24} />
                     {PERSON_NAME}
                 </Typography.Link>
                 <Space>

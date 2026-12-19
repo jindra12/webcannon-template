@@ -9,8 +9,7 @@ export const WorkingWithMe: React.FunctionComponent = () => {
         <section className={styles.section} id="working-with-me">
             <Typography.Title level={2}>Working with me</Typography.Title>
             <Typography.Paragraph>
-                Preferred setup is remote/WFH. Preferred rate: ~1,100 CZK/hour, which invoices at roughly 175&ndash;180k
-                CZK/month as OSVČ (&asymp;136k CZK/month net equivalent after taxes and insurance, real-expense route).
+                Preferred setup is remote/WFH. Preferred range: ~1,100&ndash;1,400 CZK/hour invoiced as OSV&#268;.
                 Also genuinely open to free open-source collaboration and smaller side work.
             </Typography.Paragraph>
         </section>

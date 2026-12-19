@@ -56,14 +56,32 @@ a {
 /* AntD Typography.Link renders as a.ant-typography with its own token colors; keep it readable in both themes. */
 a.ant-typography {
     color: var(--text);
+    text-decoration-line: underline;
+    text-underline-offset: 3px;
 
     &:hover {
         color: var(--accent);
     }
 
+    &:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+    }
+
+    &:active {
+        color: var(--muted);
+    }
+
     &:visited {
         color: var(--muted);
     }
+}
+
+/* Symmetric heading rhythm inside sections. */
+h1.ant-typography,
+h2.ant-typography,
+h3.ant-typography {
+    margin-block: 0.7em;
 }
 
 .js-ready .public-content {
@@ -108,7 +126,17 @@ a.ant-typography {
 @media print {
     @page {
         size: A4;
-        margin: 18mm 16mm;
+        margin: 14mm 14mm;
+    }
+
+    /* The printed version IS the website, restyled for paper. */
+    [data-theme="dark"] {
+        --bg: #ffffff;
+        --text: #000000;
+        --muted: #444444;
+        --accent: #2f5a2c;
+        --surface: #ffffff;
+        --border: #bbbbbb;
     }
 
     body {
@@ -117,12 +145,14 @@ a.ant-typography {
         font-size: 11pt;
     }
 
-    .interactive-app {
-        display: none;
+    .ant-layout-header,
+    .ant-layout-footer,
+    .public-content {
+        display: none !important;
     }
 
-    .js-ready .public-content {
-        display: block;
+    .hero {
+        height: 240px;
     }
 
     .reveal {
@@ -131,17 +161,19 @@ a.ant-typography {
         transition: none;
     }
 
-    .public-content {
-        border-top: none;
-        color: #000;
-        font-size: 11pt;
-        margin: 0;
-        max-width: none;
-        padding: 0;
+    section {
+        break-inside: auto;
+        padding-block: 10pt;
+    }
 
-        h1 {
-            color: #000;
-            font-size: 18pt;
-        }
+    h1,
+    h2,
+    h3 {
+        break-after: avoid;
+    }
+
+    li,
+    tr {
+        break-inside: avoid;
     }
 }

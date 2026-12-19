@@ -9,7 +9,6 @@ import styles from "./BuildNote.module.scss";
 export const BuildNote: React.FunctionComponent = () => {
     return (
         <section aria-labelledby="build-note-heading" className={styles.buildNote}>
-            <div className={styles.inner}>
                 <Typography.Title id="build-note-heading" level={2}>
                     How this site is built
                 </Typography.Title>
@@ -39,7 +38,6 @@ export const BuildNote: React.FunctionComponent = () => {
                     Same pipeline, same privacy rules apply to your project: it can be built and hosted entirely
                     on private hardware.
                 </Typography.Paragraph>
-            </div>
         </section>
     );
 };
