@@ -166,6 +166,26 @@ h3.ant-typography {
         padding-block: 10pt;
     }
 
+    /* Print is always light mode: kill dark-mode grays everywhere except the hero photo scrim. */
+    body *:not(.hero):not(.hero *) {
+        background-color: transparent !important;
+        color: #000 !important;
+    }
+
+    a {
+        color: #000 !important;
+        text-decoration-line: underline;
+    }
+
+    p,
+    .ant-typography,
+    .ant-list-item,
+    .ant-timeline-item,
+    blockquote,
+    figure {
+        break-inside: avoid;
+    }
+
     h1,
     h2,
     h3 {

@@ -25,7 +25,11 @@ $headerHeight: 64px;
     font-size: 20px;
     gap: 10px;
     margin: 0;
-    text-decoration-line: none;
+
+    /* Logo+name brand is the one un-underlined link; double class outranks the global underline rules. */
+    &.brand {
+        text-decoration-line: none;
+    }
 
     &:hover {
         color: var(--accent);
