@@ -53,6 +53,9 @@ describe("Home shell", () => {
         cy.findByRole("link", { name: /jindra12\.underdark@gmail\.com/ }).should("exist");
         cy.findByRole("button", { name: "Download PDF" }).should("be.visible");
 
+        cy.findByRole("heading", { name: "How this site is built" }).should("be.visible");
+        cy.get('a[href="https://github.com/jindra12/webcannon-template/tree/rel/jan-jindracek"]').should("exist");
+
         cy.findByRole("button", { name: "Switch to dark mode" }).click();
         await settle();
         cy.get("html").should("have.attr", "data-theme", "dark");

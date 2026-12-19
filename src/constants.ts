@@ -23,6 +23,9 @@ export const LINKEDIN_URL = "https://www.linkedin.com/in/jan-jindr%C3%A1%C4%8Dek
 export const GITHUB_URL = "https://github.com/jindra12";
 export const NPM_URL = "https://www.npmjs.com/~jindra12";
 
+export const BUILD_NOTE_REPO_URL = "https://github.com/jindra12/webcannon-template";
+export const BUILD_NOTE_BRANCH_URL = "https://github.com/jindra12/webcannon-template/tree/rel/jan-jindracek";
+
 export const THEME_STORAGE_KEY = "jan-jindracek-theme";
 
 export type ExperienceRow = {
