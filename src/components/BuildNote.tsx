@@ -26,8 +26,14 @@ export const BuildNote: React.FunctionComponent = () => {
                         The site is authored on the Oracle rig: Jan&rsquo;s AI agent writes the components
                         against his own CV documents.
                     </li>
-                    <li>Typecheck, lint and Cypress component tests run on a Contabo test bench before anything ships.</li>
-                    <li>The green branch is deployed behind nginx with automatic HTTPS, no third-party hosting involved.</li>
+                    <li>
+                        Typecheck, lint and Cypress component tests run on a Contabo test bench before anything
+                        ships.
+                    </li>
+                    <li>
+                        The green branch is deployed behind nginx with automatic HTTPS, no third-party hosting
+                        involved.
+                    </li>
                 </ol>
                 <Typography.Paragraph>
                     Same pipeline, same privacy rules apply to your project: it can be built and hosted entirely
