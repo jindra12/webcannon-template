@@ -101,7 +101,7 @@ Standing design rules for every site branch. Imperative, paired don't/do:
 - Favicon/app icons are site-specific: generate or author them for THIS site (theme-motif SVG preferred). Never inherit another project's icon (nswap-era leftovers etc.) just because the template shipped one.
 - Page `<title>` contains no em dashes (same spirit as ANTI-TELLS #7): separate clauses with `·`, commas or periods.
 - Links are ALWAYS visibly underlined, in both themes and for AntD Typography.Link too (antd strips/omits decoration; force `text-decoration-line: underline` explicitly, do not rely on UA defaults).
-- Section headings keep symmetric vertical rhythm: an h2/h3 inside a section must have equal margin-top and margin-bottom.
+- All titles (every h* level) carry zero margin-top; bottom margin stays as the only vertical separator.
 - The printed/PDF version IS this website: `@media print` restyles the live DOM (hero shrinks, chrome like toggles/buttons hides, palette forced light, dark-mode variables overridden). Never build a separate parallel info-dump tree just for print; PublicContent is a pre-hydration/crawler fallback only and stays hidden in print once the app carries the content.
 - Print pagination never splits content mid-thought: paragraphs, list items, timeline entries and similar blocks get `break-inside: avoid`; headings use `break-after: avoid`. No halved paragraphs across pages, ever.
 - Printing always renders the LIGHT palette regardless of the reader's active theme (override CSS variables AND component colors); dark-mode grays are unreadable on paper.
