@@ -169,6 +169,13 @@ h5.ant-typography {
         padding-block: 10pt;
     }
 
+    /* Print hides every image (logos, photos, marks, banners) unless explicitly exempted. */
+    img,
+    svg,
+    picture {
+        display: none !important;
+    }
+
     /* Print is always light mode: kill dark-mode grays everywhere except the hero photo scrim. */
     body *:not(.hero):not(.hero *) {
         background-color: transparent !important;
