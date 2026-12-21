@@ -7,6 +7,8 @@ import { RouteSurfaceSkeleton } from "./components/RouteSurfaceSkeleton";
 import { routes } from "./routes";
 
 const Home = React.lazy(() => import("./components/Home"));
+const Articles = React.lazy(() => import("./components/Articles"));
+const ArticleDetail = React.lazy(() => import("./components/ArticleDetail"));
 const NotFound = React.lazy(() => import("./components/NotFound"));
 const AppLayout = React.lazy(() => import("./components/AppLayout"));
 
@@ -25,6 +27,8 @@ export const Main: React.FunctionComponent = () => {
                 <AppLayout>
                     <Routes>
                         <Route Component={suspense(Home)} path={routes.home.route} />
+                        <Route Component={suspense(Articles)} path={routes.articles.route} />
+                        <Route Component={suspense(ArticleDetail)} path={routes.articleDetail.route} />
                         <Route Component={suspense(NotFound)} path={routes.notFound.route} />
                     </Routes>
                 </AppLayout>

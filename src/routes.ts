@@ -3,6 +3,16 @@ const home = {
     getLink: () => "/",
 };
 
+const articles = {
+    route: "/articles",
+    getLink: () => "/articles",
+};
+
+const articleDetail = {
+    route: "/articles/:id",
+    getLink: (id: string) => `/articles/${id}`,
+};
+
 const notFound = {
     route: "*",
     getLink: () => "/",
@@ -10,5 +20,7 @@ const notFound = {
 
 export const routes = {
     home,
+    articles,
+    articleDetail,
     notFound,
 };

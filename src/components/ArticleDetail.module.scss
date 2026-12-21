@@ -1,0 +1,25 @@
+.page {
+    margin: 0 auto;
+    max-width: 760px;
+    padding: 32px 24px 64px;
+}
+
+.hero {
+    border-radius: 10px;
+    display: block;
+    margin-bottom: 24px;
+    width: 100%;
+}
+
+.perex {
+    font-size: 1.1em;
+    opacity: 0.85;
+}
+
+.content {
+    line-height: 1.7;
+
+    :global(h2) { margin-top: 1.6em; }
+    :global(pre) { overflow-x: auto; padding: 12px; }
+    :global(img) { max-width: 100%; }
+}

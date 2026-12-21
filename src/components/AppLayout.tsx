@@ -20,6 +20,7 @@ export const AppLayout: React.FunctionComponent<{ children: React.ReactNode }> =
                     {PERSON_NAME}
                 </Typography.Link>
                 <Space>
+                    <Typography.Link href="/articles">Articles</Typography.Link>
                     <ThemeToggle />
                     <Button
                         className={styles.printButton}
