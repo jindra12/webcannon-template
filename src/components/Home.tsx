@@ -1,8 +1,8 @@
 import * as React from "react";
 
 import { AboutMe } from "./AboutMe";
-import { Announcement } from "./Announcement";
 import { AgentSection } from "./AgentSection";
+import { Announcement } from "./Announcement";
 import { BuildNote } from "./BuildNote";
 import { ContactRow } from "./ContactRow";
 import { Hero } from "./Hero";
