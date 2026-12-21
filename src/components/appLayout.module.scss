@@ -7,10 +7,18 @@ $headerHeight: 64px;
     min-height: 100vh;
 }
 
+/* Main fills all height between the sticky header and the footer. */
 .layout :global(.ant-layout-content) {
     display: flex;
     flex: 1;
     flex-direction: column;
+}
+
+.drawerBody {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
 }
 
 .header {
@@ -67,7 +75,7 @@ $headerHeight: 64px;
     }
 }
 
-[data-theme="dark"] .printButton:global(.ant-btn-primary) {
+:global([data-theme="dark"]) .printButton:global(.ant-btn-primary) {
     background-color: #9cc79a !important;
     color: #2a1f17 !important;
 }

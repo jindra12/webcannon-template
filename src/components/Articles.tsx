@@ -6,6 +6,7 @@ import { SearchOutlined } from "@ant-design/icons";
 import { Input, List, Typography } from "antd";
 
 import styles from "./Articles.module.scss";
+import { NativeShareButton } from "./NativeShareButton";
 
 interface ArticleItem {
     _id: string;
@@ -58,7 +59,10 @@ const Articles: React.FunctionComponent = () => {
                 dataSource={data?.items ?? []}
                 locale={{ emptyText: "Nothing found — try different words." }}
                 renderItem={(item) => (
-                    <List.Item className={styles.item}>
+                    <List.Item
+                        actions={[<NativeShareButton key="share" text={item.perex} title={item.title} />]}
+                        className={styles.item}
+                    >
                         <img alt="" className={styles.thumb} height={72} src={item.image} width={96} />
                         <List.Item.Meta
                             description={item.perex}

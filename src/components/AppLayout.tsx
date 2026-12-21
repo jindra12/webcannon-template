@@ -70,7 +70,7 @@ export const AppLayout: React.FunctionComponent<{ children: React.ReactNode }> =
                 </picture>
             </div>
             <Drawer onClose={() => setMenuOpen(false)} open={menuOpen} placement="right" width={260}>
-                <Space direction="vertical" size="middle" style={{ width: "100%" }}>
+                <Space className={styles.drawerBody} direction="vertical" size="middle">
                     <Link onClick={() => setMenuOpen(false)} to="/articles">Articles</Link>
                     <Button block icon={<PrinterOutlined />} onClick={() => window.print()} type="primary">
                         Download PDF

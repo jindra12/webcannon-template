@@ -45,6 +45,19 @@
     color: #2a1f17 !important;
 }
 
+.item :global(.ant-btn-primary) {
+    background-color: #4c7a48 !important;
+    border-color: #4c7a48 !important;
+    color: #fdfcf8 !important;
+    height: 36px;
+}
+
+:global([data-theme="dark"]) .item :global(.ant-btn-primary) {
+    background-color: #9cc79a !important;
+    border-color: #9cc79a !important;
+    color: #2a1f17 !important;
+}
+
 .backLink {
     display: inline-block;
     margin-top: 32px;
