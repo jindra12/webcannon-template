@@ -39,7 +39,7 @@ function getClient(): Promise<MongoClient> {
     return clientPromise;
 }
 
-export async function articlesCollection(): Promise<Collection> {
+export async function articlesCollection(): Promise<Collection<Article>> {
     const client = await getClient();
     const db: Db = client.db(DB_NAME);
     const col = db.collection<Article>("articles");
