@@ -1,9 +1,9 @@
 import * as React from "react";
 
-import { Typography } from "antd";
 import DOMPurify from "dompurify";
 import { marked } from "marked";
 import { useParams } from "react-router-dom";
+import { Typography } from "antd";
 
 import styles from "./ArticleDetail.module.scss";
 

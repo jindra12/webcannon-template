@@ -1,8 +1,8 @@
 import * as React from "react";
 
-import { Input, List, Space, Typography } from "antd";
 import { SearchOutlined } from "@ant-design/icons";
 import { Link } from "react-router-dom";
+import { Input, List, Typography } from "antd";
 
 import styles from "./Articles.module.scss";
 
