@@ -1,7 +1,7 @@
 /* eslint-disable import/no-default-export */
 import { randomUUID } from "crypto";
 
-import { ObjectID } from "bson";
+import { ObjectId } from "bson";
 import type { NextApiRequest, NextApiResponse } from "next";
 
 import { articlesCollection, Draft } from "../../../../lib/mongo";
@@ -34,9 +34,9 @@ const handler = async (request: NextApiRequest, response: NextApiResponse) => {
     const body = (request.body ?? {}) as Record<string, unknown>;
     const articleId = String(body.articleId ?? "");
     const action = String(body.action ?? "");
-    let oid: ObjectID;
+    let oid: ObjectId;
     try {
-        oid = new ObjectID(articleId);
+        oid = new ObjectId(articleId);
     } catch {
         response.status(400).json({ error: "articleId must be an object id." });
         return;

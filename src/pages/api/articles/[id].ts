@@ -1,5 +1,5 @@
 /* eslint-disable import/no-default-export */
-import { ObjectID } from "bson";
+import { ObjectId } from "bson";
 import type { NextApiRequest, NextApiResponse } from "next";
 
 import { articlesCollection } from "../../../lib/mongo";
@@ -14,9 +14,9 @@ const handler = async (request: NextApiRequest, response: NextApiResponse) => {
     const col = await articlesCollection();
     const raw = request.query.id;
     const id = typeof raw === "string" ? raw : Array.isArray(raw) ? raw[0] : "";
-    let oid: ObjectID;
+    let oid: ObjectId;
     try {
-        oid = new ObjectID(id);
+        oid = new ObjectId(id);
     } catch {
         response.status(400).json({ error: "Not an object id." });
         return;
