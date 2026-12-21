@@ -26,9 +26,9 @@ const handler = async (request: NextApiRequest, response: NextApiResponse) => {
     if (request.method === "GET") {
         const q = typeof request.query.q === "string" ? request.query.q.trim() : "";
         const page = Math.max(1, parseInt(String(request.query.page ?? "1"), 10) || 1);
-        const limit = Math.min(MAX_LIMIT, Math.max(1, parseInt(String(request.query.limit ?? String(DEFAULT_LIMIT)), 10) || DEFAULT_LIMIT));
+        const rawLimit = parseInt(String(request.query.limit ?? String(DEFAULT_LIMIT)), 10) || DEFAULT_LIMIT;
+        const limit = Math.min(MAX_LIMIT, Math.max(1, rawLimit));
         const filter = q ? { $text: { $search: q } } : {};
-        const sort = q ? { score: { $meta: "textScore" } } : { createdAt: -1 };
         const [items, total] = await Promise.all([
             col.find(filter, { projection: { content: 0 } })
                 .sort(q ? ({ $meta: "textScore" } as Record<string, unknown>) : { createdAt: -1 })
