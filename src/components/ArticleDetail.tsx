@@ -11,6 +11,7 @@ import styles from "./ArticleDetail.module.scss";
 import { NativeShareButton } from "./NativeShareButton";
 
 interface ArticleDoc {
+    publishedAt?: number | null;
     title: string;
     perex: string;
     hero: string;
@@ -57,7 +58,7 @@ const ArticleDetail: React.FunctionComponent = () => {
 
     return (
         <main className={styles.page}>
-            <img alt="" className={styles.hero} src={shown.hero} />
+            <div className={styles.hero}><img alt="" className={styles.heroImage} src={shown.hero} /></div>
             <div className={`${styles.topRow} ${styles.bodyTop}`}>
                 <Typography.Title className={styles.title} level={1}>
                     {shown.title}
@@ -66,7 +67,12 @@ const ArticleDetail: React.FunctionComponent = () => {
                 <NativeShareButton className={styles.shareButton} text={shown.perex} title={shown.title} />
             </div>
             <div className={styles.bodyColumn}>
-                <Typography.Paragraph className={styles.perex}>{shown.perex}</Typography.Paragraph>
+                {shown.publishedAt ? (
+                <Typography.Text className={styles.published} type="secondary">
+                    Published {new Date(shown.publishedAt).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}
+                </Typography.Text>
+            ) : null}
+            <Typography.Paragraph className={styles.perex}>{shown.perex}</Typography.Paragraph>
                 {/* Content is author-supplied markdown, sanitized before injection. */}
                 <div
                     className={styles.content}

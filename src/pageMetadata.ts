@@ -4,7 +4,14 @@ const SITE_TITLE = "Jan Jindráček · Senior Frontend & Full-stack Developer";
 const SITE_DESCRIPTION =
     "Jan Jindráček: senior frontend and full-stack developer in Prague (TypeScript, React, Django). Ships with a private AI engineering rig, so you hire a force multiplier.";
 
-export const buildIndexMetadata = (requestPath: string): IndexPageProps => {
+export const buildIndexMetadata = (requestPath: string, announcement?: { title: string; content: string } | null): IndexPageProps => {
+    if (requestPath === "/") {
+        return {
+            canonicalPath: "/",
+            description: `${announcement.title}: ${announcement.content.replace(/[#*`\n]+/g, " ").trim().slice(0, 200)}`,
+            title: `${announcement.title} · Jan Jindráček`,
+        };
+    }
     if (requestPath.startsWith("/articles")) {
         return {
             canonicalPath: requestPath,

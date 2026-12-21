@@ -16,6 +16,7 @@
     }
 }
 
+/* Same height as the main page hero. */
 .hero {
     /* Full-bleed hero: breaks out of the reading column to the viewport edges. */
     display: block;
@@ -25,6 +26,13 @@
     position: relative;
     transform: translateX(-50%);
     width: 100vw;
+}
+
+.heroImage {
+    display: block;
+    height: clamp(420px, 62vh, 720px);
+    object-fit: cover;
+    width: 100%;
 }
 
 .bodyTop {
@@ -62,4 +70,8 @@
     :global(h2) { margin-top: 1.6em; }
     :global(pre) { overflow-x: auto; padding: 12px; }
     :global(img) { max-width: 100%; }
+}
+.published {
+    display: block;
+    margin-bottom: 8px;
 }

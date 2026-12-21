@@ -1,6 +1,7 @@
 import * as React from "react";
 
 import { AboutMe } from "./AboutMe";
+import { Announcement } from "./Announcement";
 import { AgentSection } from "./AgentSection";
 import { BuildNote } from "./BuildNote";
 import { ContactRow } from "./ContactRow";
@@ -13,6 +14,7 @@ const Home: React.FunctionComponent = () => {
     return (
         <>
             <Hero />
+            <Announcement />
             <main>
                 <Reveal><AboutMe /></Reveal>
                 <Reveal><Highlights /></Reveal>

@@ -8,9 +8,17 @@ import { CONTACT_EMAIL, CONTACT_PHONE_DISPLAY, GITHUB_URL, LINKEDIN_URL, NPM_URL
  * Real, visible SSR HTML for crawlers and AI readers until hydration replaces it with the
  * interactive app. Doubles as the print/PDF resume.
  */
-export const PublicContent: React.FunctionComponent = () => {
+type PublicContentProps = { announcement?: { title: string; content: string } | null };
+
+export const PublicContent: React.FunctionComponent<PublicContentProps> = (props) => {
     return (
         <div className="public-content">
+            {props.announcement ? (
+                <>
+                    <Typography.Title level={1}>{props.announcement.title}</Typography.Title>
+                    <Typography.Paragraph>{props.announcement.content}</Typography.Paragraph>
+                </>
+            ) : null}
             <Typography.Title level={1}>Jan Jindráček, Senior Frontend & Full-stack Developer</Typography.Title>
             <Typography.Paragraph>
                 Prague, Czechia · {CONTACT_EMAIL} · {CONTACT_PHONE_DISPLAY} · born 6 July 1996 ·{" "}

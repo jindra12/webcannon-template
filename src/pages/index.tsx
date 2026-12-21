@@ -7,6 +7,7 @@ import { Dynamic } from "../Dynamic";
 import { buildIndexMetadata } from "../pageMetadata";
 
 export type IndexPageProps = {
+    announcement?: { title: string; content: string } | null;
     canonicalPath: string;
     description: string;
     title: string;
@@ -14,8 +15,16 @@ export type IndexPageProps = {
 
 export const getServerSideProps = async ({ req }: { req: { url?: string } }) => {
     const pathname = (req.url || "/").split("?")[0];
+    let announcement: { title: string; content: string } | null = null;
+    try {
+        const base = process.env.REACT_APP_BASE_URL || `http://127.0.0.1:${process.env.PORT || 6000}`;
+        const response = await fetch(`${base}/api/announcement`);
+        if (response.ok) announcement = await response.json();
+    } catch {
+        announcement = null;
+    }
 
-    return { props: buildIndexMetadata(pathname) };
+    return { props: { ...buildIndexMetadata(pathname, announcement), announcement } };
 };
 
 const personJsonLd = {
@@ -49,7 +58,7 @@ const IndexPage: React.FunctionComponent<IndexPageProps> = (props) => {
             <div className="interactive-app">
                 <Dynamic />
             </div>
-            <PublicContent />
+            <PublicContent announcement={props.announcement} />
         </>
     );
 };

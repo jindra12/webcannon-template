@@ -49,3 +49,13 @@ export async function articlesCollection(): Promise<Collection<Article>> {
     await col.createIndex({ createdAt: -1 });
     return col;
 }
+export interface Announcement {
+    title: string;
+    content: string;
+    updatedAt: number;
+}
+
+export async function announcementCollection(): Promise<Collection<Announcement>> {
+    const client = await getClient();
+    return client.db(DB_NAME).collection<Announcement>("announcement");
+}

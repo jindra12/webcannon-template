@@ -1,0 +1,19 @@
+.banner {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 24px;
+}
+
+.inner {
+    margin: 0 auto;
+    max-width: 860px;
+
+    h1 {
+        font-size: 1.4em;
+        margin-bottom: 0.4em;
+    }
+
+    p {
+        margin-bottom: 0;
+    }
+}

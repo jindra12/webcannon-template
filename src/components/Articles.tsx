@@ -13,6 +13,7 @@ interface ArticleItem {
     title: string;
     perex: string;
     image: string;
+    publishedAt?: number | null;
     createdAt: number;
 }
 
@@ -67,7 +68,17 @@ const Articles: React.FunctionComponent = () => {
                     >
                         <img alt="" className={styles.thumb} height={72} src={item.image} width={96} />
                         <List.Item.Meta
-                            description={item.perex}
+                            description={(
+                                <>
+                                    {item.publishedAt ? (
+                                        <Typography.Text type="secondary">
+                                            Published {new Date(item.publishedAt).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}
+                                        </Typography.Text>
+                                    ) : null}
+                                    <br />
+                                    {item.perex}
+                                </>
+                            )}
                             title={<Link to={`/articles/${item._id}`}>{item.title}</Link>}
                         />
                     </List.Item>

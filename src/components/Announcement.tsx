@@ -1,0 +1,34 @@
+import * as React from "react";
+
+import { Typography } from "antd";
+import DOMPurify from "dompurify";
+import { marked } from "marked";
+
+import styles from "./Announcement.module.scss";
+
+type AnnouncementDoc = { title: string; content: string };
+
+export const Announcement: React.FunctionComponent = () => {
+    const [announcement, setAnnouncement] = React.useState<AnnouncementDoc | null>(null);
+
+    React.useEffect(() => {
+        let cancelled = false;
+        fetch("/api/announcement")
+            .then(async (response) => (response.ok ? response.json() : null))
+            .then((json) => { if (!cancelled && json) setAnnouncement(json); })
+            .catch(() => { /* silent: banner is optional */ });
+        return () => { cancelled = true; };
+    }, []);
+
+    if (!announcement) return null;
+    return (
+        <section className={styles.banner}>
+            <div className={styles.inner}>
+                {/* Author-supplied markdown, sanitized before injection. */}
+                <div dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(marked.parse(announcement.content) as string) }} />
+            </div>
+        </section>
+    );
+};
+
+export default Announcement;
