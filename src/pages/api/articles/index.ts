@@ -28,7 +28,13 @@ const handler = async (request: NextApiRequest, response: NextApiResponse) => {
         const page = Math.max(1, parseInt(String(request.query.page ?? "1"), 10) || 1);
         const rawLimit = parseInt(String(request.query.limit ?? String(DEFAULT_LIMIT)), 10) || DEFAULT_LIMIT;
         const limit = Math.min(MAX_LIMIT, Math.max(1, rawLimit));
-        const filter = q ? { $text: { $search: q } } : {};
+        const fromParam = typeof request.query.from === "string" ? Date.parse(request.query.from) : NaN;
+        const toParam = typeof request.query.to === "string" ? Date.parse(request.query.to) : NaN;
+        const publishedFilter: Record<string, number> = {};
+        if (!Number.isNaN(fromParam)) publishedFilter.$gte = fromParam;
+        if (!Number.isNaN(toParam)) publishedFilter.$lte = toParam;
+        const filter: Record<string, unknown> = q ? { $text: { $search: q } } : {};
+        if (Object.keys(publishedFilter).length > 0) filter.publishedAt = publishedFilter;
         const [items, total] = await Promise.all([
             col.find(filter, { projection: { content: 0 } })
                 .sort(q ? { score: { $meta: "textScore" } } : { createdAt: -1 })
