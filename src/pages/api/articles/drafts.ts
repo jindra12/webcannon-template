@@ -1,7 +1,8 @@
 /* eslint-disable import/no-default-export */
+import { randomUUID } from "crypto";
+
 import { ObjectID } from "bson";
 import type { NextApiRequest, NextApiResponse } from "next";
-import { randomUUID } from "crypto";
 
 import { articlesCollection, Draft } from "../../../../lib/mongo";
 
