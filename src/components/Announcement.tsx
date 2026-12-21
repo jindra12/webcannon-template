@@ -1,6 +1,5 @@
 import * as React from "react";
 
-import { Typography } from "antd";
 import DOMPurify from "dompurify";
 import { marked } from "marked";
 
@@ -25,7 +24,9 @@ export const Announcement: React.FunctionComponent = () => {
         <section className={styles.banner}>
             <div className={styles.inner}>
                 {/* Author-supplied markdown, sanitized before injection. */}
-                <div dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(marked.parse(announcement.content) as string) }} />
+                <div
+                    dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(marked.parse(announcement.content) as string) }}
+                />
             </div>
         </section>
     );
