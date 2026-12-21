@@ -96,7 +96,8 @@ const handler = async (request: NextApiRequest, response: NextApiResponse) => {
     }
 
     if (action === "publish") {
-        let source: Partial<Draft> & Record<string, string> = {};
+        type DraftPatch = Partial<Pick<Draft, "title" | "perex" | "hero" | "image" | "content">>;
+    let source: DraftPatch = {};
         if (draftId) {
             if (index < 0) {
                 response.status(404).json({ error: "No such draft." });
