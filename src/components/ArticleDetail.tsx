@@ -2,7 +2,7 @@ import * as React from "react";
 
 import { Link, useParams } from "react-router-dom";
 
-import { Typography } from "antd";
+import { Tag, Typography } from "antd";
 import DOMPurify from "dompurify";
 import { marked } from "marked";
 
@@ -55,7 +55,7 @@ const ArticleDetail: React.FunctionComponent = () => {
             <div className={styles.topRow}>
                 <Typography.Title className={styles.title} level={1}>
                     {shown.title}
-                    {draftId ? <Typography.Tag color="orange">Draft</Typography.Tag> : null}
+                    {draftId ? <Tag color="orange">Draft</Tag> : null}
                 </Typography.Title>
                 <NativeShareButton className={styles.shareButton} text={shown.perex} title={shown.title} />
             </div>
