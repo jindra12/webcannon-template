@@ -7,9 +7,8 @@ import { Button, Tag, Typography } from "antd";
 import DOMPurify from "dompurify";
 import { marked } from "marked";
 
-import { NativeShareButton } from "./NativeShareButton";
-
 import styles from "./ArticleDetail.module.scss";
+import { NativeShareButton } from "./NativeShareButton";
 
 interface ArticleDoc {
     title: string;
