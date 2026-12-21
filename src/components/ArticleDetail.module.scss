@@ -50,8 +50,17 @@
 .topRow {
     align-items: flex-start;
     display: flex;
+    flex-wrap: wrap;
     gap: 12px;
     justify-content: space-between;
+}
+
+/* Mobile: the share button takes its own full-width row under a bigger title. */
+@media (max-width: 799px) {
+    .topRow > :global(.ant-space),
+    .topRow > div:last-child {
+        width: 100%;
+    }
 }
 
 .title {

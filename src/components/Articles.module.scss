@@ -21,3 +21,14 @@
     flex-shrink: 0;
     object-fit: cover;
 }
+/* Mobile: share action wraps to its own line so the title keeps full width. */
+@media (max-width: 639px) {
+    .item {
+        flex-wrap: wrap;
+    }
+
+    .item :global(.ant-list-item-action) {
+        margin-left: 0;
+        width: 100%;
+    }
+}
