@@ -109,6 +109,10 @@ Standing design rules for every site branch. Imperative, paired don't/do:
 - Entrance/reveal animation is per text line/block, not per section: above-the-fold content reveals immediately line by line (small stagger), remaining sections reveal as they scroll into view. Respect reduced-motion and print (everything visible).
 - The header logo+name brand link is exempt from the underline rule: it sits next to the logo and reads as identity, not navigation. Everything else underlines.
 
+## Share buttons
+
+Every detail page (any item with its own URL, e.g. `/articles/:id`) MUST carry a share button. Use the Liberland pattern: `react-web-share` (`RWebShare`, v2.x) wrapping an AntD primary Button — it renders the native Web Share sheet on mobile and a social menu (copy/X/facebook/linkedin/reddit/whatsapp/telegram) on desktop. The repo copy is `src/components/NativeShareButton.tsx`; style it big (`size="large"`, ~44px) and green in both themes via the site accent pair. `web-share` is the polyfill import for browsers without `navigator.share`. Do not hand-roll `navigator.share` + clipboard fallbacks per page; wrap the library.
+
 ## Code hygiene
 
 - TypeScript strict. Never add `// @ts-nocheck`. Fix types or split code until it typechecks.

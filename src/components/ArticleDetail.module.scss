@@ -27,6 +27,29 @@
     opacity: 0.85;
 }
 
+/* Every detail page carries a share button: big, green in both themes (owner rule). */
+.shareButton {
+    flex-shrink: 0;
+    height: 44px;
+
+    &:global(.ant-btn-primary) {
+        background-color: #4c7a48 !important;
+        border-color: #4c7a48 !important;
+        color: #fdfcf8 !important;
+    }
+}
+
+[data-theme="dark"] .shareButton:global(.ant-btn-primary) {
+    background-color: #9cc79a !important;
+    border-color: #9cc79a !important;
+    color: #2a1f17 !important;
+}
+
+.backLink {
+    display: inline-block;
+    margin-top: 32px;
+}
+
 .content {
     line-height: 1.7;
 

@@ -1,13 +1,13 @@
 import * as React from "react";
 
-import "web-share";
+import { Link, useParams } from "react-router-dom";
 
-import { ShareAltOutlined } from "@ant-design/icons";
-import { useParams } from "react-router-dom";
-
-import { Button, message, Typography } from "antd";
+import { Typography } from "antd";
 import DOMPurify from "dompurify";
 import { marked } from "marked";
+import "web-share";
+
+import { NativeShareButton } from "./NativeShareButton";
 
 import styles from "./ArticleDetail.module.scss";
 
@@ -25,6 +25,15 @@ const ArticleDetail: React.FunctionComponent = () => {
     const [article, setArticle] = React.useState<ArticleDoc | null>(null);
     const [error, setError] = React.useState<string | null>(null);
 
+    // A draft renders through the same view: /articles/:id/:draftId shows the
+    // candidate fields instead of the published ones; lists never show drafts.
+    const shown = React.useMemo(() => {
+        if (!article) return null;
+        if (!draftId) return article;
+        const draft = (article.drafts ?? []).find((d) => d.id === draftId);
+        return draft ? { ...article, ...draft } : null;
+    }, [article, draftId]);
+
     React.useEffect(() => {
         let cancelled = false;
         fetch(`/api/articles/${id}`)
@@ -37,35 +46,10 @@ const ArticleDetail: React.FunctionComponent = () => {
         return () => { cancelled = true; };
     }, [id]);
 
-    // A draft renders through the same view: /articles/:id/:draftId shows the
-    // candidate fields instead of the published ones; lists never show drafts.
-    const shown = React.useMemo(() => {
-        if (!article) return null;
-        if (!draftId) return article;
-        const draft = (article.drafts ?? []).find((d) => d.id === draftId);
-        return draft ? { ...article, ...draft } : null;
-    }, [article, draftId]);
-
     if (error) return <main className={styles.page}><Typography.Text>{error}</Typography.Text></main>;
-    if (!article) return <main className={styles.page}><Typography.Text>Loading…</Typography.Text></main>;
-    if (!shown) return <main className={styles.page}><Typography.Text>No such draft.</Typography.Text></main>;
-
-    // Plain closure: component has early returns above, hooks rules forbid a hook here.
-    const share = async () => {
-        const data = { title: shown.title, text: shown.perex, url: window.location.href };
-        try {
-            if (navigator.canShare && !navigator.canShare(data)) throw new Error("unsupported");
-            await navigator.share(data);
-        } catch {
-            // Desktop without Web Share (or user cancel): fall back to clipboard.
-            try {
-                await navigator.clipboard.writeText(window.location.href);
-                message.success("Link copied.");
-            } catch {
-                message.error("Copy failed.");
-            }
-        }
-    };
+    if (!shown) {
+        return <main className={styles.page}><Typography.Text>{article ? "No such draft." : "Loading…"}</Typography.Text></main>;
+    }
 
     return (
         <main className={styles.page}>
@@ -75,7 +59,7 @@ const ArticleDetail: React.FunctionComponent = () => {
                     {shown.title}
                     {draftId ? <Typography.Tag color="orange">Draft</Typography.Tag> : null}
                 </Typography.Title>
-                <Button icon={<ShareAltOutlined />} onClick={share} type="text">Share</Button>
+                <NativeShareButton className={styles.shareButton} text={shown.perex} title={shown.title} />
             </div>
             <Typography.Paragraph className={styles.perex}>{shown.perex}</Typography.Paragraph>
             {/* Content is author-supplied markdown, sanitized before injection. */}
@@ -83,6 +67,7 @@ const ArticleDetail: React.FunctionComponent = () => {
                 className={styles.content}
                 dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(marked.parse(shown.content) as string) }}
             />
+            <Link className={styles.backLink} to="/articles">&larr; All articles</Link>
         </main>
     );
 };
