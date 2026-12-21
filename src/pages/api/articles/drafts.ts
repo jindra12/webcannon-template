@@ -4,7 +4,7 @@ import { randomUUID } from "crypto";
 import { ObjectId } from "bson";
 import type { NextApiRequest, NextApiResponse } from "next";
 
-import { articlesCollection, Draft } from "../../../../lib/mongo";
+import { articlesCollection, Draft } from "../../../lib/mongo";
 
 function authorized(request: NextApiRequest): boolean {
     const token = process.env.ARTICLES_API_TOKEN;
