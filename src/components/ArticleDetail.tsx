@@ -41,7 +41,8 @@ const ArticleDetail: React.FunctionComponent = () => {
     if (error) return <main className={styles.page}><Typography.Text>{error}</Typography.Text></main>;
     if (!article) return <main className={styles.page}><Typography.Text>Loading…</Typography.Text></main>;
 
-    const share = React.useCallback(async () => {
+    // Plain closure: component has early returns above, hooks rules forbid a hook here.
+    const share = async () => {
         const data = { title: article.title, text: article.perex, url: window.location.href };
         try {
             if (navigator.canShare && !navigator.canShare(data)) throw new Error("unsupported");
@@ -55,7 +56,7 @@ const ArticleDetail: React.FunctionComponent = () => {
                 message.error("Copy failed.");
             }
         }
-    }, [article]);
+    };
 
     return (
         <main className={styles.page}>
