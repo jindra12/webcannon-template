@@ -5,11 +5,9 @@ import { Link, useParams } from "react-router-dom";
 import { Typography } from "antd";
 import DOMPurify from "dompurify";
 import { marked } from "marked";
-import "web-share";
-
-import { NativeShareButton } from "./NativeShareButton";
 
 import styles from "./ArticleDetail.module.scss";
+import { NativeShareButton } from "./NativeShareButton";
 
 interface ArticleDoc {
     title: string;

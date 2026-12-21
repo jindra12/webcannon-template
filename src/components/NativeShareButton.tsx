@@ -5,7 +5,9 @@ import { RWebShare } from "react-web-share";
 import { ShareAltOutlined } from "@ant-design/icons";
 import { Button } from "antd";
 
-const FALLBACK_SITES = ["copy", "facebook", "twitter", "linkedin", "reddit", "whatsapp", "telegram"];
+const FALLBACK_SITES = [
+    "copy", "facebook", "twitter", "linkedin", "reddit", "whatsapp", "telegram",
+];
 
 export const NativeShareButton: React.FunctionComponent<{ className?: string; text: string; title: string }> = (props) => {
     return (
