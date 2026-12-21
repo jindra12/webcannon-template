@@ -31,7 +31,7 @@ const handler = async (request: NextApiRequest, response: NextApiResponse) => {
         const filter = q ? { $text: { $search: q } } : {};
         const [items, total] = await Promise.all([
             col.find(filter, { projection: { content: 0 } })
-                .sort(q ? ({ $meta: "textScore" } as Record<string, unknown>) : { createdAt: -1 })
+                .sort(q ? ({ $meta: "textScore" } as never) : { createdAt: -1 })
                 .skip((page - 1) * limit)
                 .limit(limit)
                 .toArray(),
