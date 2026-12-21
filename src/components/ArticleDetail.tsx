@@ -5,9 +5,7 @@ import "web-share";
 import { ShareAltOutlined } from "@ant-design/icons";
 import { useParams } from "react-router-dom";
 
-import { Button, message } from "antd";
-
-import { Typography } from "antd";
+import { Button, message, Typography } from "antd";
 import DOMPurify from "dompurify";
 import { marked } from "marked";
 
@@ -19,6 +17,7 @@ interface ArticleDoc {
     hero: string;
     content: string;
     createdAt: number;
+    drafts?: Array<{ id: string } & Omit<ArticleDoc, "drafts">>;
 }
 
 const ArticleDetail: React.FunctionComponent = () => {
@@ -38,10 +37,6 @@ const ArticleDetail: React.FunctionComponent = () => {
         return () => { cancelled = true; };
     }, [id]);
 
-    if (error) return <main className={styles.page}><Typography.Text>{error}</Typography.Text></main>;
-    if (!article) return <main className={styles.page}><Typography.Text>Loading…</Typography.Text></main>;
-    if (!shown) return <main className={styles.page}><Typography.Text>No such draft.</Typography.Text></main>;
-
     // A draft renders through the same view: /articles/:id/:draftId shows the
     // candidate fields instead of the published ones; lists never show drafts.
     const shown = React.useMemo(() => {
@@ -50,6 +45,10 @@ const ArticleDetail: React.FunctionComponent = () => {
         const draft = (article.drafts ?? []).find((d) => d.id === draftId);
         return draft ? { ...article, ...draft } : null;
     }, [article, draftId]);
+
+    if (error) return <main className={styles.page}><Typography.Text>{error}</Typography.Text></main>;
+    if (!article) return <main className={styles.page}><Typography.Text>Loading…</Typography.Text></main>;
+    if (!shown) return <main className={styles.page}><Typography.Text>No such draft.</Typography.Text></main>;
 
     // Plain closure: component has early returns above, hooks rules forbid a hook here.
     const share = async () => {
