@@ -58,20 +58,22 @@ const ArticleDetail: React.FunctionComponent = () => {
     return (
         <main className={styles.page}>
             <img alt="" className={styles.hero} src={shown.hero} />
-            <div className={styles.topRow}>
+            <div className={`${styles.topRow} ${styles.bodyTop}`}>
                 <Typography.Title className={styles.title} level={1}>
                     {shown.title}
                     {draftId ? <Tag color="orange">Draft</Tag> : null}
                 </Typography.Title>
                 <NativeShareButton className={styles.shareButton} text={shown.perex} title={shown.title} />
             </div>
-            <Typography.Paragraph className={styles.perex}>{shown.perex}</Typography.Paragraph>
-            {/* Content is author-supplied markdown, sanitized before injection. */}
-            <div
-                className={styles.content}
-                dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(marked.parse(shown.content) as string) }}
-            />
-            <Button className="greenBtn" icon={<ArrowLeftOutlined />} onClick={() => navigate("/articles")} type="primary">All articles</Button>
+            <div className={styles.bodyColumn}>
+                <Typography.Paragraph className={styles.perex}>{shown.perex}</Typography.Paragraph>
+                {/* Content is author-supplied markdown, sanitized before injection. */}
+                <div
+                    className={styles.content}
+                    dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(marked.parse(shown.content) as string) }}
+                />
+                <Button className="greenBtn" icon={<ArrowLeftOutlined />} onClick={() => navigate("/articles")} type="primary">All articles</Button>
+            </div>
         </main>
     );
 };
