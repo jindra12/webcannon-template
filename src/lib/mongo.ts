@@ -3,12 +3,27 @@ import { Collection, Db, MongoClient } from "mongodb";
 /** Singleton Mongo connection for the Node runtime. Data lives in a local
  *  mongod on the same box (bind 127.0.0.1); no credentials leave it. */
 
+export interface Draft {
+    id: string;
+    title: string;
+    perex: string;
+    hero: string;
+    image: string;
+    content: string;
+    createdAt: number;
+}
+
 export interface Article {
     title: string;
     perex: string;
     hero: string;
     image: string;
     content: string;
+    /** When the article went live; null while it only exists as drafts. */
+    publishedAt: number | null;
+    /** AI-authored candidates awaiting publish; swapped into the main fields
+     *  by the publish action. No UI — CRUD via API/tools only. */
+    drafts: Draft[];
     createdAt: number;
     updatedAt: number;
 }

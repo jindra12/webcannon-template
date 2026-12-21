@@ -55,7 +55,9 @@ const handler = async (request: NextApiRequest, response: NextApiResponse) => {
         const now = Date.now();
         const doc = {
             title: body.title, perex: body.perex, hero: body.hero,
-            image: body.image, content: body.content, createdAt: now, updatedAt: now,
+            image: body.image, content: body.content,
+            publishedAt: typeof body.publishedAt === "number" ? body.publishedAt : now,
+            drafts: [], createdAt: now, updatedAt: now,
         };
         const result = await col.insertOne(doc as never);
         response.status(201).json({ id: result.insertedId.toHexString() });
