@@ -28,6 +28,7 @@ export const Main: React.FunctionComponent = () => {
                     <Routes>
                         <Route Component={suspense(Home)} path={routes.home.route} />
                         <Route Component={suspense(Articles)} path={routes.articles.route} />
+                        <Route Component={suspense(ArticleDetail)} path={routes.articleDraft.route} />
                         <Route Component={suspense(ArticleDetail)} path={routes.articleDetail.route} />
                         <Route Component={suspense(NotFound)} path={routes.notFound.route} />
                     </Routes>

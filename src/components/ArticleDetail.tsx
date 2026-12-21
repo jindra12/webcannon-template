@@ -22,7 +22,7 @@ interface ArticleDoc {
 }
 
 const ArticleDetail: React.FunctionComponent = () => {
-    const { id } = useParams<{ id: string }>();
+    const { id, draftId } = useParams<{ id: string; draftId?: string }>();
     const [article, setArticle] = React.useState<ArticleDoc | null>(null);
     const [error, setError] = React.useState<string | null>(null);
 
@@ -40,10 +40,20 @@ const ArticleDetail: React.FunctionComponent = () => {
 
     if (error) return <main className={styles.page}><Typography.Text>{error}</Typography.Text></main>;
     if (!article) return <main className={styles.page}><Typography.Text>Loading…</Typography.Text></main>;
+    if (!shown) return <main className={styles.page}><Typography.Text>No such draft.</Typography.Text></main>;
+
+    // A draft renders through the same view: /articles/:id/:draftId shows the
+    // candidate fields instead of the published ones; lists never show drafts.
+    const shown = React.useMemo(() => {
+        if (!article) return null;
+        if (!draftId) return article;
+        const draft = (article.drafts ?? []).find((d) => d.id === draftId);
+        return draft ? { ...article, ...draft } : null;
+    }, [article, draftId]);
 
     // Plain closure: component has early returns above, hooks rules forbid a hook here.
     const share = async () => {
-        const data = { title: article.title, text: article.perex, url: window.location.href };
+        const data = { title: shown.title, text: shown.perex, url: window.location.href };
         try {
             if (navigator.canShare && !navigator.canShare(data)) throw new Error("unsupported");
             await navigator.share(data);
@@ -60,16 +70,19 @@ const ArticleDetail: React.FunctionComponent = () => {
 
     return (
         <main className={styles.page}>
-            <img alt="" className={styles.hero} src={article.hero} />
+            <img alt="" className={styles.hero} src={shown.hero} />
             <div className={styles.topRow}>
-                <Typography.Title className={styles.title} level={1}>{article.title}</Typography.Title>
+                <Typography.Title className={styles.title} level={1}>
+                    {shown.title}
+                    {draftId ? <Typography.Tag color="orange">Draft</Typography.Tag> : null}
+                </Typography.Title>
                 <Button icon={<ShareAltOutlined />} onClick={share} type="text">Share</Button>
             </div>
-            <Typography.Paragraph className={styles.perex}>{article.perex}</Typography.Paragraph>
+            <Typography.Paragraph className={styles.perex}>{shown.perex}</Typography.Paragraph>
             {/* Content is author-supplied markdown, sanitized before injection. */}
             <div
                 className={styles.content}
-                dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(marked.parse(article.content) as string) }}
+                dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(marked.parse(shown.content) as string) }}
             />
         </main>
     );
