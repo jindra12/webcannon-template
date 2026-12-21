@@ -1,5 +1,7 @@
 import * as React from "react";
 
+import { Link } from "react-router-dom";
+
 import { MenuOutlined, PrinterOutlined } from "@ant-design/icons";
 import { Button, Drawer, Layout, Space, Typography } from "antd";
 
@@ -21,7 +23,7 @@ export const AppLayout: React.FunctionComponent<{ children: React.ReactNode }> =
                     {PERSON_NAME}
                 </Typography.Link>
                 <Space>
-                    <Typography.Link className={`${styles.navLink} ${styles.desktopNav}`} href="/articles">Articles</Typography.Link>
+                    <Link className={`${styles.navLink} ${styles.desktopNav}`} to="/articles">Articles</Link>
                     <ThemeToggle />
                     {/* Mobile: hamburger opens the same actions that crowd the desktop header. */}
                     <Button
@@ -69,7 +71,7 @@ export const AppLayout: React.FunctionComponent<{ children: React.ReactNode }> =
             </div>
             <Drawer onClose={() => setMenuOpen(false)} open={menuOpen} placement="right" width={260}>
                 <Space direction="vertical" size="middle" style={{ width: "100%" }}>
-                    <Typography.Link href="/articles" onClick={() => setMenuOpen(false)}>Articles</Typography.Link>
+                    <Link onClick={() => setMenuOpen(false)} to="/articles">Articles</Link>
                     <Button block icon={<PrinterOutlined />} onClick={() => window.print()} type="primary">
                         Download PDF
                     </Button>

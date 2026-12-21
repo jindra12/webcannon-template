@@ -2,6 +2,15 @@ $headerHeight: 64px;
 
 .layout {
     background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.layout :global(.ant-layout-content) {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
 }
 
 .header {
