@@ -1,13 +1,15 @@
 import * as React from "react";
 
-import { Link, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 
-import { Tag, Typography } from "antd";
+import { ArrowLeftOutlined } from "@ant-design/icons";
+import { Button, Tag, Typography } from "antd";
 import DOMPurify from "dompurify";
 import { marked } from "marked";
 
-import styles from "./ArticleDetail.module.scss";
 import { NativeShareButton } from "./NativeShareButton";
+
+import styles from "./ArticleDetail.module.scss";
 
 interface ArticleDoc {
     title: string;
@@ -20,6 +22,7 @@ interface ArticleDoc {
 
 const ArticleDetail: React.FunctionComponent = () => {
     const { id, draftId } = useParams<{ id: string; draftId?: string }>();
+    const navigate = useNavigate();
     const [article, setArticle] = React.useState<ArticleDoc | null>(null);
     const [error, setError] = React.useState<string | null>(null);
 
@@ -31,6 +34,10 @@ const ArticleDetail: React.FunctionComponent = () => {
         const draft = (article.drafts ?? []).find((d) => d.id === draftId);
         return draft ? { ...article, ...draft } : null;
     }, [article, draftId]);
+
+    React.useEffect(() => {
+        if (article) document.title = `${article.title} · Jan Jindráček`;
+    }, [article]);
 
     React.useEffect(() => {
         let cancelled = false;
@@ -65,7 +72,7 @@ const ArticleDetail: React.FunctionComponent = () => {
                 className={styles.content}
                 dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(marked.parse(shown.content) as string) }}
             />
-            <Link className={styles.backLink} to="/articles">&larr; All articles</Link>
+            <Button className="greenBtn" icon={<ArrowLeftOutlined />} onClick={() => navigate("/articles")} type="primary">All articles</Button>
         </main>
     );
 };

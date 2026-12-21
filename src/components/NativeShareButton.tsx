@@ -17,7 +17,7 @@ export const NativeShareButton: React.FunctionComponent<NativeShareButtonProps> 
             data={{ text: props.text, title: props.title, url: window.location.href }}
             sites={FALLBACK_SITES}
         >
-            <Button className={props.className} icon={<ShareAltOutlined />} size="large" type="primary">
+            <Button className={`greenBtn ${props.className ?? ""}`} icon={<ShareAltOutlined />} size="large" type="primary">
                 Share
             </Button>
         </RWebShare>

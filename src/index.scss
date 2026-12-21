@@ -90,6 +90,44 @@ h5.ant-typography {
     display: none;
 }
 
+/* Titles everywhere share the brand serif face (AntD's sans default fought this). */
+h1.ant-typography,
+h2.ant-typography,
+h3.ant-typography,
+h4.ant-typography,
+h5.ant-typography,
+.ant-list-item-meta-title,
+.ant-list-item-meta-title a {
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+/* The site's green primary button, shared by PDF/download/share controls. */
+.greenBtn.ant-btn-primary {
+    background-color: #4c7a48 !important;
+    border-color: #4c7a48 !important;
+    color: #fdfcf8 !important;
+
+    &:hover,
+    &:focus {
+        background-color: #3f6a3c !important;
+        border-color: #3f6a3c !important;
+        color: #fdfcf8 !important;
+    }
+}
+
+[data-theme="dark"] .greenBtn.ant-btn-primary {
+    background-color: #9cc79a !important;
+    border-color: #9cc79a !important;
+    color: #2a1f17 !important;
+
+    &:hover,
+    &:focus {
+        background-color: #b4d8b1 !important;
+        border-color: #b4d8b1 !important;
+        color: #2a1f17 !important;
+    }
+}
+
 .reveal-item {
     opacity: 0;
     transform: translateY(12px);

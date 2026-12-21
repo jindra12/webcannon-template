@@ -22,6 +22,8 @@ const Articles: React.FunctionComponent = () => {
     const [data, setData] = React.useState<{ items: ArticleItem[]; total: number; pages: number } | null>(null);
     const [loading, setLoading] = React.useState(true);
 
+    React.useEffect(() => { document.title = "Articles · Jan Jindráček"; }, []);
+
     React.useEffect(() => {
         let cancelled = false;
         setLoading(true);
