@@ -9,7 +9,9 @@ const FALLBACK_SITES = [
     "copy", "facebook", "twitter", "linkedin", "reddit", "whatsapp", "telegram",
 ];
 
-export const NativeShareButton: React.FunctionComponent<{ className?: string; text: string; title: string }> = (props) => {
+type NativeShareButtonProps = { className?: string; text: string; title: string };
+
+export const NativeShareButton: React.FunctionComponent<NativeShareButtonProps> = (props) => {
     return (
         <RWebShare
             data={{ text: props.text, title: props.title, url: window.location.href }}
