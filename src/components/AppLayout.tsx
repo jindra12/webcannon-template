@@ -41,7 +41,7 @@ export const AppLayout: React.FunctionComponent<{ children: React.ReactNode }> =
                         onClick={() => window.print()}
                         type="primary"
                     >
-                        Download PDF
+                        Get our CV!
                     </Button>
                 </Space>
             </Header>
@@ -75,7 +75,7 @@ export const AppLayout: React.FunctionComponent<{ children: React.ReactNode }> =
                 <Space className={styles.drawerBody} direction="vertical" size="middle">
                     <Link onClick={() => setMenuOpen(false)} to="/articles">Articles</Link>
                     <Button block icon={<PrinterOutlined />} onClick={() => window.print()} type="primary">
-                        Download PDF
+                        Get our CV!
                     </Button>
                 </Space>
             </Drawer>
