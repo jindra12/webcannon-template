@@ -1,8 +1,6 @@
 import * as React from "react";
 
-import { Link } from "react-router-dom";
 
-import { Button } from "antd";
 import DOMPurify from "dompurify";
 import { marked } from "marked";
 
@@ -31,9 +29,6 @@ export const Announcement: React.FunctionComponent = () => {
                 <div
                     dangerouslySetInnerHTML={{ __html: html }}
                 />
-                <Button type="primary" size="small">
-                    <Link to="/articles">Read the articles</Link>
-                </Button>
             </div>
         </section>
     );
