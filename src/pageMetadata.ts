@@ -6,8 +6,9 @@ const SITE_DESCRIPTION =
 
 type AnnouncementMeta = { title: string; content: string } | null;
 
-export const buildIndexMetadata = (requestPath: string, announcement?: AnnouncementMeta): IndexPageProps => {
-    if (requestPath === "/") {
+export const buildIndexMetadata = (requestPath: string, maybeAnnouncement?: AnnouncementMeta): IndexPageProps => {
+    const announcement = maybeAnnouncement ?? null;
+    if (requestPath === "/" && announcement) {
         return {
             canonicalPath: "/",
             description: `${announcement.title}: ${announcement.content.replace(/[#*`\n]+/g, " ").trim().slice(0, 200)}`,
