@@ -20,12 +20,13 @@ export const Announcement: React.FunctionComponent = () => {
     }, []);
 
     if (!announcement) return null;
+    const html = DOMPurify.sanitize(marked.parse(announcement.content) as string);
     return (
         <section className={styles.banner}>
             <div className={styles.inner}>
                 {/* Author-supplied markdown, sanitized before injection. */}
                 <div
-                    dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(marked.parse(announcement.content) as string) }}
+                    dangerouslySetInnerHTML={{ __html: html }}
                 />
             </div>
         </section>
