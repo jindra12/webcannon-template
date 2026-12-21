@@ -17,13 +17,15 @@ export const AppLayout: React.FunctionComponent<{ children: React.ReactNode }> =
     return (
         <Layout className={`app-layout ${styles.layout}`}>
             <Header className={styles.header}>
-                <Typography.Link className={styles.brand} href="/">
-                    {/* Site mark doubles as logo; both it and the name link home. */}
-                    <img alt="" aria-hidden className={styles.logo} height={24} src="/favicon.svg" width={24} />
-                    {PERSON_NAME}
-                </Typography.Link>
-                <Space>
+                <div className={styles.headerLeft}>
+                    <Typography.Link className={styles.brand} href="/">
+                        {/* Site mark doubles as logo; both it and the name link home. */}
+                        <img alt="" aria-hidden className={styles.logo} height={24} src="/favicon.svg" width={24} />
+                        {PERSON_NAME}
+                    </Typography.Link>
                     <Link className={`${styles.navLink} ${styles.desktopNav}`} to="/articles">Articles</Link>
+                </div>
+                <Space>
                     <ThemeToggle />
                     {/* Mobile: hamburger opens the same actions that crowd the desktop header. */}
                     <Button

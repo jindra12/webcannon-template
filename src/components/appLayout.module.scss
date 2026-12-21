@@ -53,6 +53,17 @@ $headerHeight: 64px;
     }
 }
 
+/* Left cluster: brand + nav sit together on the left with a healthy gap. */
+.headerLeft {
+    align-items: center;
+    display: flex;
+    gap: 48px;
+}
+
+.navLink {
+    white-space: nowrap;
+}
+
 .logo {
     display: block;
 }
