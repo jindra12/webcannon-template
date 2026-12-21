@@ -63,7 +63,10 @@ const Articles: React.FunctionComponent = () => {
                 locale={{ emptyText: "Nothing found — try different words." }}
                 renderItem={(item) => (
                     <List.Item
-                        actions={[<NativeShareButton key="share" text={item.perex} title={item.title} />]}
+                        actions={[
+                            <NativeShareButton className={styles.shareMobile} key="share-m" text={item.perex} title={item.title} variant="native" />,
+                            <NativeShareButton className={styles.shareDesktop} key="share-d" text={item.perex} title={item.title} variant="popover" />,
+                        ]}
                         className={styles.item}
                     >
                         <img alt="" className={styles.thumb} height={72} src={item.image} width={96} />

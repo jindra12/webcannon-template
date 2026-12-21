@@ -21,8 +21,27 @@
     flex-shrink: 0;
     object-fit: cover;
 }
+/* Share renders twice; each instance only shows on its own viewport half. */
+.shareDesktop {
+    display: none;
+}
+
+.shareMobile {
+    display: block;
+}
+
+@media (min-width: 800px) {
+    .shareDesktop {
+        display: inline-block;
+    }
+
+    .shareMobile {
+        display: none;
+    }
+}
+
 /* Mobile: share action wraps to its own line so the title keeps full width. */
-@media (max-width: 639px) {
+@media (max-width: 799px) {
     .item {
         flex-wrap: wrap;
     }

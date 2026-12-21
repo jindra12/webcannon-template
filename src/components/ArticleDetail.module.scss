@@ -55,11 +55,23 @@
     justify-content: space-between;
 }
 
-/* Mobile: the share button takes its own full-width row under a bigger title. */
-@media (max-width: 799px) {
-    .topRow > :global(.ant-space),
-    .topRow > div:last-child {
-        width: 100%;
+/* Share renders twice; each instance only shows on its own viewport half. */
+.shareDesktop {
+    display: none;
+}
+
+.shareMobile {
+    display: block;
+    margin-top: 24px;
+}
+
+@media (min-width: 800px) {
+    .shareDesktop {
+        display: inline-block;
+    }
+
+    .shareMobile {
+        display: none;
     }
 }
 

@@ -64,7 +64,7 @@ const ArticleDetail: React.FunctionComponent = () => {
                     {shown.title}
                     {draftId ? <Tag color="orange">Draft</Tag> : null}
                 </Typography.Title>
-                <NativeShareButton className={styles.shareButton} text={shown.perex} title={shown.title} />
+                <NativeShareButton className={`${styles.shareButton} ${styles.shareDesktop}`} text={shown.perex} title={shown.title} variant="popover" />
             </div>
             <div className={styles.bodyColumn}>
                 {shown.publishedAt ? (
@@ -78,6 +78,7 @@ const ArticleDetail: React.FunctionComponent = () => {
                     className={styles.content}
                     dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(marked.parse(shown.content) as string) }}
                 />
+                <NativeShareButton className={styles.shareMobile} text={shown.perex} title={shown.title} variant="native" />
                 <Button className="greenBtn" icon={<ArrowLeftOutlined />} onClick={() => navigate("/articles")} type="primary">All articles</Button>
             </div>
         </main>
