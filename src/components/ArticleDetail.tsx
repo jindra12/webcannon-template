@@ -1,6 +1,11 @@
 import * as React from "react";
 
+import "web-share";
+
+import { ShareAltOutlined } from "@ant-design/icons";
 import { useParams } from "react-router-dom";
+
+import { Button, message } from "antd";
 
 import { Typography } from "antd";
 import DOMPurify from "dompurify";
@@ -36,10 +41,29 @@ const ArticleDetail: React.FunctionComponent = () => {
     if (error) return <main className={styles.page}><Typography.Text>{error}</Typography.Text></main>;
     if (!article) return <main className={styles.page}><Typography.Text>Loading…</Typography.Text></main>;
 
+    const share = React.useCallback(async () => {
+        const data = { title: article.title, text: article.perex, url: window.location.href };
+        try {
+            if (navigator.canShare && !navigator.canShare(data)) throw new Error("unsupported");
+            await navigator.share(data);
+        } catch {
+            // Desktop without Web Share (or user cancel): fall back to clipboard.
+            try {
+                await navigator.clipboard.writeText(window.location.href);
+                message.success("Link copied.");
+            } catch {
+                message.error("Copy failed.");
+            }
+        }
+    }, [article]);
+
     return (
         <main className={styles.page}>
             <img alt="" className={styles.hero} src={article.hero} />
-            <Typography.Title level={1}>{article.title}</Typography.Title>
+            <div className={styles.topRow}>
+                <Typography.Title className={styles.title} level={1}>{article.title}</Typography.Title>
+                <Button icon={<ShareAltOutlined />} onClick={share} type="text">Share</Button>
+            </div>
             <Typography.Paragraph className={styles.perex}>{article.perex}</Typography.Paragraph>
             {/* Content is author-supplied markdown, sanitized before injection. */}
             <div

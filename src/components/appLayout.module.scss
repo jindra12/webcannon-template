@@ -93,3 +93,17 @@ $headerHeight: 64px;
         filter: grayscale(1) contrast(1.1);
     }
 }
+
+/* Desktop shows the inline nav + print button; phones get the hamburger. */
+@media (max-width: 640px) {
+    .desktopNav,
+    .printButton {
+        display: none !important;
+    }
+}
+
+@media (min-width: 641px) {
+    .menuButton {
+        display: none !important;
+    }
+}

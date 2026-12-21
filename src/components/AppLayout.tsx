@@ -1,7 +1,7 @@
 import * as React from "react";
 
-import { PrinterOutlined } from "@ant-design/icons";
-import { Button, Layout, Space, Typography } from "antd";
+import { MenuOutlined, PrinterOutlined } from "@ant-design/icons";
+import { Button, Drawer, Layout, Space, Typography } from "antd";
 
 import { PERSON_NAME } from "../constants";
 
@@ -11,6 +11,7 @@ import { ThemeToggle } from "./ThemeToggle";
 const { Content, Footer, Header } = Layout;
 
 export const AppLayout: React.FunctionComponent<{ children: React.ReactNode }> = (props) => {
+    const [menuOpen, setMenuOpen] = React.useState(false);
     return (
         <Layout className={`app-layout ${styles.layout}`}>
             <Header className={styles.header}>
@@ -20,8 +21,16 @@ export const AppLayout: React.FunctionComponent<{ children: React.ReactNode }> =
                     {PERSON_NAME}
                 </Typography.Link>
                 <Space>
-                    <Typography.Link href="/articles">Articles</Typography.Link>
+                    <Typography.Link className={`${styles.navLink} ${styles.desktopNav}`} href="/articles">Articles</Typography.Link>
                     <ThemeToggle />
+                    {/* Mobile: hamburger opens the same actions that crowd the desktop header. */}
+                    <Button
+                        aria-label="Menu"
+                        className={styles.menuButton}
+                        icon={<MenuOutlined />}
+                        onClick={() => setMenuOpen(true)}
+                        type="text"
+                    />
                     <Button
                         className={styles.printButton}
                         icon={<PrinterOutlined />}
@@ -58,6 +67,14 @@ export const AppLayout: React.FunctionComponent<{ children: React.ReactNode }> =
                     />
                 </picture>
             </div>
+            <Drawer onClose={() => setMenuOpen(false)} open={menuOpen} placement="right" width={260}>
+                <Space direction="vertical" size="middle" style={{ width: "100%" }}>
+                    <Typography.Link href="/articles" onClick={() => setMenuOpen(false)}>Articles</Typography.Link>
+                    <Button block icon={<PrinterOutlined />} onClick={() => window.print()} type="primary">
+                        Download PDF
+                    </Button>
+                </Space>
+            </Drawer>
         </Layout>
     );
 };

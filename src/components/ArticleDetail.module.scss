@@ -11,6 +11,17 @@
     width: 100%;
 }
 
+.topRow {
+    align-items: flex-start;
+    display: flex;
+    gap: 12px;
+    justify-content: space-between;
+}
+
+.title {
+    margin-bottom: 0.3em;
+}
+
 .perex {
     font-size: 1.1em;
     opacity: 0.85;
