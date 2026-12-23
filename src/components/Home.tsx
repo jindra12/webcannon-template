@@ -92,7 +92,7 @@ const Home: React.FunctionComponent = () => {
                     {cautionaryQuotes.map((quote) => (
                         <li key={quote.text}>
                             <AnimatedText text={quote.text} />
-                            <span className={styles.quoteAttribution}>{quote.by}</span>
+                            <span className={styles.quoteAttribution}>— {quote.by}</span>
                         </li>
                     ))}
                 </ul>

@@ -6,6 +6,7 @@
 
 .layout {
     background: transparent;
+    color: var(--text);
     min-height: 100vh;
     position: relative;
 }
@@ -242,24 +243,48 @@
 
 .peachLeft,
 .peachRight {
-    height: 180px;
+    height: 140px;
     object-fit: contain;
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    width: 180px;
+    width: 140px;
 }
 
 .peachLeft {
-    left: -40px;
+    left: max(16px, calc(50% - 540px));
 }
 
 .peachRight {
-    right: -40px;
+    right: max(16px, calc(50% - 540px));
 }
 
 .section {
+    border-block: 4px solid var(--border);
+    color: var(--text);
+    font-size: clamp(22px, 2.6vw, 32px);
+    isolation: isolate;
+    margin-inline: auto;
+    max-width: 1200px;
     padding: clamp(64px, 9vw, 130px) clamp(20px, 8vw, 130px);
+    position: relative;
+}
+
+.section::before {
+    background: url("/images/appetite/background-1920.webp") center / cover;
+    content: "";
+    filter: var(--background-filter);
+    inset: 0;
+    position: absolute;
+    z-index: -1;
+}
+
+.section:nth-of-type(even)::before {
+    filter: brightness(1.12) sepia(0.35) saturate(0.75);
+}
+
+:global([data-theme="dark"]) .section:nth-of-type(even)::before {
+    filter: brightness(0.36) sepia(0.55) saturate(0.85);
 }
 
 .sectionTitle {
@@ -274,19 +299,28 @@
 }
 
 .quoteList li {
-    border-bottom: 1px solid var(--border);
-    font-size: clamp(20px, 2.4vw, 30px);
+    border-bottom: 2px solid var(--border);
+    font-size: clamp(22px, 2.4vw, 30px);
     padding: 24px 0;
 }
 
 .quoteAttribution {
     display: block;
-    font-size: 16px;
+    font-size: 20px;
     margin-top: 10px;
+    text-align: right;
 }
 
 .accordion {
+    color: var(--text);
+    font-size: clamp(22px, 2.4vw, 30px);
     margin: 32px 0;
+
+    :global(.ant-collapse-header),
+    :global(.ant-collapse-content-box) {
+        color: var(--text);
+        font-size: inherit;
+    }
 }
 
 .bannerImage {
@@ -332,18 +366,40 @@
 }
 
 .quoteCard {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    font-size: clamp(20px, 2vw, 28px);
+    background: transparent;
+    border: 3px solid var(--border);
+    font-size: clamp(22px, 2vw, 28px);
+    isolation: isolate;
+    margin: 0;
     min-height: 180px;
     padding: 28px;
+    position: relative;
+
+    &::before {
+        background: url("/images/appetite/background-1920.webp") center / cover;
+        content: "";
+        filter: var(--background-filter);
+        inset: 0;
+        position: absolute;
+        z-index: -1;
+    }
 }
 
 .footer {
-    background: #29251f;
+    background: transparent;
     color: #f0e6ea;
+    isolation: isolate;
     padding: 48px clamp(20px, 6vw, 80px);
     position: relative;
+
+    &::before {
+        background: url("/images/appetite/background-1920.webp") center / cover;
+        content: "";
+        filter: brightness(0.28) sepia(0.5) saturate(0.8);
+        inset: 0;
+        position: absolute;
+        z-index: -1;
+    }
 }
 
 .footer a {
@@ -353,6 +409,7 @@
 .footerLinks {
     display: flex;
     flex-wrap: wrap;
+    font-size: 22px;
     gap: 24px;
     list-style: none;
     margin: 0 0 32px;
