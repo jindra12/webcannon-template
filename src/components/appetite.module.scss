@@ -441,8 +441,28 @@
 }
 
 @media (max-width: 420px) {
+    .header {
+        padding-inline: 8px;
+    }
+
     .brand {
-        font-size: 16px;
+        font-size: 14px;
+        white-space: nowrap;
+    }
+
+    .logo {
+        height: 24px !important;
+        width: 24px !important;
+    }
+
+    .headerActions {
+        gap: 0;
+    }
+
+    .buyNow {
+        font-size: 14px;
+        min-height: 36px;
+        padding-inline: 10px;
     }
 }
 
