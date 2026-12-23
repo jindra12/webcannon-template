@@ -1,11 +1,11 @@
 import * as React from "react";
 
-export const AnimatedText: React.FunctionComponent<{ as?: "h1" | "h2" | "p"; className?: string; text: string }> = (props) => {
+export const AnimatedText: React.FunctionComponent<{ as?: "h1" | "h2" | "p"; className?: string; id?: string; text: string }> = (props) => {
     const Tag = props.as || "p";
     const duration = Math.min(1.4, 0.3 + props.text.length * 0.012);
 
     return (
-        <Tag aria-label={props.text} className={props.className}>
+        <Tag aria-label={props.text} className={props.className} id={props.id}>
             {props.text.split(/(\s+)/).map((part, index) => {
                 if (part === "\n") return <br key={index} />;
                 if (!part.trim()) return part;

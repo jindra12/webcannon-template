@@ -45,10 +45,11 @@ const cardQuotes = [
 ];
 
 const quoteCarousel = (quotes: typeof firstQuotes) => (
-    <Carousel arrows autoplay autoplaySpeed={6000} className={styles.quoteCarousel}>
+    <Carousel arrows autoplay autoplaySpeed={6000} className={styles.quoteCarousel} dots={false}>
         {quotes.map((quote) => (
             <div className={styles.quoteSlide} key={quote.chapter}>
                 <AnimatedText text={`“${quote.text}”`} />
+                <span className={styles.quoteChapter}>— {quote.chapter}</span>
             </div>
         ))}
     </Carousel>
@@ -69,7 +70,7 @@ const Home: React.FunctionComponent = () => {
                     width={4511}
                 />
                 <div>
-                    <AnimatedText as="h1" className={styles.heroTitle} text="APPETITE" />
+                    <AnimatedText as="h1" className={styles.heroTitle} id="appetite-title" text="APPETITE" />
                     <AnimatedText as="p" className={styles.heroAuthor} text={"by\nHANS HEINRICH"} />
                 </div>
                 <img
@@ -83,14 +84,16 @@ const Home: React.FunctionComponent = () => {
                     width={4511}
                 />
             </section>
-            <section className={styles.buySection} id="buy" aria-label="Buy Appetite">
+            <section className={styles.buySection} id="buy" aria-labelledby="buy-title">
+                <h2 className={styles.srOnly} id="buy-title">Buy Appetite</h2>
                 <div className={styles.buyButtons}>
                     <a className={styles.buyButton} href="#"><ShoppingOutlined aria-hidden="true" />GET ON KINDLE</a>
+                    <Artwork className={styles.peach} name="peach" />
                     <a className={styles.buyButton} href="#"><GlobalOutlined aria-hidden="true" />GET ON GOOGLE BOOKS</a>
                 </div>
-                <Artwork className={styles.peach} name="peach" />
             </section>
-            <section className={`${styles.section} ${styles.socialSection}`} aria-label="Social links">
+            <section className={`${styles.section} ${styles.socialSection}`} aria-labelledby="social-title">
+                <h2 className={styles.srOnly} id="social-title">Visit Hans Heinrich</h2>
                 <div className={styles.socialButtons}>
                     <a className={`${styles.socialButton} ${styles.xButton}`} href="https://x.com/hansheinrichapp">
                         <SocialIcon name="x" />Visit my X
@@ -101,8 +104,8 @@ const Home: React.FunctionComponent = () => {
                     </a>
                 </div>
             </section>
-            <section className={styles.section} id="cautionary-tales">
-                <AnimatedText as="h2" className={styles.sectionTitle} text="Cautionary tales" />
+            <section className={styles.section} id="cautionary-tales" aria-labelledby="cautionary-title">
+                <AnimatedText as="h2" className={styles.sectionTitle} id="cautionary-title" text="Cautionary tales" />
                 <ul className={styles.quoteList}>
                     {cautionaryQuotes.map((quote) => (
                         <li key={quote.text}>
@@ -113,11 +116,12 @@ const Home: React.FunctionComponent = () => {
                 </ul>
                 <Artwork className={styles.bannerImage} name="leek" />
             </section>
-            <section className={styles.section}>
+            <section aria-labelledby="featured-quotes-title" className={styles.section}>
+                <h2 className={styles.srOnly} id="featured-quotes-title">Featured quotes</h2>
                 {quoteCarousel(firstQuotes)}
             </section>
-            <section className={styles.section} id="bot-criticism">
-                <AnimatedText as="h2" className={styles.sectionTitle} text="Bot criticism" />
+            <section className={styles.section} id="bot-criticism" aria-labelledby="bot-title">
+                <AnimatedText as="h2" className={styles.sectionTitle} id="bot-title" text="Bot criticism" />
                 <div className={styles.reviewLayout}>
                     <Artwork className={styles.reviewImage} name="papaya" />
                     <div>
@@ -132,18 +136,20 @@ const Home: React.FunctionComponent = () => {
                     </div>
                 ))}
             </section>
-            <section className={styles.section}>
+            <section aria-labelledby="more-quotes-title" className={styles.section}>
+                <h2 className={styles.srOnly} id="more-quotes-title">More quotes</h2>
                 {quoteCarousel(secondQuotes)}
             </section>
-            <section className={styles.section} id="aspirations">
-                <AnimatedText as="h2" className={styles.sectionTitle} text="Aspirations" />
+            <section className={styles.section} id="aspirations" aria-labelledby="aspirations-title">
+                <AnimatedText as="h2" className={styles.sectionTitle} id="aspirations-title" text="Aspirations" />
                 <AnimatedText
                     text="I'm giving out free interviews and book copies to any fan who can get anyone famous to either read my book, or at least take a picture with it. Send proof by email."
                 />
                 <a href="mailto:hans.heinrich.appetite@gmail.com">hans.heinrich.appetite@gmail.com</a>
                 <p>— Hans Heinrich</p>
             </section>
-            <section className={styles.section}>
+            <section aria-labelledby="reader-quotes-title" className={styles.section}>
+                <h2 className={styles.srOnly} id="reader-quotes-title">Reader quotes</h2>
                 <div className={styles.quoteCards}>
                     {cardQuotes.map((quote) => (
                         <blockquote className={styles.quoteCard} key={quote.text}>

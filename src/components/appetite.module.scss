@@ -5,25 +5,29 @@
 }
 
 .layout {
-    background: transparent;
+    background: var(--bg);
     color: var(--text);
     min-height: 100vh;
     position: relative;
 }
 
 .layout::before {
-    background: url("/images/appetite/background-1920.webp") center / cover fixed;
-    content: "";
-    filter: var(--background-filter) blur(12px);
-    inset: 0;
-    position: fixed;
-    transform: scale(1.03);
-    z-index: 0;
+    display: none;
 }
 
 .layout > * {
     position: relative;
     z-index: 1;
+}
+
+.srOnly {
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
 }
 
 .layout :global(.ant-layout-content) {
@@ -152,16 +156,16 @@
     height: clamp(240px, 52vh, 580px);
     position: absolute;
     top: 0;
-    width: clamp(200px, 34vw, 500px);
+    width: clamp(160px, 24vw, 360px);
     z-index: 999;
 }
 
 .hero::before {
-    left: max(0px, calc(50% - 530px));
+    left: 0;
 }
 
 .hero::after {
-    right: max(0px, calc(50% - 530px));
+    right: 0;
 }
 
 .cherries:first-child {
@@ -174,6 +178,8 @@
 
 .heroTitle {
     color: var(--text);
+    position: relative;
+    z-index: 2;
     font-size: clamp(64px, 9vw, 140px);
     letter-spacing: -0.04em;
     line-height: 0.9;
@@ -191,9 +197,10 @@
 
 .buySection {
     background: transparent;
-    border-bottom: 4px solid var(--accent);
-    border-top: 0;
+    border-block: 4px solid var(--accent);
     backdrop-filter: blur(20px);
+    clip-path: inset(0);
+    overflow: hidden;
     isolation: isolate;
     padding: 48px clamp(16px, 6vw, 90px) clamp(64px, 8vw, 110px);
     position: relative;
@@ -214,7 +221,7 @@
 }
 
 .buyButtons {
-    align-items: stretch;
+    align-items: center;
     display: flex;
     gap: 160px;
     justify-content: center;
@@ -253,25 +260,23 @@
 }
 
 .peach {
-    height: 130px;
-    left: 50%;
+    flex: 0 0 110px;
+    height: 110px;
     object-fit: contain;
     pointer-events: none;
-    position: absolute;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    width: 130px;
-    z-index: 1;
+    width: 110px;
 }
 
 .section {
     backdrop-filter: blur(20px);
-    border-block: 6px solid var(--accent);
+    border: 0;
+    clip-path: inset(0);
     color: var(--text);
     font-size: clamp(22px, 2.6vw, 32px);
     isolation: isolate;
     margin-inline: auto;
     max-width: 1600px;
+    overflow: hidden;
     padding: clamp(64px, 9vw, 130px) clamp(20px, 8vw, 130px);
     position: relative;
 }
@@ -334,6 +339,16 @@
     text-align: center;
 }
 
+.quoteChapter {
+    display: block;
+    font-size: 22px;
+    margin-top: 24px;
+}
+
+.socialSection {
+    border-block: 4px solid var(--accent);
+}
+
 .socialButtons {
     align-items: center;
     display: flex;
@@ -371,9 +386,17 @@
 }
 
 .socialPapaya {
-    height: 150px;
+    flex: 0 0 90px;
+    height: 110px !important;
+    max-height: 110px;
+    max-width: 90px;
     object-fit: contain;
-    width: 120px;
+    width: 90px !important;
+
+    img {
+        height: 110px !important;
+        width: 90px !important;
+    }
 }
 
 .bannerImage {
