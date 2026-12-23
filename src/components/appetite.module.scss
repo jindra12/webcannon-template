@@ -173,6 +173,7 @@
 }
 
 .heroTitle {
+    color: var(--text);
     font-size: clamp(64px, 9vw, 140px);
     letter-spacing: -0.04em;
     line-height: 0.9;
@@ -182,6 +183,7 @@
 }
 
 .heroAuthor {
+    color: var(--text);
     font-size: clamp(22px, 3vw, 42px);
     margin: 18px 0 0;
     text-align: center;
@@ -229,8 +231,9 @@
     font-weight: 700;
     gap: 12px;
     justify-content: center;
+    line-height: 1;
     min-height: 76px;
-    padding: 20px 36px;
+    padding: 0 36px;
     text-decoration: none;
 
     &:hover,
@@ -375,10 +378,11 @@
 
 .bannerImage {
     display: block;
-    height: 220px;
-    margin: 48px auto;
+    height: 360px;
+    margin: 80px auto;
     object-fit: contain;
-    width: min(100%, 600px);
+    transform: rotate(-8deg);
+    width: min(100%, 900px);
 }
 
 .reviewLayout {
