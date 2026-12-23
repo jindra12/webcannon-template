@@ -15,14 +15,12 @@ const Home: React.FunctionComponent = () => {
         <>
             <Hero />
             <Announcement />
-            <main>
-                <Reveal><AboutMe /></Reveal>
-                <Reveal><Highlights /></Reveal>
-                <Reveal><AgentSection /></Reveal>
-                <Reveal><WorkingWithMe /></Reveal>
-                <Reveal><BuildNote /></Reveal>
-                <Reveal><ContactRow /></Reveal>
-            </main>
+            <Reveal><AboutMe /></Reveal>
+            <Reveal><Highlights /></Reveal>
+            <Reveal><AgentSection /></Reveal>
+            <Reveal><WorkingWithMe /></Reveal>
+            <Reveal><BuildNote /></Reveal>
+            <Reveal><ContactRow /></Reveal>
         </>
     );
 };

@@ -51,13 +51,13 @@ const ArticleDetail: React.FunctionComponent = () => {
         return () => { cancelled = true; };
     }, [id]);
 
-    if (error) return <main className={styles.page}><Typography.Text>{error}</Typography.Text></main>;
+    if (error) return <div className={styles.page}><Typography.Text>{error}</Typography.Text></div>;
     if (!shown) {
-        return <main className={styles.page}><Typography.Text>{article ? "No such draft." : "Loading…"}</Typography.Text></main>;
+        return <div className={styles.page}><Typography.Text>{article ? "No such draft." : "Loading…"}</Typography.Text></div>;
     }
 
     return (
-        <main className={styles.page}>
+        <div className={styles.page}>
             <div className={styles.hero}><img alt="" className={styles.heroImage} src={shown.hero} /></div>
             <div className={`${styles.topRow} ${styles.bodyTop}`}>
                 <Typography.Title className={styles.title} level={1}>
@@ -79,9 +79,9 @@ const ArticleDetail: React.FunctionComponent = () => {
                     dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(marked.parse(shown.content) as string) }}
                 />
                 <NativeShareButton className={styles.shareMobile} text={shown.perex} title={shown.title} variant="native" />
-                <Button className="greenBtn" icon={<ArrowLeftOutlined />} onClick={() => navigate("/articles")} type="primary">All articles</Button>
+                <Button className="greenBtn" icon={<ArrowLeftOutlined aria-hidden="true" />} onClick={() => navigate("/articles")} type="primary">All articles</Button>
             </div>
-        </main>
+        </div>
     );
 };
 

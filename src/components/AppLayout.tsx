@@ -23,7 +23,11 @@ export const AppLayout: React.FunctionComponent<{ children: React.ReactNode }> =
                         <img alt="" aria-hidden className={styles.logo} height={24} src="/favicon.svg" width={24} />
                         {PERSON_NAME}
                     </Typography.Link>
-                    <Link className={`${styles.navLink} ${styles.desktopNav}`} to="/articles">Articles</Link>
+                    <nav aria-label="Main navigation">
+                        <ul className={styles.desktopNav}>
+                            <li><Link className={styles.navLink} to="/articles">Articles</Link></li>
+                        </ul>
+                    </nav>
                 </div>
                 <Space>
                     <ThemeToggle />
@@ -31,13 +35,13 @@ export const AppLayout: React.FunctionComponent<{ children: React.ReactNode }> =
                     <Button
                         aria-label="Menu"
                         className={styles.menuButton}
-                        icon={<MenuOutlined />}
+                        icon={<MenuOutlined aria-hidden="true" />}
                         onClick={() => setMenuOpen(true)}
                         type="text"
                     />
                     <Button
                         className={styles.printButton}
-                        icon={<PrinterOutlined />}
+                        icon={<PrinterOutlined aria-hidden="true" />}
                         onClick={() => window.print()}
                         type="primary"
                     >
@@ -52,7 +56,7 @@ export const AppLayout: React.FunctionComponent<{ children: React.ReactNode }> =
                 </Typography.Text>
             </Footer>
             <div className={styles.antihero}>
-                <picture>
+                <picture aria-hidden="true">
                     <source
                         media="(min-width: 1024px)"
                         sizes="100vw"
@@ -72,12 +76,16 @@ export const AppLayout: React.FunctionComponent<{ children: React.ReactNode }> =
                 </picture>
             </div>
             <Drawer onClose={() => setMenuOpen(false)} open={menuOpen} placement="right" width={260}>
-                <Space className={styles.drawerBody} direction="vertical" size="middle">
-                    <Link onClick={() => setMenuOpen(false)} to="/articles">Articles</Link>
-                    <Button block icon={<PrinterOutlined />} onClick={() => window.print()} type="primary">
-                        Get our CV!
-                    </Button>
-                </Space>
+                <nav aria-label="Mobile navigation">
+                    <Space className={styles.drawerBody} direction="vertical" size="middle">
+                        <ul>
+                            <li><Link onClick={() => setMenuOpen(false)} to="/articles">Articles</Link></li>
+                        </ul>
+                        <Button block icon={<PrinterOutlined aria-hidden="true" />} onClick={() => window.print()} type="primary">
+                            Get our CV!
+                        </Button>
+                    </Space>
+                </nav>
             </Drawer>
         </Layout>
     );

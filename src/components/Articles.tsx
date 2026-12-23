@@ -39,14 +39,14 @@ const Articles: React.FunctionComponent = () => {
     }, [query, page]);
 
     return (
-        <main className={styles.page}>
+        <div className={styles.page}>
             <Typography.Title level={1}>Articles</Typography.Title>
             <Input
                 allowClear
                 className={styles.search}
                 onChange={(event) => { setQuery(event.target.value); setPage(1); }}
                 placeholder="Search articles…"
-                prefix={<SearchOutlined />}
+                prefix={<SearchOutlined aria-hidden="true" />}
                 size="large"
                 value={query}
             />
@@ -87,7 +87,7 @@ const Articles: React.FunctionComponent = () => {
                     </List.Item>
                 )}
             />
-        </main>
+        </div>
     );
 };
 

@@ -11,7 +11,7 @@ export const ThemeToggle: React.FunctionComponent = () => {
     return (
         <Button
             aria-label={themeState.dark ? "Switch to light mode" : "Switch to dark mode"}
-            icon={themeState.dark ? <SunOutlined /> : <MoonOutlined />}
+            icon={themeState.dark ? <SunOutlined aria-hidden="true" /> : <MoonOutlined aria-hidden="true" />}
             onClick={themeState.toggleDark}
             shape="circle"
             type="text"

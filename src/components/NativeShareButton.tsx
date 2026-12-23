@@ -8,12 +8,12 @@ import { Button, Flex, Popover, Typography, message } from "antd";
 type NativeShareButtonProps = { className?: string; text: string; title: string; variant?: "native" | "popover" };
 
 const socialLinks = (url: string, text: string, title: string) => [
-    { key: "x", icon: <TwitterSquareFilled />, href: `https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}` },
-    { key: "facebook", icon: <FacebookFilled />, href: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}` },
-    { key: "linkedin", icon: <LinkedinFilled />, href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}` },
-    { key: "reddit", icon: <RedditSquareFilled />, href: `https://reddit.com/submit?url=${encodeURIComponent(url)}&title=${encodeURIComponent(title)}` },
-    { key: "whatsapp", icon: <WechatFilled />, href: `https://wa.me/?text=${encodeURIComponent(`${title} ${url}`)}` },
-    { key: "telegram", icon: <SendOutlined />, href: `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}` },
+    { key: "x", icon: <TwitterSquareFilled aria-hidden="true" />, href: `https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}` },
+    { key: "facebook", icon: <FacebookFilled aria-hidden="true" />, href: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}` },
+    { key: "linkedin", icon: <LinkedinFilled aria-hidden="true" />, href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}` },
+    { key: "reddit", icon: <RedditSquareFilled aria-hidden="true" />, href: `https://reddit.com/submit?url=${encodeURIComponent(url)}&title=${encodeURIComponent(title)}` },
+    { key: "whatsapp", icon: <WechatFilled aria-hidden="true" />, href: `https://wa.me/?text=${encodeURIComponent(`${title} ${url}`)}` },
+    { key: "telegram", icon: <SendOutlined aria-hidden="true" />, href: `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}` },
 ];
 
 /** variant="native": bare button opens the native share sheet (mobile).
@@ -28,7 +28,7 @@ export const NativeShareButton: React.FunctionComponent<NativeShareButtonProps> 
         return (
             <span className={props.className}>
                 <RWebShare data={shareData}>
-                    <Button block className="greenBtn" icon={<ShareAltOutlined />} size="large" type="primary">
+                    <Button block className="greenBtn" icon={<ShareAltOutlined aria-hidden="true" />} size="large" type="primary">
                         Share
                     </Button>
                 </RWebShare>
@@ -42,6 +42,7 @@ export const NativeShareButton: React.FunctionComponent<NativeShareButtonProps> 
             <Flex gap={12} justify="center" wrap>
                 {sites.map((site) => (
                     <Typography.Link
+                        aria-label={`Share on ${site.key}`}
                         href={site.href}
                         key={site.key}
                         rel="noopener noreferrer"
@@ -54,7 +55,7 @@ export const NativeShareButton: React.FunctionComponent<NativeShareButtonProps> 
             </Flex>
             <Button
                 block
-                icon={<CopyOutlined />}
+                icon={<CopyOutlined aria-hidden="true" />}
                 onClick={async () => {
                     try {
                         await navigator.clipboard.writeText(url);
@@ -87,7 +88,7 @@ export const NativeShareButton: React.FunctionComponent<NativeShareButtonProps> 
             placement="bottom"
             trigger="click"
         >
-            <Button aria-haspopup="menu" className={`greenBtn ${props.className ?? ""}`} icon={<ShareAltOutlined />} type="primary">
+            <Button aria-haspopup="menu" className={`greenBtn ${props.className ?? ""}`} icon={<ShareAltOutlined aria-hidden="true" />} type="primary">
                 Share
             </Button>
         </Popover>

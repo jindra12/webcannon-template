@@ -12,13 +12,13 @@ export const ContactRow: React.FunctionComponent = () => {
         <section className={styles.section} id="contact">
             <Space size="large" wrap>
                 <Typography.Link href={`mailto:${CONTACT_EMAIL}`}>
-                    <MailOutlined /> {CONTACT_EMAIL}
+                    <MailOutlined aria-hidden="true" /> {CONTACT_EMAIL}
                 </Typography.Link>
                 <Typography.Link href={`tel:${CONTACT_PHONE_TEL}`}>
-                    <PhoneOutlined /> {CONTACT_PHONE_DISPLAY}
+                    <PhoneOutlined aria-hidden="true" /> {CONTACT_PHONE_DISPLAY}
                 </Typography.Link>
                 <Typography.Link href={LINKEDIN_URL} rel="me" target="_blank">
-                    <LinkedinOutlined /> LinkedIn
+                    <LinkedinOutlined aria-hidden="true" /> LinkedIn
                 </Typography.Link>
             </Space>
         </section>
