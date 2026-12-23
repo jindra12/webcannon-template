@@ -30,7 +30,7 @@
 
 .header {
     align-items: center;
-    backdrop-filter: blur(14px);
+    backdrop-filter: blur(24px);
     background: transparent;
     display: flex;
     height: 72px;
@@ -119,9 +119,9 @@
     align-items: center;
     display: flex;
     justify-content: center;
-    height: 70vh;
-    max-height: 640px;
-    min-height: 480px;
+    height: 60vh;
+    max-height: 560px;
+    min-height: 420px;
     padding: 0 clamp(16px, 4vw, 56px);
     position: relative;
 }
@@ -149,7 +149,7 @@
     height: clamp(180px, 42vh, 460px);
     position: absolute;
     top: 0;
-    width: clamp(120px, 22vw, 320px);
+    width: clamp(140px, 28vw, 380px);
     z-index: 999;
 }
 
@@ -188,8 +188,18 @@
     background: var(--surface);
     border-bottom: 1px solid var(--border);
     border-top: 1px solid var(--border);
-    padding: clamp(64px, 9vw, 130px) clamp(16px, 6vw, 90px);
+    isolation: isolate;
+    padding: 48px clamp(16px, 6vw, 90px) clamp(64px, 8vw, 110px);
     position: relative;
+}
+
+.buySection::before {
+    background: url("/images/appetite/background-1920.webp") center / cover;
+    content: "";
+    filter: var(--background-filter);
+    inset: 0;
+    position: absolute;
+    z-index: -1;
 }
 
 .buyButtons {
