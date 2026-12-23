@@ -53,12 +53,32 @@ const Home: React.FunctionComponent = () => {
     return (
         <>
             <section className={styles.hero} aria-labelledby="appetite-title">
-                <Artwork className={styles.cherries} eager name="cherries" />
+                <img
+                    alt=""
+                    aria-hidden="true"
+                    className={styles.cherries}
+                    decoding="async"
+                    fetchPriority="high"
+                    height={3724}
+                    src="/images/appetite/cherries-640.webp"
+                    srcSet="/images/appetite/cherries-640.webp 640w, /images/appetite/cherries-1024.webp 1024w, /images/appetite/cherries-1920.webp 1920w"
+                    width={4511}
+                />
                 <div>
                     <AnimatedText as="h1" className={styles.heroTitle} text="APPETITE" />
                     <AnimatedText as="p" className={styles.heroAuthor} text={"by\nHANS HEINRICH"} />
                 </div>
-                <Artwork className={styles.cherries} eager name="cherries" />
+                <img
+                    alt=""
+                    aria-hidden="true"
+                    className={styles.cherries}
+                    decoding="async"
+                    fetchPriority="high"
+                    height={3724}
+                    src="/images/appetite/cherries-640.webp"
+                    srcSet="/images/appetite/cherries-640.webp 640w, /images/appetite/cherries-1024.webp 1024w, /images/appetite/cherries-1920.webp 1920w"
+                    width={4511}
+                />
             </section>
             <section className={styles.buySection} id="buy" aria-label="Buy Appetite">
                 <div className={styles.buyButtons}>
