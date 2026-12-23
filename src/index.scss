@@ -98,11 +98,11 @@ h5.ant-typography {
     margin-block: 0 0.6em;
 }
 
-[aria-label] > span {
+.animated-letter {
     animation-name: letter-in;
     animation-fill-mode: both;
     display: inline-block;
-    white-space: pre-wrap;
+    white-space: pre;
 }
 
 @keyframes letter-in {
@@ -174,7 +174,7 @@ h5.ant-typography,
 
 @media (prefers-reduced-motion: reduce) {
     .reveal-item,
-    [aria-label] > span {
+    .animated-letter {
         animation: none;
         opacity: 1;
         transform: none;

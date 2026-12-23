@@ -6,20 +6,27 @@ export const AnimatedText: React.FunctionComponent<{ as?: "h1" | "h2" | "p"; cla
 
     return (
         <Tag aria-label={props.text} className={props.className}>
-            {Array.from(props.text).map((letter, index) =>
-                letter === "\n" ? <br key={index} /> : (
-                    <span
-                        aria-hidden="true"
-                        key={`${index}-${letter}`}
-                        style={{
-                            animationDelay: `${index * 12}ms`,
-                            animationDuration: `${duration}s`,
-                        }}
-                    >
-                        {letter}
+            {props.text.split(/(\s+)/).map((part, index) => {
+                if (part === "\n") return <br key={index} />;
+                if (!part.trim()) return part;
+
+                return (
+                    <span aria-hidden="true" key={index} style={{ display: "inline-block", whiteSpace: "nowrap" }}>
+                        {Array.from(part).map((letter, letterIndex) => (
+                            <span
+                                className="animated-letter"
+                                key={letterIndex}
+                                style={{
+                                    animationDelay: `${(index + letterIndex) * 12}ms`,
+                                    animationDuration: `${duration}s`,
+                                }}
+                            >
+                                {letter}
+                            </span>
+                        ))}
                     </span>
-                ),
-            )}
+                );
+            })}
         </Tag>
     );
 };
