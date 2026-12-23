@@ -129,10 +129,12 @@
     height: clamp(180px, 42vh, 460px);
     object-fit: contain;
     object-position: top;
+    opacity: 1;
     position: absolute;
+    visibility: visible;
     top: 0;
     width: clamp(120px, 22vw, 320px);
-    z-index: 2;
+    z-index: 999;
 }
 
 .cherries:first-child {
