@@ -113,6 +113,14 @@ Standing design rules for every site branch. Imperative, paired don't/do:
 
 Every detail page (any item with its own URL, e.g. `/articles/:id`) MUST carry a share button. Use the Liberland pattern: `react-web-share` (`RWebShare`, v2.x) wrapping an AntD primary Button — it renders the native Web Share sheet on mobile and a social menu (copy/X/facebook/linkedin/reddit/whatsapp/telegram) on desktop. The repo copy is `src/components/NativeShareButton.tsx`; style it big (`size="large"`, ~44px) and green in both themes via the site accent pair. `web-share` is the polyfill import for browsers without `navigator.share`. Do not hand-roll `navigator.share` + clipboard fallbacks per page; wrap the library.
 
+## Accessibility
+
+- Every page must contain semantic `header`, `main`, and `footer` elements.
+- Put navigation inside `nav`, preferably as a `ul`/`li` list. Icon-only controls need accessible names.
+- Decorative icons must have `aria-hidden="true"`; meaningful icons need an accessible label.
+- Every `picture` must be `aria-hidden="true"` or have equivalent text through its fallback image's `alt`.
+- Accessibility upgrades must never change how the website looks.
+
 ## Code hygiene
 
 - TypeScript strict. Never add `// @ts-nocheck`. Fix types or split code until it typechecks.
