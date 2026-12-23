@@ -3,10 +3,9 @@ import * as React from "react";
 import { GlobalOutlined, ShoppingOutlined } from "@ant-design/icons";
 import { Collapse } from "antd";
 
+import styles from "./appetite.module.scss";
 import { AnimatedText } from "./AnimatedText";
 import { Artwork } from "./Artwork";
-
-import styles from "./appetite.module.scss";
 
 const firstQuotes = [
     { text: "You made me feel safe.", chapter: "The Entrepreneur" },

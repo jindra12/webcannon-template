@@ -3,10 +3,9 @@ import * as React from "react";
 import { MenuOutlined, ShoppingOutlined } from "@ant-design/icons";
 import { Avatar, Button, Drawer, Dropdown, Layout } from "antd";
 
+import styles from "./appetite.module.scss";
 import { Artwork } from "./Artwork";
 import { ThemeToggle } from "./ThemeToggle";
-
-import styles from "./appetite.module.scss";
 
 const { Content, Footer, Header } = Layout;
 
