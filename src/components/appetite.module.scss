@@ -30,6 +30,7 @@
 
 .header {
     align-items: center;
+    backdrop-filter: blur(14px);
     background: transparent;
     display: flex;
     height: 72px;
@@ -137,6 +138,29 @@
     z-index: 999;
 }
 
+.cherries {
+    display: none;
+}
+
+.hero::before,
+.hero::after {
+    background: url("/images/appetite/cherries-1920.webp") center top / contain no-repeat;
+    content: "";
+    height: clamp(180px, 42vh, 460px);
+    position: absolute;
+    top: 0;
+    width: clamp(120px, 22vw, 320px);
+    z-index: 999;
+}
+
+.hero::before {
+    left: 0;
+}
+
+.hero::after {
+    right: 0;
+}
+
 .cherries:first-child {
     left: 0;
 }
@@ -161,7 +185,10 @@
 }
 
 .buySection {
-    padding: clamp(48px, 8vw, 110px) clamp(16px, 6vw, 90px);
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    border-top: 1px solid var(--border);
+    padding: clamp(64px, 9vw, 130px) clamp(16px, 6vw, 90px);
     position: relative;
 }
 
@@ -169,7 +196,7 @@
     align-items: stretch;
     display: flex;
     gap: 24px;
-    justify-content: center;
+    justify-content: space-around;
     margin: 48px auto;
     max-width: 900px;
 }
@@ -359,7 +386,9 @@
         padding-top: 24px;
     }
 
-    .cherries {
+    .cherries,
+    .hero::before,
+    .hero::after {
         height: 34vh;
     }
 
