@@ -56,7 +56,7 @@ const Home: React.FunctionComponent = () => {
                 <Artwork className={styles.cherries} eager name="cherries" />
                 <div>
                     <AnimatedText as="h1" className={styles.heroTitle} text="APPETITE" />
-                    <AnimatedText as="p" className={styles.heroAuthor} text="by HANS HEINRICH" />
+                    <AnimatedText as="p" className={styles.heroAuthor} text={"by\nHANS HEINRICH"} />
                 </div>
                 <Artwork className={styles.cherries} eager name="cherries" />
             </section>

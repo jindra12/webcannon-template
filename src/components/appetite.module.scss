@@ -30,14 +30,34 @@
 
 .header {
     align-items: center;
-    background: var(--bg);
+    background: transparent;
     display: flex;
     height: 72px;
+    isolation: isolate;
     justify-content: space-between;
     padding: 0 clamp(16px, 4vw, 56px);
     position: sticky;
     top: 0;
     z-index: 20;
+}
+
+.header::before {
+    background: url("/images/appetite/background-1920.webp") center / cover;
+    content: "";
+    filter: brightness(1.65) saturate(0.35);
+    inset: 0;
+    position: absolute;
+    z-index: -1;
+}
+
+:global([data-theme="dark"]) .header::before {
+    filter: brightness(0.35) saturate(0.5);
+}
+
+.headerLeft {
+    align-items: center;
+    display: flex;
+    gap: 48px;
 }
 
 .brand {
@@ -66,7 +86,13 @@
 }
 
 .navLink {
+    text-decoration-line: none;
     white-space: nowrap;
+
+    &:hover,
+    &:visited {
+        text-decoration-line: none;
+    }
 }
 
 .headerActions {
@@ -92,7 +118,9 @@
     align-items: center;
     display: flex;
     justify-content: center;
-    min-height: calc(100vh - 72px);
+    height: 70vh;
+    max-height: 640px;
+    min-height: 480px;
     padding: 0 clamp(16px, 4vw, 56px);
     position: relative;
 }
@@ -146,14 +174,31 @@
 
 .buyButton {
     align-items: center;
+    background: var(--accent);
+    color: var(--bg);
     display: inline-flex;
-    font-size: 18px;
+    font-size: 22px;
     font-weight: 700;
     gap: 12px;
     justify-content: center;
-    min-height: 64px;
-    padding: 16px 28px;
+    min-height: 76px;
+    padding: 20px 36px;
     text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+        color: var(--bg);
+    }
+}
+
+.buyNow {
+    background: var(--accent) !important;
+    border-color: var(--accent) !important;
+    color: var(--bg) !important;
+    font-size: 18px;
+    font-weight: 700;
+    min-height: 44px;
+    padding-inline: 24px;
 }
 
 .peachLeft,

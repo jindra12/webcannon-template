@@ -26,25 +26,25 @@ export const AppLayout: React.FunctionComponent<{ children: React.ReactNode }> =
     return (
         <Layout className={styles.layout}>
             <Header className={styles.header}>
-                <a className={styles.brand} href="/">
-                    <Avatar aria-hidden="true" className={styles.logo} src="/favicon.svg" size={32} />
-                    Hans Heinrich
-                </a>
-                <nav aria-label="Main navigation">
-                    <ul className={styles.desktopNav}>
-                        {navigation.map((item) => (
-                            <li key={item.href}>
-                                <a className={styles.navLink} href={item.href}>{item.label}</a>
-                            </li>
-                        ))}
-                        <li>
-                            <Dropdown menu={{ items: purchaseItems }} trigger={["click"]}>
-                                <Button icon={<ShoppingOutlined aria-hidden="true" />}>Buy now</Button>
-                            </Dropdown>
-                        </li>
-                    </ul>
-                </nav>
+                <div className={styles.headerLeft}>
+                    <a className={styles.brand} href="/">
+                        <Avatar aria-hidden="true" className={styles.logo} src="/images/appetite/bowl-640.webp" size={32} />
+                        Hans Heinrich
+                    </a>
+                    <nav aria-label="Main navigation">
+                        <ul className={styles.desktopNav}>
+                            {navigation.map((item) => (
+                                <li key={item.href}>
+                                    <a className={styles.navLink} href={item.href}>{item.label}</a>
+                                </li>
+                            ))}
+                        </ul>
+                    </nav>
+                </div>
                 <div className={styles.headerActions}>
+                    <Dropdown menu={{ items: purchaseItems }} trigger={["click"]}>
+                        <Button className={styles.buyNow} icon={<ShoppingOutlined aria-hidden="true" />} type="primary">Buy now</Button>
+                    </Dropdown>
                     <ThemeToggle />
                     <Button
                         aria-label="Open menu"

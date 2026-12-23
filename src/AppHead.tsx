@@ -34,7 +34,7 @@ export const AppHead: React.FunctionComponent<AppHeadProps> = (props) => {
     return (
         <Head>
             <meta charSet="utf-8" />
-            <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+            <link rel="icon" href="/favicon.png" type="image/png" />
             <meta name="viewport" content="width=device-width, initial-scale=1" />
             <meta name="theme-color" content="#FDFCF8" />
             <meta name="robots" content={robotsValue} />
@@ -58,7 +58,7 @@ export const AppHead: React.FunctionComponent<AppHeadProps> = (props) => {
             {imageUrl && <meta name="twitter:image:alt" content={imageAlt} />}
             {canonicalUrl && <meta name="twitter:url" content={canonicalUrl} />}
             {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
-            <link rel="apple-touch-icon" href="/logo192.png" />
+            <link rel="apple-touch-icon" href="/favicon.png" />
             <link rel="manifest" href="/manifest.json" />
             <title>{titleValue}</title>
             {(props.jsonLd || []).map((entry, index) => (
