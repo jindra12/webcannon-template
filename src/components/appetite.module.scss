@@ -337,6 +337,29 @@
 .quoteCarousel {
     color: var(--text);
     margin: 32px 0;
+
+    :global(.slick-arrow) {
+        background: var(--accent);
+        color: var(--bg);
+        height: 56px;
+        opacity: 1;
+        width: 56px;
+        z-index: 2;
+
+        &::before {
+            color: var(--bg);
+            font-size: 32px;
+            opacity: 1;
+        }
+    }
+
+    :global(.slick-prev) {
+        left: 8px;
+    }
+
+    :global(.slick-next) {
+        right: 8px;
+    }
 }
 
 .quoteSlide {
@@ -409,12 +432,19 @@
     }
 }
 
+.leekSection {
+    background: #2b1c16;
+    clip-path: inset(0);
+    overflow: hidden;
+    padding: 48px 16px;
+}
+
 .bannerImage {
     display: block;
     height: 360px;
-    margin: 80px auto;
+    margin: 0 auto;
     object-fit: contain;
-    transform: rotate(-8deg);
+    transform: rotate(-28deg);
     width: min(100%, 900px);
 }
 

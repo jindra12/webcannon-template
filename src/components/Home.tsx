@@ -114,6 +114,9 @@ const Home: React.FunctionComponent = () => {
                         </li>
                     ))}
                 </ul>
+            </section>
+            <section aria-labelledby="acknowledgements-title" className={styles.leekSection}>
+                <h2 className={styles.srOnly} id="acknowledgements-title">Acknowledgements</h2>
                 <Artwork className={styles.bannerImage} name="leek" />
             </section>
             <section aria-labelledby="featured-quotes-title" className={styles.section}>
