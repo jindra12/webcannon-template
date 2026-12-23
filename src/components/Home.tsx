@@ -3,8 +3,8 @@ import * as React from "react";
 import { GlobalOutlined, ShoppingOutlined } from "@ant-design/icons";
 import { Collapse } from "antd";
 
-import styles from "./appetite.module.scss";
 import { AnimatedText } from "./AnimatedText";
+import styles from "./appetite.module.scss";
 import { Artwork } from "./Artwork";
 
 const firstQuotes = [
