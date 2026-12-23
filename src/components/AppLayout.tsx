@@ -1,83 +1,90 @@
 import * as React from "react";
 
-import { Link } from "react-router-dom";
+import { MenuOutlined, ShoppingOutlined } from "@ant-design/icons";
+import { Avatar, Button, Drawer, Dropdown, Layout } from "antd";
 
-import { MenuOutlined, PrinterOutlined } from "@ant-design/icons";
-import { Button, Drawer, Layout, Space, Typography } from "antd";
-
-import { PERSON_NAME } from "../constants";
-
-import styles from "./appLayout.module.scss";
+import { Artwork } from "./Artwork";
 import { ThemeToggle } from "./ThemeToggle";
+
+import styles from "./appetite.module.scss";
 
 const { Content, Footer, Header } = Layout;
 
+const navigation = [
+    { href: "#cautionary-tales", label: "Cautionary tales" },
+    { href: "#bot-criticism", label: "Bot criticism" },
+    { href: "#aspirations", label: "Aspirations" },
+];
+
+const purchaseItems = [
+    { key: "kindle", label: <a href="#">Kindle</a> },
+    { key: "google", label: <a href="#">Google Books</a> },
+];
+
 export const AppLayout: React.FunctionComponent<{ children: React.ReactNode }> = (props) => {
     const [menuOpen, setMenuOpen] = React.useState(false);
+
     return (
-        <Layout className={`app-layout ${styles.layout}`}>
+        <Layout className={styles.layout}>
             <Header className={styles.header}>
-                <div className={styles.headerLeft}>
-                    <Typography.Link className={styles.brand} href="/">
-                        {/* Site mark doubles as logo; both it and the name link home. */}
-                        <img alt="" aria-hidden className={styles.logo} height={24} src="/favicon.svg" width={24} />
-                        {PERSON_NAME}
-                    </Typography.Link>
-                    <Link className={`${styles.navLink} ${styles.desktopNav}`} to="/articles">Articles</Link>
-                </div>
-                <Space>
+                <a className={styles.brand} href="/">
+                    <Avatar aria-hidden="true" className={styles.logo} src="/favicon.svg" size={32} />
+                    Hans Heinrich
+                </a>
+                <nav aria-label="Main navigation">
+                    <ul className={styles.desktopNav}>
+                        {navigation.map((item) => (
+                            <li key={item.href}>
+                                <a className={styles.navLink} href={item.href}>{item.label}</a>
+                            </li>
+                        ))}
+                        <li>
+                            <Dropdown menu={{ items: purchaseItems }} trigger={["click"]}>
+                                <Button icon={<ShoppingOutlined aria-hidden="true" />}>Buy now</Button>
+                            </Dropdown>
+                        </li>
+                    </ul>
+                </nav>
+                <div className={styles.headerActions}>
                     <ThemeToggle />
-                    {/* Mobile: hamburger opens the same actions that crowd the desktop header. */}
                     <Button
-                        aria-label="Menu"
+                        aria-label="Open menu"
                         className={styles.menuButton}
-                        icon={<MenuOutlined />}
+                        icon={<MenuOutlined aria-hidden="true" />}
                         onClick={() => setMenuOpen(true)}
                         type="text"
                     />
-                    <Button
-                        className={styles.printButton}
-                        icon={<PrinterOutlined />}
-                        onClick={() => window.print()}
-                        type="primary"
-                    >
-                        Get our CV!
-                    </Button>
-                </Space>
+                </div>
             </Header>
             <Content>{props.children}</Content>
             <Footer className={styles.footer}>
-                <Typography.Text>
-                    Jan Jindráček · Prague · built with the webcannon template and a private AI rig.
-                </Typography.Text>
+                <nav aria-label="Purchase and contact">
+                    <ul className={styles.footerLinks}>
+                        <li><a href="#">Kindle</a></li>
+                        <li><a href="#">Google Books</a></li>
+                        <li><a href="mailto:hans.heinrich.appetite@gmail.com">Email Hans Heinrich</a></li>
+                    </ul>
+                </nav>
+                <Artwork className={styles.footerImage} name="leek" />
             </Footer>
-            <div className={styles.antihero}>
-                <picture>
-                    <source
-                        media="(min-width: 1024px)"
-                        sizes="100vw"
-                        srcSet="/images/antihero-1920.webp 1920w, /images/antihero-2560.webp 2560w"
-                        type="image/webp"
-                    />
-                    <img
-                        alt=""
-                        aria-hidden
-                        className={styles.antiheroImage}
-                        decoding="async"
-                        height={1536}
-                        loading="lazy"
-                        src="/images/antihero-mobile.webp"
-                        width={2560}
-                    />
-                </picture>
-            </div>
-            <Drawer onClose={() => setMenuOpen(false)} open={menuOpen} placement="right" width={260}>
-                <Space className={styles.drawerBody} direction="vertical" size="middle">
-                    <Link onClick={() => setMenuOpen(false)} to="/articles">Articles</Link>
-                    <Button block icon={<PrinterOutlined />} onClick={() => window.print()} type="primary">
-                        Get our CV!
-                    </Button>
-                </Space>
+            <Drawer
+                onClose={() => setMenuOpen(false)}
+                open={menuOpen}
+                placement="right"
+                title="Navigation"
+                width={280}
+            >
+                <nav aria-label="Mobile navigation">
+                    <ul className={styles.drawerNav}>
+                        {navigation.map((item) => (
+                            <li key={item.href}>
+                                <a href={item.href} onClick={() => setMenuOpen(false)}>{item.label}</a>
+                            </li>
+                        ))}
+                        <li><a href="#" onClick={() => setMenuOpen(false)}>Kindle</a></li>
+                        <li><a href="#" onClick={() => setMenuOpen(false)}>Google Books</a></li>
+                    </ul>
+                </nav>
             </Drawer>
         </Layout>
     );

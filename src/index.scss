@@ -1,24 +1,33 @@
+@font-face {
+    font-display: swap;
+    font-family: "Appetite Display";
+    src: url("/font/AppetiteDisplay-Regular.ttf") format("truetype");
+}
+
 :root {
-    --bg: #fdfcf8;
-    --text: #3e2b1e;
-    --muted: #6e5b4a;
-    --accent: #4c7a48;
-    --surface: #f3ede0;
-    --border: #ded5c4;
+    --bg: #f4ead8;
+    --text: #39202b;
+    --muted: #65505a;
+    --accent: #7b3045;
+    --surface: #ead9c7;
+    --border: #bda99d;
+    --background-filter: sepia(0.25) saturate(0.65) brightness(1.25);
 }
 
 [data-theme="dark"] {
-    --bg: #2a1f17;
-    --text: #f5efe4;
-    --muted: #c9bca8;
-    --accent: #9cc79a;
-    --surface: #362a20;
-    --border: #4a3a2c;
+    --bg: #211a19;
+    --text: #f0e6ea;
+    --muted: #d2bec7;
+    --accent: #e0a4b5;
+    --surface: #342826;
+    --border: #6a5154;
+    --background-filter: brightness(0.28) sepia(0.5) saturate(0.8);
 }
 
 body {
     background: var(--bg);
     color: var(--text);
+    font-family: "Appetite Display", serif;
     font-size: 17px;
     margin: 0;
 }
@@ -89,6 +98,24 @@ h5.ant-typography {
     margin-block: 0 0.6em;
 }
 
+[aria-label] > span {
+    animation-name: letter-in;
+    animation-fill-mode: both;
+    display: inline-block;
+    white-space: pre-wrap;
+}
+
+@keyframes letter-in {
+    from {
+        opacity: 0;
+        transform: translateX(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
 .js-ready .public-content {
     display: none;
 }
@@ -146,7 +173,9 @@ h5.ant-typography,
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .reveal-item {
+    .reveal-item,
+    [aria-label] > span {
+        animation: none;
         opacity: 1;
         transform: none;
         transition: none;

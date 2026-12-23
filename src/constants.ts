@@ -26,7 +26,7 @@ export const NPM_URL = "https://www.npmjs.com/~jindra12";
 export const BUILD_NOTE_REPO_URL = "https://github.com/jindra12/webcannon-template";
 export const BUILD_NOTE_BRANCH_URL = "https://github.com/jindra12/webcannon-template/tree/rel/jan-jindracek";
 
-export const THEME_STORAGE_KEY = "jan-jindracek-theme";
+export const THEME_STORAGE_KEY = "hansheinrich-theme";
 
 export type OrgLink = {
     href: string;

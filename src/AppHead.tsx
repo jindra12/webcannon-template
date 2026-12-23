@@ -17,9 +17,8 @@ export type AppHeadProps = {
     ogType?: string;
 };
 
-const DEFAULT_TITLE = "Jan Jindráček · Senior Frontend & Full-stack Developer";
-const DEFAULT_DESCRIPTION =
-    "Jan Jindráček: senior frontend and full-stack developer in Prague, shipping with a private AI engineering rig.";
+const DEFAULT_TITLE = "Appetite · Hans Heinrich";
+const DEFAULT_DESCRIPTION = "Appetite, a deadpan and explicit political satire by Hans Heinrich.";
 const DEFAULT_PREVIEW_IMAGE = "/preview-image.png";
 
 export const AppHead: React.FunctionComponent<AppHeadProps> = (props) => {

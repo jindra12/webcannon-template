@@ -36,51 +36,37 @@ const settle = async () => {
     });
 };
 
-describe("Home shell", () => {
+describe("Appetite home shell", () => {
     beforeEach(() => {
-        localStorage.removeItem("jan-jindracek-theme");
+        localStorage.removeItem("hansheinrich-theme");
     });
 
-    it("renders the portfolio shell with all sections and a working print action", async () => {
+    it("renders semantic landmarks, navigation, and purchase sections", async () => {
         await mountAt();
 
-        cy.findByRole("heading", { name: "Jan Jindráček", level: 1 }).should("be.visible");
-        cy.findByRole("heading", { name: /Here’s me/ }).should("be.visible");
-        cy.findByRole("heading", { name: /Here’s my agent/ }).should("be.visible");
-        cy.findByRole("link", { name: /jindra12\.underdark@gmail\.com/ }).should("exist");
-        cy.findByRole("button", { name: "Download PDF" }).should("be.visible");
-
-        cy.findByRole("heading", { name: "How this site is built" }).should("be.visible");
-        cy.get('a[href="https://github.com/jindra12/webcannon-template/tree/rel/jan-jindracek"]').should("exist");
-
-        // Education logo plate must be vertically centered on its heading text.
-        cy.get("#education-heading").then(($heading) => {
-            const headingBox = $heading[0].getBoundingClientRect();
-            const logo = document.querySelector("#education-heading")?.parentElement?.querySelector("img");
-            expect(logo, "education logo exists").to.exist;
-            const logoBox = (logo as HTMLImageElement).getBoundingClientRect();
-            const headingCenter = headingBox.top + headingBox.height / 2;
-            const logoCenter = logoBox.top + logoBox.height / 2;
-            expect(Math.abs(headingCenter - logoCenter)).to.be.lessThan(3);
-        });
+        cy.get("header").should("exist");
+        cy.get("main").should("exist");
+        cy.get("footer").should("exist");
+        cy.findByRole("navigation", { name: "Main navigation" }).should("exist");
+        cy.findByRole("heading", { name: "APPETITE", level: 1 }).should("exist");
+        cy.findByRole("heading", { name: "Cautionary tales" }).should("exist");
+        cy.findByRole("heading", { name: "Bot criticism" }).should("exist");
+        cy.findByRole("heading", { name: "Aspirations" }).should("exist");
+        cy.get('a[href="#"]').should("have.length.at.least", 2);
+        cy.contains("Apple").should("not.exist");
     });
 
-    it("defaults to dark mode, keeps the print button readable, toggles back to light", async () => {
+    it("hides decorative pictures and icons and defaults to light mode", async () => {
         await mountAt();
 
-        cy.get("html").should("have.attr", "data-theme", "dark");
-
-        // Dark-mode print button must stay readable: bark-brown text on light-green.
-        cy.findByRole("button", { name: "Download PDF" })
-            .should("have.css", "color", "rgb(42, 31, 23)")
-            .and("have.css", "background-color", "rgb(156, 199, 154)");
-
-        cy.findByRole("button", { name: "Switch to light mode" }).click();
-        await settle();
         cy.get("html").should("have.attr", "data-theme", "light");
-
+        cy.get("picture").each(($picture) => {
+            expect($picture.attr("aria-hidden")).to.equal("true");
+        });
+        cy.get("svg").each(($icon) => {
+            expect($icon.attr("aria-hidden")).to.equal("true");
+        });
         cy.findByRole("button", { name: "Switch to dark mode" }).click();
-        await settle();
         cy.get("html").should("have.attr", "data-theme", "dark");
     });
 });

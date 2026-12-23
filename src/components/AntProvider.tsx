@@ -12,12 +12,11 @@ export type ThemeState = {
 
 export const ThemeContext = React.createContext<ThemeState>({ dark: false, toggleDark: () => undefined });
 
-// Dark mode is the default look; light is the explicit opt-out.
 const readInitialTheme = (): boolean => {
     try {
-        return localStorage.getItem(THEME_STORAGE_KEY) !== "light";
+        return localStorage.getItem(THEME_STORAGE_KEY) === "dark";
     } catch {
-        return true;
+        return false;
     }
 };
 
@@ -40,10 +39,9 @@ export const AntProvider: React.FunctionComponent<{ children: React.ReactNode }>
                 theme={{
                     algorithm: dark ? theme.darkAlgorithm : theme.defaultAlgorithm,
                     token: {
-                        colorPrimary: dark ? "#9CC79A" : "#4C7A48",
-                        // Links read as text color (underline carries them), never antd blue.
-                        colorLink: dark ? "#F5EFE4" : "#3E2B1E",
-                        colorLinkHover: dark ? "#9CC79A" : "#4C7A48",
+                        colorPrimary: dark ? "#E0A4B5" : "#7B3045",
+                        colorLink: dark ? "#F0E6EA" : "#39202B",
+                        colorLinkHover: dark ? "#E0A4B5" : "#7B3045",
                         fontSize: 17,
                     },
                 }}

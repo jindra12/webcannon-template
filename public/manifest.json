@@ -1,8 +1,8 @@
 {
-    "name": "Webcannon Site",
-    "short_name": "Webcannon",
+    "name": "Appetite by Hans Heinrich",
+    "short_name": "Appetite",
     "start_url": "/",
     "display": "standalone",
-    "background_color": "#ffffff",
-    "theme_color": "#000000"
+    "background_color": "#f4ead8",
+    "theme_color": "#39202b"
 }
