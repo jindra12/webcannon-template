@@ -51,14 +51,15 @@
 .header::before {
     background: url("/images/appetite/background-1920.webp") center / cover;
     content: "";
-    filter: brightness(1.65) saturate(0.35);
+    filter: brightness(1.65) saturate(0.35) blur(12px);
     inset: 0;
+    transform: scale(1.03);
     position: absolute;
     z-index: -1;
 }
 
 :global([data-theme="dark"]) .header::before {
-    filter: brightness(0.35) saturate(0.5);
+    filter: brightness(0.35) saturate(0.5) blur(12px);
 }
 
 .headerLeft {
@@ -124,7 +125,10 @@
 
 .hero {
     align-items: center;
-    display: flex;
+    background: url("/images/appetite/background-1920.webp") center / cover;
+    display: grid;
+    gap: clamp(16px, 3vw, 48px);
+    grid-template-columns: auto auto auto;
     justify-content: center;
     height: 60vh;
     max-height: 560px;
@@ -154,18 +158,17 @@
     background: url("/images/appetite/cherries-1920.webp") center top / contain no-repeat;
     content: "";
     height: clamp(240px, 52vh, 580px);
-    position: absolute;
-    top: 0;
-    width: clamp(160px, 24vw, 360px);
+    position: relative;
+    width: clamp(140px, 18vw, 280px);
     z-index: 999;
 }
 
 .hero::before {
-    left: 0;
+    grid-column: 1;
 }
 
 .hero::after {
-    right: 0;
+    grid-column: 3;
 }
 
 .cherries:first-child {
@@ -174,6 +177,10 @@
 
 .cherries:last-child {
     right: 0;
+}
+
+.hero > div {
+    grid-column: 2;
 }
 
 .heroTitle {
@@ -347,6 +354,8 @@
 
 .socialSection {
     border-block: 4px solid var(--accent);
+    max-width: none;
+    width: 100%;
 }
 
 .socialButtons {
@@ -370,6 +379,7 @@
     min-height: 76px;
     padding: 20px 32px;
     text-decoration: none;
+    text-transform: uppercase;
 
     &:hover,
     &:focus-visible {
@@ -472,8 +482,10 @@
     background: transparent;
     align-items: center;
     backdrop-filter: blur(20px);
+    clip-path: inset(0);
     color: #f0e6ea;
     display: flex;
+    overflow: hidden;
     isolation: isolate;
     justify-content: space-between;
     min-height: 220px;
@@ -535,6 +547,7 @@
     }
 
     .hero {
+        display: flex;
         flex-direction: column;
         height: auto;
         max-height: none;
@@ -545,7 +558,18 @@
     .cherries,
     .hero::before,
     .hero::after {
-        height: 42vh;
+        height: 34vh;
+        position: absolute;
+        top: 0;
+        width: clamp(120px, 30vw, 180px);
+    }
+
+    .hero::before {
+        left: 0;
+    }
+
+    .hero::after {
+        right: 0;
     }
 
     .cherries:first-child {
