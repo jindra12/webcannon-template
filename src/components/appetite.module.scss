@@ -37,8 +37,10 @@
 
 .header {
     align-items: center;
-    backdrop-filter: blur(32px);
+    backdrop-filter: blur(20px);
     background: transparent;
+    border-bottom: 4px solid var(--accent);
+    clip-path: inset(0);
     display: flex;
     height: 72px;
     isolation: isolate;
@@ -52,7 +54,7 @@
 .header::before {
     background: url("/images/appetite/background-1920.webp") center / cover;
     content: "";
-    filter: brightness(1.65) saturate(0.35) blur(12px);
+    filter: brightness(1.65) saturate(0.35) blur(8px);
     inset: 0;
     transform: scale(1.03);
     position: absolute;
@@ -60,7 +62,7 @@
 }
 
 :global([data-theme="dark"]) .header::before {
-    filter: brightness(0.35) saturate(0.5) blur(12px);
+    filter: brightness(0.35) saturate(0.5) blur(8px);
 }
 
 .headerLeft {

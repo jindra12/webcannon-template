@@ -28,6 +28,19 @@ const mountAt = async (): Promise<Root> => {
 };
 
 describe("Appetite visual requirements", () => {
+    it("matches section blur and has a sharp header border", async () => {
+        await mountAt();
+
+        cy.get("header").should(($header) => {
+            const style = getComputedStyle($header[0]);
+            const background = getComputedStyle($header[0], "::before");
+            expect(style.backdropFilter).to.equal("blur(20px)");
+            expect(style.borderBottomWidth).to.equal("4px");
+            expect(style.clipPath).to.equal("inset(0)");
+            expect(background.filter).to.contain("blur(8px)");
+        });
+    });
+
     it("has no extra vertical space after the footer", async () => {
         cy.viewport(1280, 900);
         await mountAt();
