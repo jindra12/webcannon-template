@@ -28,6 +28,16 @@ const mountAt = async (): Promise<Root> => {
 };
 
 describe("Appetite visual requirements", () => {
+    it("renders large carousel arrows", async () => {
+        await mountAt();
+
+        cy.get(".slick-arrow").first().should(($arrow) => {
+            const style = getComputedStyle($arrow[0]);
+            expect(style.width).to.equal("96px");
+            expect(style.height).to.equal("96px");
+        });
+    });
+
     it("runs the letter entrance animation", async () => {
         await mountAt();
 

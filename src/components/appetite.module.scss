@@ -365,14 +365,14 @@
         background: transparent;
         color: var(--text);
         filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.65));
-        height: 72px;
+        height: 96px;
         opacity: 1;
-        width: 72px;
+        width: 96px;
         z-index: 2;
 
         &::before {
             color: var(--text);
-            font-size: 48px;
+            font-size: 64px;
             opacity: 1;
         }
     }
@@ -389,7 +389,7 @@
 .quoteSlide {
     font-size: clamp(30px, 3.8vw, 50px);
     line-height: 1.25;
-    padding: 32px 96px;
+    padding: 32px 120px;
     text-align: center;
 }
 
