@@ -1,6 +1,5 @@
 import * as React from "react";
 
-import { GlobalOutlined, ShoppingOutlined } from "@ant-design/icons";
 import { Carousel } from "antd";
 
 import { AnimatedText } from "./AnimatedText";
@@ -59,6 +58,7 @@ const Home: React.FunctionComponent = () => {
     return (
         <>
             <section className={styles.hero} aria-labelledby="appetite-title">
+                <div aria-hidden="true" className={styles.heroBackground} />
                 <img
                     alt=""
                     aria-hidden="true"
@@ -69,7 +69,7 @@ const Home: React.FunctionComponent = () => {
                     src="/images/appetite/cherries-640.webp"
                     width={4511}
                 />
-                <div>
+                <div className={styles.heroContent}>
                     <AnimatedText as="h1" className={styles.heroTitle} id="appetite-title" text="APPETITE" />
                     <AnimatedText as="p" className={styles.heroAuthor} text={"by\nHANS HEINRICH"} />
                 </div>
@@ -87,21 +87,19 @@ const Home: React.FunctionComponent = () => {
             <section className={styles.buySection} id="buy" aria-labelledby="buy-title">
                 <h2 className={styles.srOnly} id="buy-title">Buy Appetite</h2>
                 <div className={styles.buyButtons}>
-                    <a className={styles.buyButton} href="#"><ShoppingOutlined aria-hidden="true" />GET ON KINDLE</a>
+                    <div className={styles.buyColumn}>
+                        <a className={styles.buyButton} href="#"><SocialIcon name="kindle" />GET ON KINDLE</a>
+                        <a className={`${styles.socialButton} ${styles.xButton}`} href="https://x.com/hansheinrichapp">
+                            <SocialIcon name="x" />Visit my X
+                        </a>
+                    </div>
                     <Artwork className={styles.peach} name="peach" />
-                    <a className={styles.buyButton} href="#"><GlobalOutlined aria-hidden="true" />GET ON GOOGLE BOOKS</a>
-                </div>
-            </section>
-            <section className={`${styles.section} ${styles.socialSection}`} aria-labelledby="social-title">
-                <h2 className={styles.srOnly} id="social-title">Visit Hans Heinrich</h2>
-                <div className={styles.socialButtons}>
-                    <a className={`${styles.socialButton} ${styles.xButton}`} href="https://x.com/hansheinrichapp">
-                        <SocialIcon name="x" />Visit my X
-                    </a>
-                    <Artwork className={styles.socialPapaya} name="papaya" />
-                    <a className={styles.socialButton} href="https://www.reddit.com/user/Hans_Heinrich_App/">
-                        <SocialIcon name="reddit" />Visit my reddit
-                    </a>
+                    <div className={styles.buyColumn}>
+                        <a className={styles.buyButton} href="#"><SocialIcon name="google" />GET ON GOOGLE BOOKS</a>
+                        <a className={styles.socialButton} href="https://www.reddit.com/user/Hans_Heinrich_App/">
+                            <SocialIcon name="reddit" />Visit my reddit
+                        </a>
+                    </div>
                 </div>
             </section>
             <section className={styles.section} id="cautionary-tales" aria-labelledby="cautionary-title">

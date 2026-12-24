@@ -24,6 +24,11 @@
     --background-filter: brightness(0.28) sepia(0.5) saturate(0.8);
 }
 
+html,
+body {
+    overflow-x: clip;
+}
+
 body {
     background: var(--bg);
     color: var(--text);
