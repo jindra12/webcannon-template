@@ -112,7 +112,9 @@ describe("Appetite visual requirements", () => {
             const background = getComputedStyle($footer[0], "::before");
             expect(style.backgroundColor).to.equal("rgb(43, 28, 22)");
             expect(style.overflow).to.equal("clip");
+            expect(style.clipPath).to.equal("inset(0)");
             expect(background.backgroundImage).to.contain("background-1920.webp");
+            expect(background.filter).to.contain("blur(8px)");
             expect(background.zIndex).to.equal("0");
         });
     });
