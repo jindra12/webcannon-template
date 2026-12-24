@@ -28,6 +28,16 @@ const mountAt = async (): Promise<Root> => {
 };
 
 describe("Appetite visual requirements", () => {
+    it("runs the letter entrance animation", async () => {
+        await mountAt();
+
+        cy.get(".animated-letter").first().should(($letter) => {
+            const style = getComputedStyle($letter[0]);
+            expect(style.animationName).to.equal("letter-in");
+            expect(style.animationDuration).not.to.equal("0s");
+        });
+    });
+
     it("brightens the hero background with a filter and no blur", async () => {
         await mountAt();
 

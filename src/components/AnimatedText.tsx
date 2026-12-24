@@ -19,6 +19,8 @@ export const AnimatedText: React.FunctionComponent<{ as?: "h1" | "h2" | "p"; cla
                                 style={{
                                     animationDelay: `${(index + letterIndex) * 12}ms`,
                                     animationDuration: `${duration}s`,
+                                    animationFillMode: "both",
+                                    animationName: "letter-in",
                                 }}
                             >
                                 {letter}
