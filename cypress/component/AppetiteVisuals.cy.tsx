@@ -28,6 +28,63 @@ const mountAt = async (): Promise<Root> => {
 };
 
 describe("Appetite visual requirements", () => {
+    it("uses mobile assets, quote lists, and cherry edge spacing", async () => {
+        cy.viewport(390, 844);
+        await mountAt();
+
+        cy.get('[class*="heroBackground"]').should(($background) => {
+            expect(getComputedStyle($background[0]).backgroundImage).to.contain("background-640.webp");
+        });
+        cy.get('[class*="quoteCarousel"]').should("not.be.visible");
+        cy.get('[class*="mobileQuoteList"]').should("be.visible").and(($list) => {
+            expect(getComputedStyle($list[0]).fontSize).to.equal("24px");
+        });
+        cy.get('section[class*="hero"]').should(($hero) => {
+            expect(getComputedStyle($hero[0], "::before").left).to.equal("4px");
+            expect(getComputedStyle($hero[0], "::after").right).to.equal("4px");
+        });
+    });
+
+    it("links e-mail and social profiles in Aspirations and the footer", async () => {
+        await mountAt();
+
+        cy.get('#aspirations a[href="mailto:hans.heinrich.appetite@gmail.com"]').should("have.text", "e-mail");
+        cy.get('#aspirations a[href="https://x.com/hansheinrichapp"]').should("have.text", "X");
+        cy.get('#aspirations a[href="https://www.reddit.com/user/Hans_Heinrich_App/"]').should("have.text", "Reddit");
+        cy.get("footer a[href='https://x.com/hansheinrichapp']").should("exist");
+        cy.get("footer a[href='https://www.reddit.com/user/Hans_Heinrich_App/']").should("exist");
+    });
+
+    it("right-aligns attributions and removes final card backgrounds", async () => {
+        await mountAt();
+
+        cy.get('[class*="signature"]').each(($signature) => {
+            expect(getComputedStyle($signature[0]).textAlign).to.equal("right");
+        });
+        cy.get('[class*="quoteChapter"]').first().should(($chapter) => {
+            expect(getComputedStyle($chapter[0]).textAlign).to.equal("right");
+        });
+        cy.get("blockquote footer").first().should(($chapter) => {
+            const style = getComputedStyle($chapter[0]);
+            expect(style.textAlign).to.equal("right");
+            expect(style.bottom).to.equal("20px");
+        });
+        cy.get("blockquote").first().should(($card) => {
+            const style = getComputedStyle($card[0]);
+            const background = getComputedStyle($card[0], "::before");
+            expect(style.backdropFilter).to.equal("none");
+            expect(background.display).to.equal("none");
+        });
+    });
+
+    it("spaces the theme toggle from Buy now", async () => {
+        await mountAt();
+
+        cy.get('[class*="headerActions"]').should(($actions) => {
+            expect(getComputedStyle($actions[0]).gap).to.equal("12px");
+        });
+    });
+
     it("centers the Google Books button label", async () => {
         await mountAt();
 
@@ -99,7 +156,7 @@ describe("Appetite visual requirements", () => {
 
         cy.get('[class*="heroBackground"]').should(($background) => {
             const style = getComputedStyle($background[0]);
-            expect(style.filter).to.equal("brightness(1.25)");
+            expect(style.filter).to.equal("brightness(1.38)");
             expect(style.backgroundImage).to.contain("background-1920.webp");
         });
     });

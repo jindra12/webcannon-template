@@ -62,6 +62,8 @@ export const AppLayout: React.FunctionComponent<{ children: React.ReactNode }> =
                         <li><a href="#">Kindle</a></li>
                         <li><a href="#">Google Books</a></li>
                         <li><a href="mailto:hans.heinrich.appetite@gmail.com">Email Hans Heinrich</a></li>
+                        <li><a href="https://x.com/hansheinrichapp">X</a></li>
+                        <li><a href="https://www.reddit.com/user/Hans_Heinrich_App/">Reddit</a></li>
                     </ul>
                 </nav>
                 <Artwork className={styles.footerImage} name="leek" />

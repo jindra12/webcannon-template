@@ -44,14 +44,24 @@ const cardQuotes = [
 ];
 
 const quoteCarousel = (quotes: typeof firstQuotes) => (
-    <Carousel arrows autoplay autoplaySpeed={6000} className={styles.quoteCarousel} dots={false}>
-        {quotes.map((quote) => (
-            <div className={styles.quoteSlide} key={quote.chapter}>
-                <AnimatedText text={`“${quote.text}”`} />
-                <span className={styles.quoteChapter}>— {quote.chapter}</span>
-            </div>
-        ))}
-    </Carousel>
+    <>
+        <div className={styles.mobileQuoteList}>
+            {quotes.map((quote) => (
+                <div className={styles.mobileQuote} key={quote.chapter}>
+                    <AnimatedText text={`“${quote.text}”`} />
+                    <span className={styles.quoteChapter}>— {quote.chapter}</span>
+                </div>
+            ))}
+        </div>
+        <Carousel arrows autoplay autoplaySpeed={6000} className={styles.quoteCarousel} dots={false}>
+            {quotes.map((quote) => (
+                <div className={styles.quoteSlide} key={quote.chapter}>
+                    <AnimatedText text={`“${quote.text}”`} />
+                    <span className={styles.quoteChapter}>— {quote.chapter}</span>
+                </div>
+            ))}
+        </Carousel>
+    </>
 );
 
 const Home: React.FunctionComponent = () => {
@@ -144,10 +154,16 @@ const Home: React.FunctionComponent = () => {
             <section className={styles.section} id="aspirations" aria-labelledby="aspirations-title">
                 <AnimatedText as="h2" className={styles.sectionTitle} id="aspirations-title" text="Aspirations" />
                 <AnimatedText
-                    text="I'm giving out free interviews and book copies to any fan who can get anyone famous to either read my book, or at least take a picture with it. Send proof by email."
+                    text="I'm giving out free interviews and book copies to any fan who can get anyone famous to either read my book, or at least take a picture with it. Send proof by "
                 />
-                <a href="mailto:hans.heinrich.appetite@gmail.com">hans.heinrich.appetite@gmail.com</a>
-                <p>— Hans Heinrich</p>
+                <a href="mailto:hans.heinrich.appetite@gmail.com">e-mail</a>
+                <AnimatedText text=". " />
+                <AnimatedText text="You can also find me on " />
+                <a href="https://x.com/hansheinrichapp">X</a>
+                <AnimatedText text=" and " />
+                <a href="https://www.reddit.com/user/Hans_Heinrich_App/">Reddit</a>
+                <AnimatedText text="." />
+                <p className={styles.signature}>— Hans Heinrich</p>
             </section>
             <section aria-labelledby="reader-quotes-title" className={styles.section}>
                 <h2 className={styles.srOnly} id="reader-quotes-title">Reader quotes</h2>
