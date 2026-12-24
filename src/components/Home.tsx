@@ -93,7 +93,7 @@ const Home: React.FunctionComponent = () => {
                             <SocialIcon name="x" />Visit my X
                         </a>
                     </div>
-                    <Artwork className={styles.peach} name="peach" />
+                    <Artwork className={styles.peach} eager name="peach" />
                     <div className={styles.buyColumn}>
                         <a className={styles.buyButton} href="#"><SocialIcon name="google" />GET ON GOOGLE BOOKS</a>
                         <a className={styles.socialButton} href="https://www.reddit.com/user/Hans_Heinrich_App/">
