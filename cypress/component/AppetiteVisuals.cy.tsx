@@ -28,6 +28,21 @@ const mountAt = async (): Promise<Root> => {
 };
 
 describe("Appetite visual requirements", () => {
+    it("renders enlarged cherries on desktop and mobile", async () => {
+        cy.viewport(1280, 900);
+        await mountAt();
+
+        cy.get('section[class*="hero"]').should(($hero) => {
+            const style = getComputedStyle($hero[0], "::before");
+            expect(parseFloat(style.width)).to.be.greaterThan(300);
+        });
+        cy.viewport(390, 844);
+        cy.get('section[class*="hero"]').should(($hero) => {
+            const style = getComputedStyle($hero[0], "::before");
+            expect(parseFloat(style.width)).to.be.greaterThan(130);
+        });
+    });
+
     it("renders large carousel arrows", async () => {
         await mountAt();
 

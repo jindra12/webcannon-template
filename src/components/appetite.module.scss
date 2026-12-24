@@ -169,9 +169,9 @@
 .hero::after {
     background: url("/images/appetite/cherries-1920.webp") center top / contain no-repeat;
     content: "";
-    height: clamp(260px, 58vh, 640px);
+    height: clamp(300px, 64vh, 700px);
     position: relative;
-    width: clamp(180px, 22vw, 360px);
+    width: clamp(220px, 26vw, 440px);
     z-index: 999;
 }
 
@@ -596,10 +596,10 @@
     .cherries,
     .hero::before,
     .hero::after {
-        height: 34vh;
+        height: 40vh;
         position: absolute;
         top: 0;
-        width: clamp(120px, 30vw, 180px);
+        width: clamp(150px, 36vw, 220px);
     }
 
     .hero::before {
