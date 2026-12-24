@@ -28,6 +28,16 @@ const mountAt = async (): Promise<Root> => {
 };
 
 describe("Appetite visual requirements", () => {
+    it("brightens the hero background with a filter and no blur", async () => {
+        await mountAt();
+
+        cy.get('[class*="heroBackground"]').should(($background) => {
+            const style = getComputedStyle($background[0]);
+            expect(style.filter).to.equal("brightness(1.25)");
+            expect(style.backgroundImage).to.contain("background-1920.webp");
+        });
+    });
+
     it("paints the textured footer background inside clipped bounds", async () => {
         await mountAt();
 
