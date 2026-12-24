@@ -1,0 +1,43 @@
+import * as React from "react";
+import { act } from "react-dom/test-utils";
+
+import { createRoot, Root } from "react-dom/client";
+import { AntProvider } from "../../src/components/AntProvider";
+import Main from "../../src/Main";
+
+const mountAt = async (): Promise<Root> => {
+    const container = document.createElement("div");
+    document.body.appendChild(container);
+    let root: Root | undefined;
+
+    await act(async () => {
+        root = createRoot(container);
+    });
+    await act(async () => {
+        root?.render(
+            <AntProvider>
+                <Main />
+            </AntProvider>,
+        );
+    });
+    await act(async () => {
+        await new Promise((resolve) => setTimeout(resolve, 100));
+    });
+
+    return root as Root;
+};
+
+describe("Appetite visual requirements", () => {
+    it("paints the textured footer background inside clipped bounds", async () => {
+        await mountAt();
+
+        cy.get("footer").should(($footer) => {
+            const style = getComputedStyle($footer[0]);
+            const background = getComputedStyle($footer[0], "::before");
+            expect(style.backgroundColor).to.equal("rgb(43, 28, 22)");
+            expect(style.overflow).to.equal("clip");
+            expect(background.backgroundImage).to.contain("background-1920.webp");
+            expect(background.zIndex).to.equal("0");
+        });
+    });
+});

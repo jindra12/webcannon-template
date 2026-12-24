@@ -511,7 +511,7 @@
 }
 
 .footer {
-    background: transparent;
+    background: #2b1c16;
     align-items: center;
     backdrop-filter: blur(20px);
     clip-path: inset(0);
@@ -531,8 +531,13 @@
         filter: brightness(0.35) sepia(0.5) saturate(0.8) blur(8px);
         inset: 0;
         position: absolute;
-        z-index: -1;
+        z-index: 0;
     }
+}
+
+.footer > nav,
+.footerImage {
+    z-index: 1;
 }
 
 .footer a {
