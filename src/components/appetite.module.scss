@@ -274,6 +274,10 @@
     text-decoration: none;
     width: 100%;
 
+    > span {
+        text-align: center;
+    }
+
     &:hover,
     &:focus-visible {
         background: var(--text);

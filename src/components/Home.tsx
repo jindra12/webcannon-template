@@ -95,7 +95,7 @@ const Home: React.FunctionComponent = () => {
                     </div>
                     <Artwork className={styles.peach} eager name="peach" />
                     <div className={styles.buyColumn}>
-                        <a className={styles.buyButton} href="#"><SocialIcon name="google" />GET ON GOOGLE BOOKS</a>
+                        <a className={styles.buyButton} href="#"><SocialIcon name="google" /><span>GET ON GOOGLE BOOKS</span></a>
                         <a className={styles.socialButton} href="https://www.reddit.com/user/Hans_Heinrich_App/">
                             <SocialIcon name="reddit" />Visit my reddit
                         </a>

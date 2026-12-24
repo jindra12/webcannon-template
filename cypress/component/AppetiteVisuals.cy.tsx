@@ -28,6 +28,14 @@ const mountAt = async (): Promise<Root> => {
 };
 
 describe("Appetite visual requirements", () => {
+    it("centers the Google Books button label", async () => {
+        await mountAt();
+
+        cy.contains("GET ON GOOGLE BOOKS").should(($label) => {
+            expect(getComputedStyle($label[0]).textAlign).to.equal("center");
+        });
+    });
+
     it("matches section blur and has a sharp header border", async () => {
         await mountAt();
 
