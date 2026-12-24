@@ -28,6 +28,16 @@ const mountAt = async (): Promise<Root> => {
 };
 
 describe("Appetite visual requirements", () => {
+    it("has no extra vertical space after the footer", async () => {
+        cy.viewport(1280, 900);
+        await mountAt();
+
+        cy.get("footer").should(($footer) => {
+            const footerBottom = $footer[0].getBoundingClientRect().bottom + window.scrollY;
+            expect(document.documentElement.scrollHeight).to.be.closeTo(footerBottom, 2);
+        });
+    });
+
     it("renders enlarged cherries on desktop and mobile", async () => {
         cy.viewport(1280, 900);
         await mountAt();
