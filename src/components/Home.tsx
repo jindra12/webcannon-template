@@ -99,14 +99,14 @@ const Home: React.FunctionComponent = () => {
                 <div className={styles.buyButtons}>
                     <div className={styles.buyColumn}>
                         <a className={styles.buyButton} href="#"><SocialIcon name="kindle" />GET ON KINDLE</a>
-                        <a className={`${styles.socialButton} ${styles.xButton}`} href="https://x.com/hansheinrichapp">
+                        <a className={styles.buyButton} href="https://x.com/hansheinrichapp">
                             <SocialIcon name="x" />Visit my X
                         </a>
                     </div>
                     <Artwork className={styles.peach} eager name="peach" />
                     <div className={styles.buyColumn}>
                         <a className={styles.buyButton} href="#"><SocialIcon name="google" /><span>GET ON GOOGLE BOOKS</span></a>
-                        <a className={styles.socialButton} href="https://www.reddit.com/user/Hans_Heinrich_App/">
+                        <a className={styles.buyButton} href="https://www.reddit.com/user/Hans_Heinrich_App/">
                             <SocialIcon name="reddit" />Visit my reddit
                         </a>
                     </div>
@@ -153,16 +153,13 @@ const Home: React.FunctionComponent = () => {
             </section>
             <section className={styles.section} id="aspirations" aria-labelledby="aspirations-title">
                 <AnimatedText as="h2" className={styles.sectionTitle} id="aspirations-title" text="Aspirations" />
-                <AnimatedText
-                    text="I'm giving out free interviews and book copies to any fan who can get anyone famous to either read my book, or at least take a picture with it. Send proof by "
-                />
-                <a href="mailto:hans.heinrich.appetite@gmail.com">e-mail</a>
-                <AnimatedText text=". " />
-                <AnimatedText text="You can also find me on " />
-                <a href="https://x.com/hansheinrichapp">X</a>
-                <AnimatedText text=" and " />
-                <a href="https://www.reddit.com/user/Hans_Heinrich_App/">Reddit</a>
-                <AnimatedText text="." />
+                <p className={styles.aspiration}>
+                    I'm giving out free interviews and book copies to any fan who can get anyone famous to either read my book,
+                    or at least take a picture with it. Send proof by
+                    <a href="mailto:hans.heinrich.appetite@gmail.com">e-mail</a>. You can also find me on
+                    <a href="https://x.com/hansheinrichapp">X</a> and
+                    <a href="https://www.reddit.com/user/Hans_Heinrich_App/">Reddit</a>.
+                </p>
                 <p className={styles.signature}>— Hans Heinrich</p>
             </section>
             <section aria-labelledby="reader-quotes-title" className={styles.section}>

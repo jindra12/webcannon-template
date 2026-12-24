@@ -200,13 +200,17 @@
 .heroTitle {
     color: var(--text);
     position: relative;
-    z-index: 2;
+    z-index: 1000;
     font-size: clamp(64px, 9vw, 140px);
     letter-spacing: -0.04em;
     line-height: 0.9;
     margin: 0;
     text-align: center;
     white-space: nowrap;
+}
+
+:global([data-theme="light"]) .heroTitle :global(.animated-letter) {
+    text-shadow: -2px -2px 0 #fff, 2px -2px 0 #fff, -2px 2px 0 #fff, 2px 2px 0 #fff;
 }
 
 .heroAuthor {
@@ -369,6 +373,7 @@
 
 .quoteCarousel {
     color: var(--text);
+    display: block;
     margin: 32px 0;
 
     :global(.slick-arrow) {
@@ -379,6 +384,7 @@
         opacity: 1;
         width: 96px;
         z-index: 2;
+        zoom: 3;
 
         &::before {
             color: var(--text);
@@ -388,18 +394,18 @@
     }
 
     :global(.slick-prev) {
-        left: 8px;
+        left: -40px;
     }
 
     :global(.slick-next) {
-        right: 8px;
+        right: -40px;
     }
 }
 
 .quoteSlide {
     font-size: clamp(30px, 3.8vw, 50px);
     line-height: 1.25;
-    padding: 32px 120px;
+    padding: 32px 320px;
     text-align: center;
 }
 
@@ -454,11 +460,11 @@
 
 .bannerImage {
     display: block;
-    height: 360px;
+    height: 440px;
     margin: 0 auto;
     object-fit: contain;
     transform: rotate(-28deg);
-    width: min(100%, 900px);
+    width: min(100%, 1100px);
 }
 
 .reviewLayout {
@@ -487,6 +493,10 @@
 .aspiration {
     font-size: clamp(22px, 3vw, 36px);
     max-width: 1100px;
+
+    a {
+        display: inline;
+    }
 }
 
 .quoteCards {
@@ -572,10 +582,12 @@
 }
 
 .footerLinks {
+    align-items: flex-start;
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
+    flex-wrap: nowrap;
     font-size: 22px;
-    gap: 24px;
+    gap: 12px;
     list-style: none;
     margin: 0;
     padding: 0;
@@ -667,7 +679,7 @@
     }
 
     .quoteCarousel {
-        display: none;
+        display: none !important;
     }
 
     .mobileQuoteList {

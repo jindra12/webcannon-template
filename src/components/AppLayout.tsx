@@ -59,11 +59,11 @@ export const AppLayout: React.FunctionComponent<{ children: React.ReactNode }> =
             <Footer className={styles.footer}>
                 <nav aria-label="Purchase and contact">
                     <ul className={styles.footerLinks}>
-                        <li><a href="#">Kindle</a></li>
-                        <li><a href="#">Google Books</a></li>
-                        <li><a href="mailto:hans.heinrich.appetite@gmail.com">Email Hans Heinrich</a></li>
-                        <li><a href="https://x.com/hansheinrichapp">X</a></li>
-                        <li><a href="https://www.reddit.com/user/Hans_Heinrich_App/">Reddit</a></li>
+                        <li><a href="#">Get On Kindle</a></li>
+                        <li><a href="#">Get On Google Books</a></li>
+                        <li><a href="mailto:hans.heinrich.appetite@gmail.com">E-mail me</a></li>
+                        <li><a href="https://x.com/hansheinrichapp">Visit me on X</a></li>
+                        <li><a href="https://www.reddit.com/user/Hans_Heinrich_App/">Visit me on Reddit</a></li>
                     </ul>
                 </nav>
                 <Artwork className={styles.footerImage} name="leek" />

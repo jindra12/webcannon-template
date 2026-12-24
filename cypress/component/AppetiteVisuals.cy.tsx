@@ -131,13 +131,15 @@ describe("Appetite visual requirements", () => {
         });
     });
 
-    it("renders large carousel arrows", async () => {
+    it("renders zoomed carousel arrows away from the text", async () => {
         await mountAt();
 
         cy.get(".slick-arrow").first().should(($arrow) => {
             const style = getComputedStyle($arrow[0]);
             expect(style.width).to.equal("96px");
             expect(style.height).to.equal("96px");
+            expect(style.zoom).to.equal("3");
+            expect(style.left).to.equal("-40px");
         });
     });
 
@@ -173,6 +175,75 @@ describe("Appetite visual requirements", () => {
             expect(background.backgroundImage).to.contain("background-1920.webp");
             expect(background.filter).to.contain("blur(8px)");
             expect(background.zIndex).to.equal("0");
+        });
+    });
+
+    it("enlarges the desktop leek", async () => {
+        cy.viewport(1280, 900);
+        await mountAt();
+
+        cy.get('[class*="bannerImage"]').should(($image) => {
+            const style = getComputedStyle($image[0]);
+            expect(parseFloat(style.width)).to.equal(1100);
+            expect(parseFloat(style.height)).to.equal(440);
+        });
+    });
+
+    it("layers hero letters above cherries with light-mode outlines", async () => {
+        cy.viewport(1280, 900);
+        await mountAt();
+
+        cy.get("h1").should(($title) => {
+            expect(getComputedStyle($title[0]).zIndex).to.equal("1000");
+        });
+        cy.get("h1 .animated-letter").first().should(($letter) => {
+            expect(getComputedStyle($letter[0]).textShadow).not.to.equal("none");
+        });
+    });
+
+    it("keeps Aspirations links inline", async () => {
+        await mountAt();
+
+        cy.get("#aspirations a").each(($link) => {
+            expect(getComputedStyle($link[0]).display).to.equal("inline");
+        });
+    });
+
+    it("renders footer links as a vertical navigation list", async () => {
+        await mountAt();
+
+        cy.get("footer nav ul").should(($list) => {
+            const style = getComputedStyle($list[0]);
+            expect(style.flexDirection).to.equal("column");
+            expect(style.flexWrap).to.equal("nowrap");
+        });
+    });
+
+    it("uses the Amazon smile for Kindle", async () => {
+        await mountAt();
+
+        cy.contains("GET ON KINDLE").find(".amazon-smile").should("exist");
+    });
+
+    it("shares the Google button mechanism across all buy and social buttons", async () => {
+        await mountAt();
+
+        cy.get('[class*="buyButtons"] a').should("have.length", 4).each(($button) => {
+            expect(Array.from($button[0].classList).some((name) => name.includes("buyButton"))).to.equal(true);
+        });
+    });
+
+    it("uses the requested vertical footer link labels", async () => {
+        await mountAt();
+
+        cy.get("footer nav a").then(($links) => {
+            expect($links.map((_, link) => link.textContent).get()).to.deep.equal([
+                "Get On Kindle",
+                "Get On Google Books",
+                "E-mail me",
+                "Visit me on X",
+                "Visit me on Reddit",
+            ]);
         });
     });
 });
